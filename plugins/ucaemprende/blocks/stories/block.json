@@ -5,7 +5,7 @@
 	"title": "Casos de éxito",
 	"category": "uca-dinamicos",
 	"icon": "format-quote",
-	"description": "Referentes de la home (StoriesAndNewsletter.jsx → SuccessStories): tarjetas de startups (CPT Startup) elegidas al azar en cada visita.",
+	"description": "Referentes de la home: tarjetas de startups (CPT Startup) elegidas al azar en cada visita.",
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"eyebrow": { "type": "string", "default": "Casos de éxito", "control": "text", "label": "Antetítulo" },

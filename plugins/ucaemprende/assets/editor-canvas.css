@@ -1,0 +1,25 @@
+/* Lienzo del editor (iframe): vista previa SSR de los bloques mwm y zona de InnerBlocks. */
+.mwm-editor-block { position: relative; }
+.mwm-editor-block .components-placeholder { min-height: 80px; }
+
+/* Los enlaces de la vista previa no deben navegar dentro del editor */
+.mwm-editor-block a { pointer-events: none; }
+
+.mwm-editor-inner {
+	outline: 1px dashed rgba(0, 88, 119, 0.35);
+	outline-offset: 4px;
+	margin-block: 8px 24px;
+	padding-block: 8px;
+}
+.mwm-editor-inner__label {
+	font-family: var(--mwm-font, sans-serif);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mwm-primary, #005877);
+	margin: 0 0 8px;
+}
+
+/* CF7 pinta un fieldset de campos ocultos que en la vista previa se ve como una barra vacía */
+.wpcf7 .hidden-fields-container { display: none; }

@@ -5,7 +5,7 @@
 	"title": "Artículo · cabecera",
 	"category": "uca-single",
 	"icon": "media-document",
-	"description": "Cabecera centrada del artículo (ArticuloPage.jsx :32-62): migas Inicio / Blog / Categoría, categoría, título, entradilla (meta «lead» o extracto) y autor con avatar, fecha y tiempo de lectura.",
+	"description": "Cabecera centrada del artículo: migas Inicio / Blog / Categoría, categoría, título, entradilla (meta «lead» o extracto) y autor con avatar, fecha y tiempo de lectura.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

@@ -5,7 +5,7 @@
 	"title": "Ficha de programa · convocatoria",
 	"category": "uca-single",
 	"icon": "clipboard",
-	"description": "Tarjeta lateral de convocatoria (ProgramaPage.jsx :149-179): estado, duración/inicio/cierre/plazas/formato, «Solicitar plaza» (URL de solicitud o /contacto/), «Descargar bases» (PDF) y nota. Lee los datos del programa actual. mwm/single-layout la pinta en su columna lateral.",
+	"description": "Tarjeta lateral de convocatoria: estado, duración/inicio/cierre/plazas/formato, «Solicitar plaza» (URL de solicitud o /contacto/), «Descargar bases» (PDF) y nota. Lee los datos del programa actual. mwm/single-layout la pinta en su columna lateral.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

@@ -26,6 +26,7 @@ $mwm_states = array(
 
 $mwm_rows = array(
 	array( 'clock', __( 'Duración', 'ucaemprende' ), (string) mwm_uca_meta( $mwm_id, 'duracion' ) ),
+	array( 'briefcase', __( 'Dedicación', 'ucaemprende' ), (string) mwm_uca_meta( $mwm_id, 'dedicacion' ) ),
 	array( 'calendar', __( 'Inicio', 'ucaemprende' ), (string) mwm_uca_meta( $mwm_id, 'inicio' ) ),
 	array( 'calendar', __( 'Cierre inscripción', 'ucaemprende' ), mwm_uca_date_short( (string) mwm_uca_meta( $mwm_id, 'cierre' ) ) ),
 	array( 'users', __( 'Plazas', 'ucaemprende' ), (string) mwm_uca_meta( $mwm_id, 'plazas' ) ),

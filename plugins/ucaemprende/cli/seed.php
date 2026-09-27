@@ -451,8 +451,6 @@ class Mwm_Uca_Seed_Command {
 					'desc'      => $c[2],
 					'cierre'    => $c[3],
 					'tono'      => $c[4],
-					'edicion'   => $c[5],
-					'dotacion'  => $c[6],
 					'cta_texto' => 'Presentar proyecto',
 					'cta_url'   => '/contacto/',
 					'bases_url' => $c[7],
@@ -643,7 +641,19 @@ class Mwm_Uca_Seed_Command {
 					'additional_headers' => 'Reply-To: [email]',
 				)
 			);
-			$props['messages'] = array_merge( (array) $props['messages'], array( 'mail_sent_ok' => 'boletin' === $key ? 'Suscripción recibida. Te escribimos el primer martes del mes.' : 'Mensaje enviado. Te respondemos en menos de 48 horas.' ) );
+			// Mensajes de validación en español (CF7 los guarda en el formulario al crearlo).
+			$messages = array();
+			if ( function_exists( 'wpcf7_messages' ) ) {
+				$switched = switch_to_locale( 'es_ES' );
+				foreach ( wpcf7_messages() as $msg_key => $msg ) {
+					$messages[ $msg_key ] = $msg['default'];
+				}
+				if ( $switched ) {
+					restore_previous_locale();
+				}
+			}
+			$messages['mail_sent_ok'] = 'boletin' === $key ? 'Suscripción recibida. Te escribimos el primer martes del mes.' : 'Mensaje enviado. Te respondemos en menos de 48 horas.';
+			$props['messages']        = array_merge( (array) $props['messages'], $messages );
 			$form->set_properties( $props );
 			$ids[ $key ] = $form->save();
 		}

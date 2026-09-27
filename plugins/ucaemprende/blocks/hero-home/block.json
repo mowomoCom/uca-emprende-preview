@@ -5,7 +5,7 @@
 	"title": "Hero de inicio",
 	"category": "uca-secciones",
 	"icon": "cover-image",
-	"description": "Hero editorial de la home (HeroEditorial.jsx): titular XL con destacados, entradilla, dos botones, diagrama del ecosistema, próxima actividad (dinámica) y ticker de cifras.",
+	"description": "Hero editorial de la home: titular XL con destacados, entradilla, dos botones, diagrama del ecosistema, próxima actividad (dinámica) y ticker de cifras.",
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"eyebrow": { "type": "string", "default": "UCA Emprende · Fundación UCA", "control": "text", "label": "Antetítulo" },

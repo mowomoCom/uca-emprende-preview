@@ -32,9 +32,11 @@ class Plugin {
 		add_action( 'init', array( $this, 'register_blocks' ) );
 		add_action( 'init', array( $this, 'register_block_styles' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
+		add_action( 'enqueue_block_assets', array( $this, 'enqueue_canvas_assets' ) );
 
 		( new Post_Types() )->init();
 		( new Settings() )->init();
+		( new Front() )->init();
 	}
 
 	/**
@@ -84,6 +86,21 @@ class Plugin {
 				'name'  => 'uca',
 				'label' => __( 'Cita UCA', 'ucaemprende' ),
 			)
+		);
+	}
+
+	/**
+	 * Estilos del lienzo del editor (iframe): enqueue_block_editor_assets solo llega al documento padre.
+	 */
+	public function enqueue_canvas_assets(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		wp_enqueue_style(
+			'mwm-uca-editor-canvas',
+			MWM_UCA_PLUGIN_URL . 'assets/editor-canvas.css',
+			array(),
+			filemtime( MWM_UCA_PLUGIN_DIR . 'assets/editor-canvas.css' )
 		);
 	}
 

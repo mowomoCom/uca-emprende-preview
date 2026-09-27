@@ -133,8 +133,6 @@
 }
 form.mwm-form.sent .wpcf7-response-output,
 .mwm-form form.sent .wpcf7-response-output { border-color: #15803d !important; background: #e7f7ee; color: #15803d; }
-form.mwm-form.invalid .wpcf7-response-output,
-form.mwm-form.unaccepted .wpcf7-response-output { border-color: var(--mwm-accent) !important; background: var(--mwm-accent-tint); color: var(--mwm-text); }
 .mwm-form .wpcf7-not-valid-tip { font-size: 12px; margin-top: 6px; text-transform: none; letter-spacing: normal; }
 
 /* ---------- Variante sobre fondo oscuro / azul ---------- */
@@ -156,9 +154,9 @@ form.mwm-form.unaccepted .wpcf7-response-output { border-color: var(--mwm-accent
 
 @media (max-width: 760px) {
 	.mwm-form__row { grid-template-columns: 1fr; }
-	.mwm-form__inline { flex-wrap: wrap; }
+	/* Email + botón siguen en línea (maqueta); el botón compacta su relleno */
 	.mwm-form__inline .wpcf7-submit,
-	.mwm-form__inline .mwm-btn { width: 100%; }
+	.mwm-form__inline .mwm-btn { padding-inline: 18px; font-size: 15px; }
 }
 
 /* CF7 envuelve en <p> el contenido de .mwm-form__inline: el <p> no debe romper el flex */
@@ -170,3 +168,22 @@ form.mwm-form.unaccepted .wpcf7-response-output { border-color: var(--mwm-accent
 .mwm-form-unavailable a { color: var(--mwm-primary); font-weight: 700; }
 .mwm-form-unavailable.is-inverse { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.85); }
 .mwm-form-unavailable.is-inverse a { color: #fff; }
+
+/* Campos con error: borde y mensaje visibles (también sobre fondo oscuro) */
+.mwm-form .wpcf7-not-valid { border-color: var(--mwm-error) !important; box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.12); }
+.mwm-form .wpcf7-not-valid-tip { color: var(--mwm-error); font-weight: 700; }
+.mwm-form--inverse .wpcf7-not-valid { border-color: var(--mwm-error-inverse) !important; box-shadow: 0 0 0 3px rgba(255, 180, 171, 0.2); }
+.mwm-form--inverse .wpcf7-not-valid-tip { color: var(--mwm-error-inverse); }
+form.mwm-form.invalid .wpcf7-response-output,
+form.mwm-form.unaccepted .wpcf7-response-output { border-color: var(--mwm-error) !important; background: #fdecea; color: var(--mwm-error); }
+form.mwm-form--inverse.invalid .wpcf7-response-output,
+form.mwm-form--inverse.unaccepted .wpcf7-response-output { border-color: var(--mwm-error-inverse) !important; background: rgba(255, 180, 171, 0.12); color: #fff; }
+
+/* Botón de envío del contacto con el icono de «enviar» de la maqueta (CF7 pinta un <input>) */
+.mwm-contact-block .wpcf7-submit {
+	padding-right: 56px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='22' y1='2' x2='11' y2='13'/%3E%3Cpolygon points='22 2 15 22 11 13 2 9 22 2'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 28px center;
+	background-size: 18px;
+}

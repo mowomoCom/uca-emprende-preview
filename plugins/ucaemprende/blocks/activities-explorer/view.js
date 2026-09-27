@@ -152,7 +152,7 @@
 
 		function thumb( a ) {
 			var inner = a.image
-				? '<img src="' + esc( a.image ) + '" alt="' + esc( a.title ) + '" loading="lazy" decoding="async">'
+				? '<img src="' + esc( a.image ) + '" alt="" width="88" height="88" loading="lazy" decoding="async">'
 				: '<span class="mwm-thumb__icon">' + icon( a.icon || 'calendar', 30, 1.75 ) + '</span>';
 			return '<div class="mwm-thumb' + ( a.featured ? ' is-featured' : '' ) + ' mwm-activities-explorer__thumb" style="--mwm-thumb-base:88px">' + inner + '</div>';
 		}
@@ -396,6 +396,7 @@
 
 		function render() {
 			var list = all.filter( matches );
+			syncUrl();
 			countEl.textContent = plural( list.length, 'resultado', 'resultados' );
 
 			catBtns.forEach( function ( b ) {
@@ -429,6 +430,12 @@
 				p.set( 'q', state.q.trim() );
 			} else {
 				p.delete( 'q' );
+			}
+			// La categoría activa también va en la URL (recargar o compartir conserva el filtro).
+			if ( state.cat ) {
+				p.set( 'categoria', state.cat );
+			} else {
+				p.delete( 'categoria' );
 			}
 			var qs = p.toString();
 			window.history.replaceState( window.history.state, '', window.location.pathname + ( qs ? '?' + qs : '' ) + window.location.hash );

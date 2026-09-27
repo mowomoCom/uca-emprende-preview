@@ -5,7 +5,7 @@
 	"title": "Ficha · lista con viñetas",
 	"category": "uca-single",
 	"icon": "yes-alt",
-	"description": "Lista con viñeta circular y título (ActividadDetalle.jsx «Qué te llevas», ProgramaPage.jsx «A quién va dirigido»). Lee el metacampo de la ficha actual o usa una lista propia.",
+	"description": "Lista con viñeta circular y título. Lee el metacampo de la ficha actual o usa una lista propia.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

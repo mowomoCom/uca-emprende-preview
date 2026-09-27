@@ -12,7 +12,7 @@
 		"showSearch": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar buscador" },
 		"showCta": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar botón de cabecera" }
 	},
-	"supports": { "html": false, "multiple": false, "reusable": false },
+	"supports": { "html": false, "multiple": false, "reusable": false, "inserter": false },
 	"render": "file:./render.php",
 	"style": "file:./style.css",
 	"viewScript": "file:./view.js"

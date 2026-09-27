@@ -5,7 +5,7 @@
 	"title": "Banda de boletín",
 	"category": "uca-secciones",
 	"icon": "email-alt",
-	"description": "Banda azul con textura de puntos: antetítulo, título, texto y formulario de suscripción (Contact Form 7; si no hay, el de Ajustes → UCA Emprende). StoriesAndNewsletter.jsx → NewsletterBand.",
+	"description": "Banda azul con textura de puntos: antetítulo, título, texto y formulario de suscripción (Contact Form 7; si no hay, el de Ajustes → UCA Emprende).",
 	"textdomain": "ucaemprende",
 	"keywords": [ "boletín", "newsletter", "suscripción", "email" ],
 	"attributes": {

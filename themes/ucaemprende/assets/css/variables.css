@@ -38,6 +38,11 @@
 	--mwm-border: #d1d5db;
 	--mwm-border-strong: #9ca3af;
 
+	/* ---------- Estados ---------- */
+	--mwm-error: #c62828;          /* 5,6:1 sobre blanco */
+	--mwm-error-inverse: #ffb4ab;  /* sobre fondos oscuros/azules */
+	--mwm-success: #15803d;
+
 	/* ---------- Sombras (tinte azul UCA) ---------- */
 	--mwm-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
 	--mwm-shadow-md: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(0, 88, 119, 0.04);
@@ -113,6 +118,13 @@
 		--mwm-section-y: 64px;
 		--mwm-section-y-sm: 56px;
 		--mwm-header-h: 64px;
-		--mwm-topbar-h: 34px;
+		--mwm-topbar-h: 52px;          /* Dos líneas de enlaces en móvil */
 	}
+}
+
+/* Altura de la barra de admin para los elementos sticky. Por debajo de 600px la barra de admin
+   es absolute (se va con el scroll), así que no hay que dejarle hueco. */
+body.admin-bar { --mwm-adminbar: var(--wp-admin--admin-bar--height, 32px); }
+@media (max-width: 600px) {
+	body.admin-bar { --mwm-adminbar: 0px; }
 }

@@ -5,7 +5,7 @@
 	"title": "Convocatorias abiertas",
 	"category": "uca-dinamicos",
 	"icon": "megaphone",
-	"description": "Banda de convocatorias con cuenta atrás (días restantes o «Cerrada»), fecha de cierre y enlace para presentar el proyecto o ver las bases. Se alimenta del CPT Convocatorias (ActividadesPageNueva.jsx → CallCard).",
+	"description": "Banda de convocatorias con cuenta atrás (días restantes o «Cerrada»), fecha de cierre y enlace para presentar el proyecto o ver las bases. Se alimenta del CPT Convocatorias.",
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"showHead": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar cabecera" },

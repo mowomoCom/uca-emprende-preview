@@ -57,7 +57,7 @@ if ( ! function_exists( 'mwm_uca_contact_block_card' ) ) {
 $mwm_a       = $attributes;
 $mwm_cf7 = '';
 foreach ( array_unique( array_filter( array( (string) ( $mwm_a['formId'] ?? '' ), (string) get_option( 'mwm_uca_contact_form', '' ) ) ) ) as $mwm_form_id ) {
-	$mwm_cf7 = mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-contact-block__form' );
+	$mwm_cf7 = mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-contact-block__form', __( 'Formulario de contacto', 'ucaemprende' ) );
 	// CF7 devuelve un aviso "Contact form not found" si el ID no existe: se prueba el siguiente.
 	if ( false !== strpos( $mwm_cf7, 'wpcf7-form' ) ) {
 		break;

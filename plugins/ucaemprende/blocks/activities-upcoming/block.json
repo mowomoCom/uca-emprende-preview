@@ -5,7 +5,7 @@
 	"title": "Próximas actividades",
 	"category": "uca-dinamicos",
 	"icon": "calendar-alt",
-	"description": "Agenda de la home (FlagshipAndActivities.jsx → ActivitiesTimeline): cabecera y filas con las próximas actividades publicadas, ordenadas por fecha.",
+	"description": "Agenda de la home: cabecera y filas con las próximas actividades publicadas, ordenadas por fecha.",
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"eyebrow": { "type": "string", "default": "", "control": "text", "label": "Antetítulo", "help": "Vacío = «Agenda · {mes actual}»." },

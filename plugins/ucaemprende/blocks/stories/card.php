@@ -15,7 +15,8 @@ if ( ! function_exists( 'mwm_uca_stories_card' ) ) {
 	 *
 	 * @param array $s Startup normalizada (Queries::startups()).
 	 */
-	function mwm_uca_stories_card( array $s ): string {
+	function mwm_uca_stories_card( array $s, string $heading = 'h3' ): string {
+		$heading = in_array( $heading, array( 'h2', 'h3' ), true ) ? $heading : 'h3';
 		$tone   = 'accent' === ( $s['tone'] ?? '' ) ? 'accent' : 'primary';
 		$avatar = ! empty( $s['logo'] )
 			? '<img src="' . esc_url( $s['logo'] ) . '" alt="" loading="lazy" decoding="async">'
@@ -31,7 +32,7 @@ if ( ! function_exists( 'mwm_uca_stories_card' ) ) {
 			<div class="mwm-stories__id">
 				<span class="mwm-stories__avatar" aria-hidden="true"><?php echo $avatar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<div class="mwm-stories__id-text">
-					<h3 class="mwm-stories__company"><?php echo $name; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h3>
+					<<?php echo $heading; // phpcs:ignore ?> class="mwm-stories__company"><?php echo $name; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></<?php echo $heading; // phpcs:ignore ?>>
 					<?php if ( '' !== (string) $s['sector'] ) : ?>
 						<p class="mwm-stories__sector"><?php echo esc_html( (string) $s['sector'] ); ?></p>
 					<?php endif; ?>

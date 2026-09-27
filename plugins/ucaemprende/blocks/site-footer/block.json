@@ -16,7 +16,7 @@
 		"col2Title": { "type": "string", "default": "Universidad", "control": "text", "label": "Título columna 2", "panel": "Columnas" },
 		"col3Title": { "type": "string", "default": "Contacto", "control": "text", "label": "Título columna de contacto", "panel": "Columnas" }
 	},
-	"supports": { "html": false, "multiple": false, "reusable": false },
+	"supports": { "html": false, "multiple": false, "reusable": false, "inserter": false },
 	"render": "file:./render.php",
 	"style": "file:./style.css"
 }

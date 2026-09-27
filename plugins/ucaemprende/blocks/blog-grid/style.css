@@ -102,3 +102,7 @@
 	.mwm-blog-grid { padding-bottom: var(--mwm-section-y); }
 	.mwm-blog-grid__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Búsqueda sin resultados: volver a buscar */
+.mwm-blog-grid__search { display: flex; gap: 8px; max-width: 480px; margin: 0 auto 20px; }
+.mwm-blog-grid__search input[type="search"] { flex: 1; min-width: 0; font-family: var(--mwm-font); font-size: 16px; padding: 12px 16px; border: 1px solid var(--mwm-border); border-radius: var(--mwm-radius-md); }

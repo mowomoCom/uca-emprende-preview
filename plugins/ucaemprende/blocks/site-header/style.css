@@ -4,7 +4,7 @@
    (top negativo = su altura) y la barra principal queda fija. */
 header.wp-block-template-part:has(.mwm-site-header) {
 	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--mwm-topbar-h, 40px));
+	top: calc(var(--mwm-adminbar, 0px) - var(--mwm-topbar-h, 40px));
 	z-index: 50;
 	margin: 0;
 }
@@ -143,7 +143,7 @@ header.wp-block-template-part:has(.mwm-site-header) {
 }
 @media (max-width: 760px) {
 	.mwm-site-header__top { padding: 0 16px; font-size: 12px; }
-	.mwm-site-header__top-list { gap: 14px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+	.mwm-site-header__top-list { gap: 2px 14px; flex-wrap: wrap; justify-content: flex-end; line-height: 1.35; }
 	.mwm-site-header__inner { height: 64px; }
 	.mwm-site-header__logo-img { height: 44px; }
 }

@@ -5,7 +5,7 @@
 	"title": "Listado de programas",
 	"category": "uca-dinamicos",
 	"icon": "list-view",
-	"description": "Filas detalladas de los programas (CPT Programa, orden manual): icono, etiqueta, «★ Más popular» si es destacado, entradilla, tres datos clave y enlace a la ficha. ProgramasPage.jsx → «Nuestros programas».",
+	"description": "Filas detalladas de los programas (CPT Programa, orden manual): icono, etiqueta, «★ Más popular» si es destacado, entradilla, tres datos clave y enlace a la ficha.",
 	"textdomain": "ucaemprende",
 	"keywords": [ "programas", "listado", "formación" ],
 	"attributes": {

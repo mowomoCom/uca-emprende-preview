@@ -5,7 +5,7 @@
 	"title": "Artículo destacado del blog",
 	"category": "uca-dinamicos",
 	"icon": "star-filled",
-	"description": "Tarjeta partida imagen + texto con el último artículo marcado como «destacado» (o el más reciente si no hay ninguno). BlogPage.jsx → DESTACADO.",
+	"description": "Tarjeta partida imagen + texto con el último artículo marcado como «destacado» (o el más reciente si no hay ninguno).",
 	"textdomain": "ucaemprende",
 	"keywords": [ "blog", "destacado", "artículo" ],
 	"attributes": {

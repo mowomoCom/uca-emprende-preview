@@ -5,7 +5,7 @@
 	"title": "Explorador de actividades",
 	"category": "uca-dinamicos",
 	"icon": "calendar-alt",
-	"description": "Agenda completa de próximas actividades: barra fija de filtros (fecha con calendario, categoría, buscador del hero), vista lista agrupada por mes y vista calendario mensual (ActividadesPageNueva.jsx). Combínalo con el Hero interior en variante «buscador».",
+	"description": "Agenda completa de próximas actividades: barra fija de filtros (fecha con calendario, categoría, buscador del hero), vista lista agrupada por mes y vista calendario mensual. Combínalo con el Hero interior en variante «buscador».",
 	"textdomain": "ucaemprende",
 	"keywords": [ "agenda", "actividades", "calendario", "filtros" ],
 	"attributes": {

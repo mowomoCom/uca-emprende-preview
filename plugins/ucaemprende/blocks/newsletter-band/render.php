@@ -12,10 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $mwm_form_id = ! empty( $attributes['formId'] ) ? $attributes['formId'] : mwm_uca_setting( 'newsletter_form' );
-$mwm_cf7     = mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-form--inverse mwm-newsletter-band__form' );
+$mwm_cf7     = mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-form--inverse mwm-newsletter-band__form', __( 'Suscripción al boletín', 'ucaemprende' ) );
 if ( '' === $mwm_cf7 && ! empty( $attributes['formId'] ) ) {
 	// ID del bloque inexistente: se usa el boletín global de Ajustes.
-	$mwm_cf7 = mwm_uca_cf7( mwm_uca_setting( 'newsletter_form' ), 'mwm-form mwm-form--inverse mwm-newsletter-band__form' );
+	$mwm_cf7 = mwm_uca_cf7( mwm_uca_setting( 'newsletter_form' ), 'mwm-form mwm-form--inverse mwm-newsletter-band__form', __( 'Suscripción al boletín', 'ucaemprende' ) );
 }
 $mwm_label   = (string) ( $attributes['formLabel'] ?? '' );
 $mwm_uid     = wp_unique_id( 'mwm-nl-' );

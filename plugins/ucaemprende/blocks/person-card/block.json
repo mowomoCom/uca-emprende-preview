@@ -5,7 +5,7 @@
 	"title": "Ficha · tarjeta de persona",
 	"category": "uca-single",
 	"icon": "id",
-	"description": "Tarjeta de persona con avatar, nombre, cargo y bio (ActividadDetalle.jsx «Quién lo imparte», ArticuloPage.jsx caja de autor). Lee el ponente de la actividad, el autor del artículo (cargo en el perfil de usuario) o datos propios.",
+	"description": "Tarjeta de persona con avatar, nombre, cargo y bio. Lee el ponente de la actividad, el autor del artículo (cargo en el perfil de usuario) o datos propios.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

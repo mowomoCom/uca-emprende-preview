@@ -11,7 +11,7 @@
 .mwm-single-layout__main > :last-child { margin-bottom: 0; }
 .mwm-single-layout.is-sticky .mwm-single-layout__aside {
 	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 0px) + 100px);
+	top: calc(var(--mwm-adminbar, 0px) + 100px);
 }
 
 /* 5. Responsive */

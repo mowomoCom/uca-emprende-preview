@@ -203,14 +203,21 @@ $mwm_wrapper = get_block_wrapper_attributes( $mwm_extra );
 			<?php if ( $mwm_posts ) : ?>
 				<ul class="mwm-blog-grid__grid" role="list">
 					<?php foreach ( $mwm_posts as $mwm_post ) : ?>
-						<li><?php echo mwm_uca_blog_card( get_post( $mwm_post ), array( 'readLabel' => $mwm_read ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
+						<li><?php echo mwm_uca_blog_card( get_post( $mwm_post ), array( 'readLabel' => $mwm_read, 'heading' => ! empty( $attributes['useMainQuery'] ) ? 'h2' : 'h3' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></li>
 					<?php endforeach; ?>
 				</ul>
 				<?php echo $mwm_pagination; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php else : ?>
 				<div class="mwm-blog-grid__empty">
 					<p><?php echo esc_html( (string) ( $attributes['emptyText'] ?? '' ) ); ?></p>
-					<?php echo mwm_uca_button( (string) ( $attributes['emptyButton'] ?? '' ), $mwm_main ? $mwm_blog_url : $mwm_link(), 'outline', 'md', array( 'attrs' => $mwm_main ? array() : array( 'data-mwm-blog-nav' => '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php if ( is_search() ) : ?>
+						<form class="mwm-blog-grid__search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+							<label class="mwm-sr-only" for="mwm-blog-grid-s"><?php esc_html_e( 'Buscar de nuevo', 'ucaemprende' ); ?></label>
+							<input type="search" id="mwm-blog-grid-s" name="s" value="<?php echo esc_attr( get_search_query() ); ?>">
+							<button type="submit" class="mwm-btn mwm-btn--secondary"><?php esc_html_e( 'Buscar', 'ucaemprende' ); ?></button>
+						</form>
+					<?php endif; ?>
+					<?php echo mwm_uca_button( (string) ( $attributes['emptyButton'] ?? '' ), ! empty( $attributes['emptyUrl'] ) ? mwm_uca_url( $attributes['emptyUrl'] ) : ( $mwm_main ? $mwm_blog_url : $mwm_link() ), 'outline', 'md', array( 'attrs' => ( $mwm_main || ! empty( $attributes['emptyUrl'] ) ) ? array() : array( 'data-mwm-blog-nav' => '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			<?php endif; ?>
 		</div>

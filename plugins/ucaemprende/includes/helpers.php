@@ -402,7 +402,7 @@ function mwm_uca_activity_icon( string $category ): string {
 function mwm_uca_activity_thumb( array $a, int $size = 104, string $class = '' ): string {
 	$classes = 'mwm-thumb' . ( ! empty( $a['featured'] ) ? ' is-featured' : '' ) . ( $class ? ' ' . $class : '' );
 	$inner   = $a['image_id']
-		? wp_get_attachment_image( $a['image_id'], 'medium', false, array( 'alt' => $a['title'], 'loading' => 'lazy' ) )
+		? wp_get_attachment_image( $a['image_id'], 'medium', false, array( 'alt' => '', 'loading' => 'lazy' ) ) /* Decorativa: el título enlazado va al lado. */
 		: '<span class="mwm-thumb__icon">' . mwm_uca_icon( mwm_uca_activity_icon( $a['category'] ), (int) round( $size * 0.34 ), 1.75 ) . '</span>';
 	return sprintf( '<div class="%s" style="--mwm-thumb-base:%dpx">%s</div>', esc_attr( $classes ), $size, $inner );
 }
@@ -470,7 +470,7 @@ function mwm_uca_url( $url ): string {
 /**
  * Formulario de Contact Form 7 por ID/hash (vacío si CF7 no está activo o no hay ID).
  */
-function mwm_uca_cf7( $form_id, string $html_class = '' ): string {
+function mwm_uca_cf7( $form_id, string $html_class = '', string $title = '' ): string {
 	$form_id = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $form_id );
 	if ( '' === $form_id || ! shortcode_exists( 'contact-form-7' ) ) {
 		return '';
@@ -482,7 +482,8 @@ function mwm_uca_cf7( $form_id, string $html_class = '' ): string {
 	if ( function_exists( 'wpcf7_get_contact_form_by_hash' ) && ! ctype_digit( $form_id ) && ! wpcf7_get_contact_form_by_hash( $form_id ) ) {
 		return '';
 	}
-	return do_shortcode( sprintf( '[contact-form-7 id="%s" html_class="%s"]', esc_attr( $form_id ), esc_attr( $html_class ) ) );
+	// html_title = nombre accesible del <form> (distinto por formulario: landmark-unique).
+	return do_shortcode( sprintf( '[contact-form-7 id="%s" html_class="%s"%s]', esc_attr( $form_id ), esc_attr( $html_class ), $title ? ' html_title="' . esc_attr( $title ) . '"' : '' ) );
 }
 
 /**

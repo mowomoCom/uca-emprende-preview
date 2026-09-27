@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $mwm_form_id = ! empty( $attributes['formId'] ) ? $attributes['formId'] : mwm_uca_setting( 'newsletter_form' );
-$mwm_cf7     = ! empty( $attributes['showNewsletter'] ) ? mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-form--inverse mwm-site-footer__form' ) : '';
+$mwm_cf7     = ! empty( $attributes['showNewsletter'] ) ? mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-form--inverse mwm-site-footer__form', __( 'Suscripción al boletín (pie de página)', 'ucaemprende' ) ) : '';
 
 /**
  * Columna de enlaces a partir de una ubicación de menú, con respaldo de la maqueta.

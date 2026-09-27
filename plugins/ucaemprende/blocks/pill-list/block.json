@@ -5,7 +5,7 @@
 	"title": "Ficha · personas en píldoras",
 	"category": "uca-single",
 	"icon": "groups",
-	"description": "Píldoras con avatar de iniciales y «Nombre · Área» (ProgramaPage.jsx «Mentores del programa»). Lee los mentores del programa actual o una lista propia.",
+	"description": "Píldoras con avatar de iniciales y «Nombre · Área». Lee los mentores del programa actual o una lista propia.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

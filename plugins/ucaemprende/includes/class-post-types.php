@@ -68,7 +68,10 @@ class Post_Types {
 					'publicly_queryable' => false,
 					'has_archive'        => false,
 					'rewrite'            => false,
-					'supports'           => array( 'title', 'custom-fields', 'page-attributes' ),
+					// 'editor' activa el editor de bloques (y con él el panel de datos); el contenido no se usa: plantilla vacía bloqueada.
+					'supports'           => array( 'title', 'editor', 'custom-fields', 'page-attributes' ),
+					'template'           => array(),
+					'template_lock'      => 'all',
 				)
 			)
 		);
@@ -83,7 +86,9 @@ class Post_Types {
 					'publicly_queryable' => false,
 					'has_archive'        => false,
 					'rewrite'            => false,
-					'supports'           => array( 'title', 'thumbnail', 'custom-fields' ),
+					'supports'           => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
+					'template'           => array(),
+					'template_lock'      => 'all',
 				)
 			)
 		);

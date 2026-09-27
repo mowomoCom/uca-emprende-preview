@@ -5,7 +5,7 @@
 	"title": "Ficha de programa · cabecera",
 	"category": "uca-single",
 	"icon": "welcome-learn-more",
-	"description": "Hero de la ficha de programa (ProgramaPage.jsx :50-86): migas, etiqueta, estado de la convocatoria, título, entradilla, duración/formato/plazas e imagen destacada. Lee los datos del programa actual.",
+	"description": "Hero de la ficha de programa: migas, etiqueta, estado de la convocatoria, título, entradilla, duración/formato/plazas e imagen destacada. Lee los datos del programa actual.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

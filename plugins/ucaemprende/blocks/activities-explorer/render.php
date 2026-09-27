@@ -91,7 +91,7 @@ if ( ! empty( $attributes['showCategories'] ) ) {
 	$mwm_terms = get_terms(
 		array(
 			'taxonomy'   => 'tipo-actividad',
-			'hide_empty' => false,
+			'hide_empty' => true, // Sin píldoras que llevan a un listado vacío.
 			'orderby'    => 'term_id',
 		)
 	);

@@ -94,7 +94,7 @@ return array(
 	),
 	'coworking'   => array(
 		'title'   => 'Coworking El Olivillo',
-		'content' => $b( 'hero-split' ) . $b(
+		'content' => $b( 'hero-split', array( 'breadcrumbLabel' => 'Coworking' ) ) . $b(
 			'stats',
 			array(
 				'items' => array(

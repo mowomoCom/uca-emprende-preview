@@ -5,7 +5,7 @@
 	"title": "Ficha · programa / itinerario",
 	"category": "uca-single",
 	"icon": "clock",
-	"description": "Lista de hitos con etiqueta (hora o rango), título y descripción (ActividadDetalle.jsx «Programa», ProgramaPage.jsx «Cómo es el itinerario»). Lee la agenda de la actividad, las fases del programa o una lista propia.",
+	"description": "Lista de hitos con etiqueta (hora o rango), título y descripción. Lee la agenda de la actividad, las fases del programa o una lista propia.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

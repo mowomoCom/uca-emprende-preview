@@ -107,7 +107,8 @@ if ( ! $mwm_is_includes ) {
 }
 $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => implode( ' ', $mwm_classes ) ) );
 $mwm_tag     = $mwm_is_includes ? 'div' : 'section';
-$mwm_h_tag   = 'h3';
+// Sin título de sección los elementos cuelgan directamente del H1 de la página: h2 (orden de encabezados).
+$mwm_h_tag   = '' === trim( (string) $mwm_title ) ? 'h2' : 'h3';
 ?>
 <<?php echo $mwm_tag; // phpcs:ignore ?> <?php echo $mwm_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php if ( ! $mwm_is_includes ) : ?>

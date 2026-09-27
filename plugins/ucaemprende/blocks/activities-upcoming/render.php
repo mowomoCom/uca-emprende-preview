@@ -19,8 +19,9 @@ if ( '' === $mwm_eyebrow ) {
 	$mwm_eyebrow = sprintf(
 		/* translators: 1: mes, 2: año */
 		__( 'Agenda · %1$s %2$s', 'ucaemprende' ),
-		mwm_uca_month( (int) current_time( 'n' ) ),
-		current_time( 'Y' )
+		// Mes de la primera actividad listada (si no hay, el actual).
+		$mwm_items ? $mwm_items[0]['date']['month'] : mwm_uca_month( (int) current_time( 'n' ) ),
+		$mwm_items ? $mwm_items[0]['date']['year'] : current_time( 'Y' )
 	);
 }
 $mwm_title  = (string) ( $attributes['title'] ?? '' );

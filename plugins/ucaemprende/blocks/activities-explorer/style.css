@@ -6,7 +6,7 @@
 /* 2. Barra fija de filtros */
 .mwm-activities-explorer__bar {
 	position: sticky;
-	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--mwm-header-h));
+	top: calc(var(--mwm-adminbar, 0px) + var(--mwm-header-h));
 	z-index: 40;
 	background: rgba(255, 255, 255, 0.96);
 	-webkit-backdrop-filter: saturate(140%) blur(8px);
@@ -227,7 +227,7 @@
 	color: var(--mwm-text);
 	margin: 0;
 	text-transform: uppercase;
-	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--mwm-header-h) + 140px);
+	scroll-margin-top: calc(var(--mwm-adminbar, 0px) + var(--mwm-header-h) + 140px);
 }
 .mwm-activities-explorer__month-title:focus { outline: none; box-shadow: none; }
 .mwm-activities-explorer__month-count {
@@ -402,3 +402,6 @@
 
 	.mwm-activities-explorer__cal-grid { min-width: 680px; }
 }
+
+/* Sin JS los controles no hacen nada: se muestran cuando view.js marca el bloque como listo */
+.mwm-activities-explorer:not(.is-ready) .mwm-activities-explorer__bar { display: none; }

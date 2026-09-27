@@ -63,6 +63,71 @@
 	}
 
 	/**
+	 * Lista (una línea por elemento). Guarda el texto en bruto en estado local mientras se escribe
+	 * (espacios finales, líneas nuevas vacías) y emite el array limpio. Si el valor cambia desde
+	 * fuera (deshacer, otro control), se resincroniza.
+	 */
+	function cleanList( text ) {
+		return String( text ).split( '\n' ).map( function ( s ) { return s.trim(); } ).filter( function ( s ) { return s.length; } );
+	}
+	function ListField( props ) {
+		var value = Array.isArray( props.value ) ? props.value : [];
+		var state = element.useState( value.join( '\n' ) );
+		var raw = state[ 0 ];
+		var setRaw = state[ 1 ];
+		var joined = value.join( '\n' );
+		element.useEffect( function () {
+			if ( cleanList( raw ).join( '\n' ) !== joined ) {
+				setRaw( joined );
+			}
+		}, [ joined ] ); // eslint-disable-line react-hooks/exhaustive-deps
+		return el( components.TextareaControl, {
+			label: props.label,
+			help: props.help,
+			value: raw,
+			onChange: function ( v ) {
+				setRaw( v );
+				props.onChange( cleanList( v ) );
+			},
+			__nextHasNoMarginBottom: true,
+		} );
+	}
+
+	/**
+	 * Número: permite vaciar el campo o empezar con «-» mientras se escribe (p. ej. -1 = todos).
+	 */
+	function NumberField( props ) {
+		var state = element.useState( String( null != props.value ? props.value : '' ) );
+		var raw = state[ 0 ];
+		var setRaw = state[ 1 ];
+		element.useEffect( function () {
+			if ( parseFloat( raw ) !== props.value ) {
+				setRaw( String( null != props.value ? props.value : '' ) );
+			}
+		}, [ props.value ] ); // eslint-disable-line react-hooks/exhaustive-deps
+		return el( components.TextControl, {
+			label: props.label,
+			help: props.help,
+			type: 'number',
+			value: raw,
+			onChange: function ( v ) {
+				setRaw( v );
+				var n = parseInt( v, 10 );
+				if ( ! isNaN( n ) ) {
+					props.onChange( n );
+				}
+			},
+			onBlur: function () {
+				if ( isNaN( parseInt( raw, 10 ) ) ) {
+					setRaw( '0' );
+					props.onChange( 0 );
+				}
+			},
+			__nextHasNoMarginBottom: true,
+		} );
+	}
+
+	/**
 	 * Un campo de edición a partir de su definición y valor actual.
 	 */
 	function renderField( fieldKey, def, current, onChange, blockDirUrl ) {
@@ -93,7 +158,8 @@
 						allowedTypes: allowed,
 						value: media ? ( media.id || 0 ) : 0,
 						onSelect: function ( m ) {
-							onChange( { id: m.id, url: m.url, alt: m.alt || '' } );
+							// Si la imagen no tiene alt en la biblioteca se conserva el que ya hubiera.
+							onChange( { id: m.id, url: m.url, alt: m.alt || ( current && current.alt ) || '' } );
 						},
 						render: function ( obj ) {
 							return el( components.Button, { variant: 'secondary', onClick: obj.open },
@@ -128,15 +194,12 @@
 		}
 
 		if ( 'list' === control ) {
-			var value = Array.isArray( current ) ? current : ( def.default || [] );
-			return el( components.TextareaControl, {
+			return el( ListField, {
 				key: 'mwm-f-' + fieldKey,
 				label: label,
 				help: help || __( 'Un elemento por línea.', TD ),
-				value: value.join( '\n' ),
-				onChange: function ( v ) {
-					onChange( v.split( '\n' ).map( function ( s ) { return s.trim(); } ).filter( function ( s ) { return s.length; } ) );
-				},
+				value: Array.isArray( current ) ? current : ( def.default || [] ),
+				onChange: onChange,
 			} );
 		}
 
@@ -176,13 +239,12 @@
 		}
 
 		if ( 'number' === control ) {
-			return el( components.TextControl, {
+			return el( NumberField, {
 				key: 'mwm-f-' + fieldKey,
 				label: label,
 				help: help,
-				type: 'number',
 				value: null != current ? current : ( def.default || 0 ),
-				onChange: function ( v ) { onChange( parseInt( v, 10 ) || 0 ); },
+				onChange: onChange,
 			} );
 		}
 
@@ -245,6 +307,9 @@
 		var rows = items.map( function ( item, idx ) {
 			var subFields = Object.keys( itemSchema ).map( function ( subKey ) {
 				var subDef = itemSchema[ subKey ] || {};
+				if ( ! subDef.control && ! subDef.label ) {
+					return null; // Sub-campo técnico sin UI (p. ej. fallback de gallery-grid).
+				}
 				if ( ! isVisible( subDef, item ) ) {
 					return null;
 				}
@@ -346,14 +411,25 @@
 			groups[ panel ].push( field );
 		} );
 
+		// El panel por defecto ("Contenido") siempre primero y abierto, aunque el primer attribute sea de diseño.
+		var di = order.indexOf( defaultPanel );
+		if ( di > 0 ) {
+			order.splice( di, 1 );
+			order.unshift( defaultPanel );
+		}
+
 		return order.map( function ( panel, i ) {
 			return el( components.PanelBody, { key: 'mwm-p-' + panel, title: panel, initialOpen: 0 === i }, groups[ panel ] );
 		} );
 	}
 
-	function currentPostId() {
-		var ed = data.select( 'core/editor' );
-		return ed && ed.getCurrentPostId ? ed.getCurrentPostId() : 0;
+	/**
+	 * ID numérico del post que se edita (0 en el editor del sitio: allí el ID es "tema//plantilla").
+	 */
+	function currentPostId( select ) {
+		var ed = select( 'core/editor' );
+		var id = ed && ed.getCurrentPostId ? ed.getCurrentPostId() : 0;
+		return /^\d+$/.test( String( id ) ) ? parseInt( id, 10 ) : 0;
 	}
 
 	/* ---------- 1. Bloques ---------- */
@@ -378,7 +454,10 @@
 			usesContext: meta.usesContext || [],
 			edit: function ( props ) {
 				var blockProps = blockEditor.useBlockProps( { className: 'mwm-editor-block' } );
-				var postId = data.useSelect( function () { return currentPostId(); }, [] );
+				var editedId = data.useSelect( function ( select ) { return currentPostId( select ); }, [] );
+				// En plantillas con Query Loop el contexto manda; si no, el post que se edita.
+				var ctxId = props.context && /^\d+$/.test( String( props.context.postId ) ) ? parseInt( props.context.postId, 10 ) : 0;
+				var postId = ctxId || editedId;
 
 				var panels = buildPanels(
 					attributes,
@@ -399,7 +478,7 @@
 						{ key: 'mwm-cf7', title: __( 'Formulario', TD ), initialOpen: false },
 						el( components.TextControl, {
 							label: __( 'ID del formulario Contact Form 7', TD ),
-							help: __( 'ID numérico o hash de Contact Form 7. Vacío = formulario de ejemplo sin envío.', TD ),
+							help: __( 'ID numérico o hash de Contact Form 7. Vacío = el formulario de Ajustes; si no existe, se muestra un aviso con el email de contacto.', TD ),
 							value: props.attributes.formId || '',
 							onChange: function ( value ) {
 								props.setAttributes( { formId: value.replace( /[^A-Za-z0-9_-]/g, '' ) } );
@@ -415,6 +494,8 @@
 					block: meta.name,
 					attributes: props.attributes,
 					urlQueryArgs: postId ? { post_id: postId } : {},
+					// POST: con repeaters largos (FAQ, equipo…) la URL GET supera el límite (414).
+					httpMethod: 'POST',
 					skipBlockSupportAttributes: true,
 				} );
 
@@ -422,7 +503,9 @@
 					return el( Fragment, null, inspector,
 						el( 'div', blockProps,
 							preview,
-							el( 'div', { className: 'mwm-editor-inner' },
+							// Zona editable alineada con el contenedor del front (1280px + gutter).
+							el( 'div', { className: 'mwm-editor-inner mwm-container' },
+								el( 'p', { className: 'mwm-editor-inner__label' }, __( 'Contenido del bloque', TD ) ),
 								el( blockEditor.InnerBlocks, { templateLock: false } )
 							)
 						)

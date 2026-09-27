@@ -5,7 +5,7 @@
 	"title": "Tarjeta promocional con imagen",
 	"category": "uca-secciones",
 	"icon": "align-pull-left",
-	"description": "Tarjeta partida imagen + texto (ServicesAndOlivillo.jsx → OlivilloHero): foto con ubicación y cifra superpuestas, antetítulo, título, texto, rejilla de datos clave y dos botones.",
+	"description": "Tarjeta partida imagen + texto: foto con ubicación y cifra superpuestas, antetítulo, título, texto, rejilla de datos clave y dos botones.",
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "Edificio El Olivillo, coworking UCA Emprende, casco histórico de Cádiz" }, "control": "media", "label": "Imagen", "panel": "Imagen", "help": "Vacío = foto de El Olivillo de la maqueta." },

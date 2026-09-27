@@ -147,12 +147,9 @@ class Meta_Schema {
 					'desc'         => array( 'type' => 'string', 'control' => 'textarea', 'label' => __( 'Descripción corta', 'ucaemprende' ) ),
 					'cierre'       => array( 'type' => 'string', 'control' => 'date', 'label' => __( 'Fecha de cierre', 'ucaemprende' ) ),
 					'tono'         => array( 'type' => 'string', 'control' => 'select', 'label' => __( 'Tono', 'ucaemprende' ), 'default' => 'primary', 'options' => self::TONES ),
-					'edicion'      => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Edición (p. ej. XXIII edición · 2026)', 'ucaemprende' ) ),
-					'dotacion'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Dotación', 'ucaemprende' ) ),
-					'cta_texto'    => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Texto del botón', 'ucaemprende' ), 'default' => 'Presentar proyecto' ),
+					'cta_texto'    => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Texto del botón', 'ucaemprende' ), 'help' => __( 'Vacío = el texto del bloque (Presentar proyecto).', 'ucaemprende' ) ),
 					'cta_url'      => array( 'type' => 'string', 'control' => 'url', 'label' => __( 'URL del botón', 'ucaemprende' ) ),
 					'bases_url'    => array( 'type' => 'string', 'control' => 'url', 'label' => __( 'URL de las bases', 'ucaemprende' ) ),
-					'programa_id'  => array( 'type' => 'integer', 'control' => 'number', 'label' => __( 'ID del programa relacionado (opcional)', 'ucaemprende' ) ),
 				),
 			),
 			'startup'      => array(

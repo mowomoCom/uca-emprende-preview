@@ -20,14 +20,3 @@
 .mwm-field-repeater .components-base-control,
 .mwm-uca-meta-panel .components-base-control { margin-bottom: 12px; }
 
-/* Vista previa en el lienzo */
-.mwm-editor-block { position: relative; }
-.mwm-editor-block .components-placeholder { min-height: 80px; }
-.mwm-editor-inner {
-	outline: 1px dashed rgba(0, 88, 119, 0.25);
-	outline-offset: 4px;
-	margin: 8px 0 24px;
-	padding: 8px 0;
-}
-/* Los enlaces de la vista SSR no deben navegar dentro del editor */
-.mwm-editor-block a { pointer-events: none; }

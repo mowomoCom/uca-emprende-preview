@@ -5,7 +5,7 @@
 	"title": "Ficha · etiquetas y compartir",
 	"category": "uca-single",
 	"icon": "tag",
-	"description": "Etiquetas (#tag) del post actual y botones de compartir en X/Twitter, LinkedIn y Facebook, más compartir nativo si el navegador lo admite (ArticuloPage.jsx :99-113; en la actividad solo etiquetas).",
+	"description": "Etiquetas (#tag) del post actual y botones de compartir en X/Twitter, LinkedIn y Facebook, más compartir nativo si el navegador lo admite.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

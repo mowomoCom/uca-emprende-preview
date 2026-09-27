@@ -26,7 +26,8 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--mwm-font); color: var(--mwm-text); }
 .wp-block-post-content > [class*="wp-block-mwm-"]:first-child { margin-block-start: 0; }
 
 *:focus-visible {
-	outline: none;
+	outline: 2px solid transparent; /* visible en modo alto contraste (forced-colors) */
+	outline-offset: 2px;
 	box-shadow: var(--mwm-shadow-focus);
 	border-radius: var(--mwm-radius-sm);
 }

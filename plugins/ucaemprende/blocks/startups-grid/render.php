@@ -62,11 +62,12 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-startups-gri
 		<?php endif; ?>
 
 		<?php if ( $mwm_all ) : ?>
-			<p class="mwm-startups-grid__count" aria-live="polite" data-mwm-startups-count></p>
+			<?php $mwm_visible = $mwm_current ? count( wp_list_filter( $mwm_all, array( 'sector_slug' => $mwm_current ) ) ) : count( $mwm_all ); ?>
+			<p class="mwm-startups-grid__count" aria-live="polite" data-mwm-startups-count><?php echo esc_html( 1 === $mwm_visible ? __( '1 startup', 'ucaemprende' ) : sprintf( /* translators: %d: número de startups */ __( '%d startups', 'ucaemprende' ), $mwm_visible ) ); ?></p>
 			<div class="mwm-stories__grid mwm-startups-grid__grid">
 				<?php
 				foreach ( $mwm_all as $mwm_s ) {
-					$mwm_card = mwm_uca_stories_card( $mwm_s );
+					$mwm_card = mwm_uca_stories_card( $mwm_s, '' === (string) $attributes['title'] ? 'h2' : 'h3' );
 					if ( $mwm_current && $mwm_s['sector_slug'] !== $mwm_current ) {
 						$mwm_card = preg_replace( '/^<article /', '<article hidden ', ltrim( $mwm_card ), 1 );
 					}

@@ -5,7 +5,7 @@
 	"title": "Relacionados",
 	"category": "uca-dinamicos",
 	"icon": "screenoptions",
-	"description": "Tres tarjetas relacionadas con la ficha actual sobre fondo alternativo: próximas actividades, otros programas o artículos de la misma categoría (ActividadDetalle.jsx, ProgramaPage.jsx y ArticuloPage.jsx).",
+	"description": "Tres tarjetas relacionadas con la ficha actual sobre fondo alternativo: próximas actividades, otros programas o artículos de la misma categoría.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

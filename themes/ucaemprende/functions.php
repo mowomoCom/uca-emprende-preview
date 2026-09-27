@@ -32,7 +32,7 @@ function mwm_uca_theme_setup() {
 
 	add_image_size( 'mwm-square', 640, 640, true );
 
-	add_editor_style( array( 'assets/css/variables.css', 'assets/css/global.css' ) );
+	add_editor_style( array( 'assets/css/variables.css', 'assets/css/global.css', 'assets/css/cf7.css' ) );
 }
 add_action( 'after_setup_theme', 'mwm_uca_theme_setup' );
 
@@ -55,7 +55,7 @@ add_action( 'wp_enqueue_scripts', 'mwm_uca_theme_assets' );
  */
 function mwm_uca_preload_fonts() {
 	$uri = get_template_directory_uri() . '/assets/fonts/';
-	foreach ( array( 'Lato-Regular.ttf', 'Lato-Black.ttf' ) as $f ) {
+	foreach ( array( 'Lato-Regular.ttf', 'Lato-Bold.ttf', 'Lato-Black.ttf' ) as $f ) {
 		printf( '<link rel="preload" href="%s" as="font" type="font/ttf" crossorigin>' . "\n", esc_url( $uri . $f ) );
 	}
 }
