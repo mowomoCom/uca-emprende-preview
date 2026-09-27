@@ -1,0 +1,46 @@
+/* ========== FICHA · TARJETA DE PERSONA (ponente / autor) ========== */
+
+/* 1. Caja */
+.mwm-person-card__box {
+	display: flex;
+	gap: 20px;
+	align-items: flex-start;
+	background: var(--mwm-bg-alt);
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-lg);
+	padding: 24px;
+}
+
+/* 2. Elementos */
+.mwm-person-card__avatar {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background: var(--mwm-brand-tint);
+	color: var(--mwm-primary);
+	font-size: 26px;
+	font-weight: 900;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+.mwm-person-card__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mwm-person-card__name { font-size: 19px; font-weight: 900; line-height: 1.3; color: var(--mwm-text); margin: 0; }
+.mwm-person-card__role { font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--mwm-accent); margin: 3px 0 10px; }
+.mwm-person-card__bio { font-size: 15px; line-height: 1.6; color: var(--mwm-text-body); margin: 0; }
+.mwm-person-card__role:last-child { margin-bottom: 0; }
+
+/* Variante autor (caja de autor del artículo) */
+.mwm-person-card.is-author { margin: 32px 0 0; }
+.mwm-person-card.is-author .mwm-person-card__box { padding: 28px; }
+.mwm-person-card.is-author .mwm-person-card__avatar { width: 64px; height: 64px; font-size: 22px; }
+.mwm-person-card.is-author .mwm-person-card__name { font-size: 18px; }
+.mwm-person-card.is-author .mwm-person-card__role { margin-bottom: 8px; }
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-person-card__box { padding: 20px; gap: 16px; }
+	.mwm-person-card__avatar { width: 56px; height: 56px; font-size: 20px; }
+}

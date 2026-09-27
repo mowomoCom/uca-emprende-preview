@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/promo-card",
+	"title": "Tarjeta promocional con imagen",
+	"category": "uca-secciones",
+	"icon": "align-pull-left",
+	"description": "Tarjeta partida imagen + texto (ServicesAndOlivillo.jsx → OlivilloHero): foto con ubicación y cifra superpuestas, antetítulo, título, texto, rejilla de datos clave y dos botones.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "Edificio El Olivillo, coworking UCA Emprende, casco histórico de Cádiz" }, "control": "media", "label": "Imagen", "panel": "Imagen", "help": "Vacío = foto de El Olivillo de la maqueta." },
+		"location": { "type": "string", "default": "Casco histórico · Cádiz", "control": "text", "label": "Píldora de ubicación", "panel": "Imagen" },
+		"figure": { "type": "string", "default": "600", "control": "text", "label": "Cifra", "panel": "Imagen" },
+		"figureSuffix": { "type": "string", "default": "m²", "control": "text", "label": "Sufijo de la cifra (naranja)", "panel": "Imagen" },
+		"figureLabel": { "type": "string", "default": "De espacio para tu proyecto", "control": "text", "label": "Etiqueta de la cifra", "panel": "Imagen" },
+		"eyebrow": { "type": "string", "default": "Coworking El Olivillo", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Un antiguo cine convertido en laboratorio de ideas.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"text": { "type": "string", "default": "En la calle del Olivillo, a dos minutos de la playa de la Caleta. 600 m² con puestos de trabajo, dos salas de reuniones, zona maker y café. Una comunidad activa de <strong>80+ emprendedores UCA</strong> trabajando cada día.", "control": "richtext", "label": "Texto" },
+		"facts": {
+			"type": "array",
+			"default": [
+				{ "label": "Puesto fijo", "value": "85 € / mes" },
+				{ "label": "Puesto flex", "value": "45 € / mes" },
+				{ "label": "Sala reuniones", "value": "Incluida" },
+				{ "label": "Mentoring semanal", "value": "Incluido" }
+			],
+			"control": "repeater",
+			"label": "Datos clave",
+			"item": {
+				"label": { "type": "string", "control": "text", "label": "Clave" },
+				"value": { "type": "string", "control": "text", "label": "Valor" }
+			}
+		},
+		"primaryLabel": { "type": "string", "default": "Reservar visita", "control": "text", "label": "Botón principal · texto", "panel": "Botones" },
+		"primaryUrl": { "type": "string", "default": "/coworking/", "control": "url", "label": "Botón principal · enlace", "panel": "Botones" },
+		"secondaryLabel": { "type": "string", "default": "Tarifas y planos", "control": "text", "label": "Botón secundario · texto", "panel": "Botones" },
+		"secondaryUrl": { "type": "string", "default": "/coworking/", "control": "url", "label": "Botón secundario · enlace", "panel": "Botones" },
+		"reverse": { "type": "boolean", "default": false, "control": "toggle", "label": "Imagen a la derecha", "panel": "Diseño" },
+		"background": { "type": "string", "default": "alt", "control": "select", "label": "Fondo de la sección", "options": [ { "value": "alt", "label": "Gris claro" }, { "value": "white", "label": "Blanco" } ], "panel": "Diseño" },
+		"padTop": { "type": "boolean", "default": false, "control": "toggle", "label": "Espacio superior", "help": "Desactivado = pegado a la sección anterior (como en la home).", "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

@@ -1,0 +1,104 @@
+/* ========== REJILLA DEL BLOG (BlogPage.jsx → filtros + grid) y TARJETA (Cards.jsx → BlogCard) ========== */
+
+/* 1. Wrapper */
+.mwm-blog-grid { padding: 40px 0 96px; background: var(--mwm-bg); scroll-margin-top: calc(var(--mwm-header-h) + 16px); }
+.mwm-blog-grid[aria-busy="true"] .mwm-blog-grid__results { opacity: 0.5; transition: opacity var(--mwm-dur); }
+
+/* 2. Filtros */
+.mwm-blog-grid__filters { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--mwm-border-subtle); }
+.mwm-blog-grid__filters ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mwm-blog-grid__filters li { margin: 0; }
+
+/* 3. Rejilla */
+.mwm-blog-grid__grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+.mwm-blog-grid__grid > li { margin: 0; display: flex; }
+.mwm-blog-grid__grid > li > .mwm-blog-card { flex: 1; }
+
+/* Estado vacío */
+.mwm-blog-grid__empty { text-align: center; padding: 72px 0; color: var(--mwm-text-secondary); }
+.mwm-blog-grid__empty p { font-size: 16px; margin: 0 0 16px; }
+
+/* Paginación */
+.mwm-blog-grid__pagination { margin-top: 48px; }
+.mwm-blog-grid__pagination ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.mwm-blog-grid__pagination li { margin: 0; }
+.mwm-blog-grid__pagination .page-numbers {
+	min-width: 44px;
+	height: 44px;
+	padding: 0 12px;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--mwm-radius-full);
+	border: 1px solid var(--mwm-border-subtle);
+	background: #fff;
+	color: var(--mwm-text-body);
+	font-family: var(--mwm-font);
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: all var(--mwm-dur-fast) ease;
+}
+.mwm-blog-grid__pagination a.page-numbers:hover { border-color: var(--mwm-primary); color: var(--mwm-primary); }
+.mwm-blog-grid__pagination .page-numbers.current { background: var(--mwm-primary); border-color: var(--mwm-primary); color: #fff; }
+.mwm-blog-grid__pagination .page-numbers.dots { border-color: transparent; background: transparent; min-width: 24px; padding: 0; }
+
+/* ---------- Tarjeta de artículo (reutilizable: mwm_uca_blog_card) ---------- */
+.mwm-blog-card {
+	position: relative;
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-lg);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: transform var(--mwm-dur-slow) var(--mwm-ease-out), box-shadow var(--mwm-dur-slow) var(--mwm-ease-out);
+}
+.mwm-blog-card__media {
+	aspect-ratio: 16 / 10;
+	background: linear-gradient(135deg, var(--mwm-primary), var(--mwm-dark));
+	overflow: hidden;
+}
+.mwm-blog-card__media img,
+.mwm-blog-card__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mwm-blog-card__body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.mwm-blog-card__cat { align-self: flex-start; }
+.mwm-blog-card__title {
+	font-size: 20px;
+	line-height: 1.3;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--mwm-text);
+	margin: 0;
+}
+.mwm-blog-card__link { color: inherit; text-decoration: none; }
+/* Toda la tarjeta es clicable a través del enlace del título */
+.mwm-blog-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.mwm-blog-card__excerpt { font-size: 14px; line-height: 1.55; color: var(--mwm-text-body); margin: 0; }
+.mwm-blog-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 12px; }
+.mwm-blog-card__date { font-size: 12px; color: var(--mwm-text-secondary); }
+.mwm-blog-card__more { font-size: 14px; font-weight: 700; color: var(--mwm-primary); white-space: nowrap; }
+
+/* 4. Hover / focus */
+.mwm-blog-card:hover,
+.mwm-blog-card:focus-within { transform: translateY(-4px); box-shadow: var(--mwm-shadow-lg); }
+.mwm-blog-card__link:focus-visible { box-shadow: none; }
+.mwm-blog-card__link:focus-visible::after { box-shadow: var(--mwm-shadow-focus); }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-blog-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+	.mwm-blog-grid { padding-bottom: var(--mwm-section-y); }
+	.mwm-blog-grid__grid { grid-template-columns: minmax(0, 1fr); }
+}

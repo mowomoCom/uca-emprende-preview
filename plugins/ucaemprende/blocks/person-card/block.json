@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/person-card",
+	"title": "Ficha · tarjeta de persona",
+	"category": "uca-single",
+	"icon": "id",
+	"description": "Tarjeta de persona con avatar, nombre, cargo y bio (ActividadDetalle.jsx «Quién lo imparte», ArticuloPage.jsx caja de autor). Lee el ponente de la actividad, el autor del artículo (cargo en el perfil de usuario) o datos propios.",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"title": { "type": "string", "default": "", "control": "text", "label": "Título (opcional)", "help": "Vacío = sin título (caja de autor del artículo)." },
+		"source": {
+			"type": "string",
+			"default": "ponente",
+			"control": "select",
+			"label": "Origen de los datos",
+			"options": [
+				{ "value": "ponente", "label": "Actividad · Ponente" },
+				{ "value": "author", "label": "Autor del artículo" },
+				{ "value": "manual", "label": "Datos propios" }
+			]
+		},
+		"name": { "type": "string", "default": "Elena Casado", "control": "text", "label": "Nombre", "showIf": { "source": "manual" } },
+		"role": { "type": "string", "default": "Fundadora de Mareo Lab · mentora UCA Emprende", "control": "text", "label": "Cargo", "showIf": { "source": "manual" } },
+		"bio": { "type": "string", "default": "Ha acompañado a más de 40 equipos en fase temprana. Antes fue responsable de producto en dos startups del entorno andaluz.", "control": "textarea", "label": "Bio", "showIf": { "source": "manual" } },
+		"photo": { "type": "object", "control": "media", "label": "Foto (opcional)", "showIf": { "source": "manual" } }
+	},
+	"supports": { "html": false },
+	"render": "file:./render.php",
+	"style": [ "mwm-body-section-style", "file:./style.css" ]
+}

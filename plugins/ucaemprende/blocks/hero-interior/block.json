@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/hero-interior",
+	"title": "Hero interior",
+	"category": "uca-secciones",
+	"icon": "cover-image",
+	"description": "Cabecera de las páginas interiores (actividades, programas, blog, sobre, contacto, legales): migas de pan, antetítulo, H1, entradilla y CTAs. Variantes simple, con buscador de actividades y legal (fecha de última actualización).",
+	"textdomain": "ucaemprende",
+	"keywords": [ "hero", "cabecera", "título", "buscador" ],
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "simple",
+			"control": "select",
+			"label": "Variante",
+			"panel": "Diseño",
+			"options": [
+				{ "value": "simple", "label": "Simple" },
+				{ "value": "buscador", "label": "Con buscador de actividades" },
+				{ "value": "legal", "label": "Legal (fecha de actualización)" }
+			]
+		},
+		"size": {
+			"type": "string",
+			"default": "auto",
+			"control": "select",
+			"label": "Tamaño del título",
+			"panel": "Diseño",
+			"help": "Automático: legal 56px, simple 76px, buscador 92px.",
+			"options": [
+				{ "value": "auto", "label": "Automático según variante" },
+				{ "value": "m", "label": "M · 56px (legales)" },
+				{ "value": "l", "label": "L · 76px (programas, sobre, blog, contacto)" },
+				{ "value": "xl", "label": "XL · 92px (actividades)" }
+			]
+		},
+		"breadcrumb": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar migas de pan", "panel": "Diseño" },
+		"fromPost": { "type": "boolean", "default": false, "control": "toggle", "label": "Usar título y extracto de la página", "panel": "Diseño", "help": "Si el título o la entradilla están vacíos (o con el texto por defecto) se usan los de la página/entrada actual." },
+		"fromArchive": { "type": "boolean", "default": false, "control": "toggle", "label": "Usar título del archivo o búsqueda", "panel": "Diseño", "help": "Para plantillas de blog, categorías y resultados de búsqueda." },
+		"eyebrow": { "type": "string", "default": "Programas UCA Emprende", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Un itinerario para cada ==momento== de tu proyecto.", "control": "textarea", "label": "Título (H1)", "help": "*cursiva* y ==naranja== para destacar; salto de línea = <br>." },
+		"lead": { "type": "string", "default": "Da igual si vienes con una idea en una servilleta o con un prototipo y tus primeros clientes. Hay un programa diseñado para el punto exacto en el que estás.", "control": "richtext", "label": "Entradilla" },
+		"ctaLabel": { "type": "string", "default": "", "control": "text", "label": "Botón principal · texto", "panel": "Botones" },
+		"ctaUrl": { "type": "string", "default": "", "control": "url", "label": "Botón principal · enlace", "panel": "Botones" },
+		"cta2Label": { "type": "string", "default": "", "control": "text", "label": "Botón secundario · texto", "panel": "Botones" },
+		"cta2Url": { "type": "string", "default": "", "control": "url", "label": "Botón secundario · enlace", "panel": "Botones" },
+		"searchLabel": { "type": "string", "default": "Busca una actividad", "control": "text", "label": "Etiqueta del buscador", "panel": "Buscador", "showIf": { "variant": "buscador" } },
+		"searchPlaceholder": { "type": "string", "default": "p. ej. validación, mentoring, becas...", "control": "text", "label": "Texto de ejemplo del buscador", "panel": "Buscador", "showIf": { "variant": "buscador" } },
+		"suggestionsLabel": { "type": "string", "default": "Sugerencias:", "control": "text", "label": "Título de sugerencias", "panel": "Buscador", "showIf": { "variant": "buscador" } },
+		"suggestions": { "type": "array", "default": [ "Premio Atrévete", "El Olivillo", "Demo Day" ], "control": "list", "label": "Sugerencias (una por línea)", "panel": "Buscador", "showIf": { "variant": "buscador" } },
+		"updatedLabel": { "type": "string", "default": "Última actualización:", "control": "text", "label": "Texto de fecha", "panel": "Diseño", "showIf": { "variant": "legal" }, "help": "Se completa con el mes y año de la última modificación de la página." },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

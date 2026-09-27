@@ -1,0 +1,29 @@
+/* ============================================================
+   mwm/section-header — Sección con cabecera + bloques nativos
+   Reutiliza .mwm-section-head (global.css).
+   ============================================================ */
+
+/* 1. Wrapper */
+.mwm-section-header.is-pad-lg { padding-block: var(--mwm-section-y); }
+.mwm-section-header.is-pad-md { padding-block: 96px; }
+.mwm-section-header.is-pad-sm { padding-block: var(--mwm-section-y-sm); }
+.mwm-section-header.is-pad-none { padding-block: 0; }
+
+/* 2. Elementos */
+.mwm-section-header .mwm-section-head { margin-bottom: 48px; }
+.mwm-section-header.is-empty .mwm-section-head { margin-bottom: 0; }
+.mwm-section-header .mwm-section-head__text { max-width: 620px; }
+.mwm-section-header .mwm-section-head.is-center .mwm-section-head__text { max-width: 720px; }
+.mwm-section-header .mwm-section-head__title.is-sm { line-height: 1.05; letter-spacing: -0.02em; }
+.mwm-section-header .mwm-section-head__lead a { color: var(--mwm-primary); }
+.mwm-section-header__cta { flex-shrink: 0; }
+
+/* Bloques nativos debajo de la cabecera */
+.mwm-section-header__body > :first-child { margin-top: 0; }
+.mwm-section-header__body > :last-child { margin-bottom: 0; }
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-section-header.is-pad-md { padding-block: var(--mwm-section-y); }
+	.mwm-section-header .mwm-section-head { margin-bottom: 32px; }
+}

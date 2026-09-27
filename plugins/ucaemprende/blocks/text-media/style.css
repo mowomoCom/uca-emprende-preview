@@ -1,0 +1,84 @@
+/* ============================================================
+   mwm/text-media — Texto + foto con cifras (SobrePage.jsx → misión)
+   ============================================================ */
+
+/* 1. Wrapper */
+.mwm-text-media { padding-block: 80px; }
+
+/* 2. Elementos */
+.mwm-text-media__grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 64px;
+	align-items: center;
+}
+.mwm-text-media.is-image-left .mwm-text-media__media { order: -1; }
+.mwm-text-media.has-stats .mwm-text-media__grid { margin-bottom: 64px; }
+
+.mwm-text-media__title {
+	font-size: 40px;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 12px 0 16px;
+	text-wrap: balance;
+}
+.mwm-text-media__p {
+	font-size: var(--mwm-fs-body);
+	line-height: 1.7;
+	color: var(--mwm-text-body);
+	margin: 0 0 16px;
+}
+.mwm-text-media__p:last-child { margin-bottom: 0; }
+.mwm-text-media__p strong { color: var(--mwm-text); }
+.mwm-text-media__p a { color: var(--mwm-primary); text-underline-offset: 3px; }
+
+.mwm-text-media__media {
+	border-radius: var(--mwm-radius-2xl);
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	box-shadow: var(--mwm-shadow-lg);
+	background: var(--mwm-brand-tint);
+}
+.mwm-text-media__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 3. Cifras (StatBlock) */
+.mwm-text-media__stats {
+	list-style: none;
+	margin: 0;
+	padding: 48px 0 0;
+	border-top: 1px solid var(--mwm-border-subtle);
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 32px;
+}
+.mwm-text-media__stat { text-align: center; }
+.mwm-text-media__stat-value {
+	font-size: 72px;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--mwm-primary);
+	margin: 0;
+}
+.mwm-text-media__stat-value span { color: var(--mwm-accent); }
+.mwm-text-media__stat-label {
+	margin: 8px 0 0;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mwm-text-secondary);
+}
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-text-media__stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+	.mwm-text-media__grid { grid-template-columns: 1fr; }
+	.mwm-text-media.is-image-left .mwm-text-media__media { order: 0; }
+	.mwm-text-media__title { font-size: var(--mwm-fs-h2-sm); }
+	.mwm-text-media__stats { grid-template-columns: 1fr; }
+}

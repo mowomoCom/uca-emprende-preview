@@ -1,0 +1,100 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/feature-grid",
+	"title": "Rejilla de características",
+	"category": "uca-secciones",
+	"icon": "grid-view",
+	"description": "Rejilla icono + título + descripción. Variantes: itinerario unido (Programas), tarjetas (equipamiento de Coworking), sin tarjeta (valores de Sobre) y «Qué incluye» del single de programa (lee el metacampo del programa).",
+	"textdomain": "ucaemprende",
+	"keywords": [ "iconos", "itinerario", "valores", "equipamiento", "incluye" ],
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "", "control": "text", "label": "Antetítulo", "showIf": { "variant": [ "joined", "cards", "plain" ] } },
+		"title": { "type": "string", "default": "", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar. En «Qué incluye» es el H2 del bloque de la ficha." },
+		"lead": { "type": "string", "default": "", "control": "textarea", "label": "Entradilla", "showIf": { "variant": [ "joined", "cards", "plain" ] } },
+		"source": {
+			"type": "string",
+			"default": "manual",
+			"control": "select",
+			"label": "Origen de los elementos",
+			"help": "«Qué incluye del programa» lee el metacampo del programa actual (o del primer programa publicado).",
+			"options": [
+				{ "value": "manual", "label": "Manual (lista de abajo)" },
+				{ "value": "incluye", "label": "Qué incluye del programa" }
+			]
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{ "icon": "lightbulb", "number": "01", "title": "Explora", "desc": "Primera cita y validación de la idea." },
+				{ "icon": "graduationCap", "number": "02", "title": "Fórmate", "desc": "Talleres y máster para construir el modelo." },
+				{ "icon": "target", "number": "03", "title": "Lanza", "desc": "Programas intensivos y prototipo en el mercado." },
+				{ "icon": "euro", "number": "04", "title": "Escala", "desc": "Financiación, inversores y red alumni." }
+			],
+			"control": "repeater",
+			"label": "Elementos",
+			"showIf": { "source": "manual" },
+			"item": {
+				"icon": { "type": "string", "control": "select", "label": "Icono", "options": [{"value":"lightbulb","label":"Bombilla"},{"value":"graduationCap","label":"Birrete"},{"value":"target","label":"Diana"},{"value":"euro","label":"Euro"},{"value":"award","label":"Medalla"},{"value":"sparkles","label":"Destellos"},{"value":"users","label":"Personas"},{"value":"home","label":"Casa"},{"value":"briefcase","label":"Maletín"},{"value":"book","label":"Libro"},{"value":"calendar","label":"Calendario"},{"value":"clock","label":"Reloj"},{"value":"mapPin","label":"Ubicación"},{"value":"play","label":"Play"},{"value":"star","label":"Estrella"},{"value":"send","label":"Enviar"},{"value":"phone","label":"Teléfono"},{"value":"mail","label":"Email"},{"value":"wifi","label":"Wifi"},{"value":"coffee","label":"Café"},{"value":"monitor","label":"Pantalla"},{"value":"lock","label":"Candado"},{"value":"heart","label":"Corazón"},{"value":"globe","label":"Mundo"},{"value":"trendingUp","label":"Crecimiento"},{"value":"check","label":"Check"}] },
+				"number": { "type": "string", "control": "text", "label": "Número (p. ej. 01)" },
+				"title": { "type": "string", "control": "text", "label": "Título" },
+				"desc": { "type": "string", "control": "textarea", "label": "Descripción" }
+			}
+		},
+		"variant": {
+			"type": "string",
+			"default": "joined",
+			"control": "select",
+			"label": "Variante",
+			"panel": "Diseño",
+			"options": [
+				{ "value": "joined", "label": "Celdas unidas en una caja (itinerario)" },
+				{ "value": "cards", "label": "Tarjetas (equipamiento)" },
+				{ "value": "plain", "label": "Sin tarjeta (valores)" },
+				{ "value": "includes", "label": "Qué incluye (dentro de una ficha)" }
+			]
+		},
+		"columns": {
+			"type": [ "integer", "string" ],
+			"default": 4,
+			"control": "select",
+			"label": "Columnas",
+			"panel": "Diseño",
+			"options": [
+				{ "value": "2", "label": "2" },
+				{ "value": "3", "label": "3" },
+				{ "value": "4", "label": "4" }
+			]
+		},
+		"showNumbers": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar números", "help": "Junto al icono (se usa el número de cada elemento).", "panel": "Diseño" },
+		"background": {
+			"type": "string",
+			"default": "white",
+			"control": "select",
+			"label": "Fondo de la sección",
+			"panel": "Diseño",
+			"showIf": { "variant": [ "joined", "cards", "plain" ] },
+			"options": [
+				{ "value": "white", "label": "Blanco" },
+				{ "value": "alt", "label": "Gris claro" }
+			]
+		},
+		"spacing": {
+			"type": "string",
+			"default": "default",
+			"control": "select",
+			"label": "Espaciado vertical",
+			"panel": "Diseño",
+			"showIf": { "variant": [ "joined", "cards", "plain" ] },
+			"options": [
+				{ "value": "default", "label": "Normal" },
+				{ "value": "flush", "label": "Pegado arriba (tras un hero)" }
+			]
+		},
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

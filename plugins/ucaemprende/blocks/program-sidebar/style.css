@@ -1,0 +1,77 @@
+/* ========== FICHA DE PROGRAMA · TARJETA DE CONVOCATORIA (ProgramaPage.jsx → aside) ========== */
+
+/* 1. Wrapper */
+.mwm-program-sidebar {
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-xl);
+	box-shadow: var(--mwm-shadow-lg);
+	padding: 28px;
+	font-family: var(--mwm-font);
+	box-sizing: border-box;
+}
+
+/* 2. Estado */
+.mwm-program-sidebar__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: var(--mwm-accent-tint);
+	color: var(--mwm-accent);
+	border-radius: var(--mwm-radius-full);
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.mwm-program-sidebar.is-cerrada .mwm-program-sidebar__status { background: var(--mwm-bg-muted); color: var(--mwm-text-secondary); }
+.mwm-program-sidebar.is-proximamente .mwm-program-sidebar__status { background: var(--mwm-brand-tint); color: var(--mwm-primary); }
+
+/* 3. Filas */
+.mwm-program-sidebar__rows {
+	display: grid;
+	gap: 12px;
+	margin: 20px 0;
+	padding-bottom: 20px;
+	border-bottom: 1px solid var(--mwm-border-subtle);
+}
+.mwm-program-sidebar__rows:first-child { margin-top: 0; }
+.mwm-program-sidebar__row { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
+.mwm-program-sidebar__row-icon { color: var(--mwm-primary); margin-top: 1px; }
+.mwm-program-sidebar__row-key {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mwm-text-secondary);
+	line-height: 1.4;
+}
+.mwm-program-sidebar__row-value { font-size: 15px; font-weight: 700; color: var(--mwm-text); margin: 1px 0 0; line-height: 1.4; }
+
+/* Acciones */
+.mwm-program-sidebar .mwm-btn--block { width: 100%; }
+.mwm-program-sidebar__bases {
+	width: 100%;
+	margin-top: 10px;
+	box-sizing: border-box;
+	background: transparent;
+	border: 1px solid var(--mwm-border);
+	border-radius: var(--mwm-radius-md);
+	padding: 12px 16px;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--mwm-primary);
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: background var(--mwm-dur) var(--mwm-ease-out), border-color var(--mwm-dur);
+}
+.mwm-program-sidebar__note { font-size: 12px; line-height: 1.5; color: var(--mwm-text-secondary); margin: 16px 0 0; text-align: center; }
+
+/* 4. Hover */
+.mwm-program-sidebar__bases:hover { background: var(--mwm-brand-tint); border-color: var(--mwm-primary); color: var(--mwm-primary); }

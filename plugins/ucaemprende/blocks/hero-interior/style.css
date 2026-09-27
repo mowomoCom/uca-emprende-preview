@@ -1,0 +1,126 @@
+/* ========== HERO INTERIOR (páginas interiores) ========== */
+
+/* 1. Wrapper — fondo base + cuadrícula (.mwm-grid-bg) */
+.mwm-hero-interior {
+	background: var(--mwm-bg);
+	padding-top: 40px;
+	padding-bottom: 56px;
+	font-family: var(--mwm-font);
+}
+.mwm-hero-interior.is-buscador { padding-top: 56px; padding-bottom: 48px; }
+.mwm-hero-interior.is-legal { padding-top: 40px; padding-bottom: 40px; }
+.mwm-hero-interior .mwm-breadcrumb { margin-bottom: 28px; }
+.mwm-hero-interior.is-buscador .mwm-breadcrumb,
+.mwm-hero-interior.is-legal .mwm-breadcrumb { margin-bottom: 24px; }
+
+/* 2. Elementos */
+.mwm-hero-interior__grid { display: block; }
+.mwm-hero-interior__text { max-width: 860px; }
+
+.mwm-hero-interior__title {
+	font-size: 76px;
+	line-height: 1;
+	letter-spacing: -0.035em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 14px 0 24px;
+	text-wrap: balance;
+}
+.mwm-hero-interior.is-size-xl .mwm-hero-interior__title { font-size: 92px; line-height: 0.98; margin: 12px 0 24px; }
+.mwm-hero-interior.is-size-m .mwm-hero-interior__title { font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; margin: 12px 0 14px; }
+.mwm-hero-interior__title:last-child { margin-bottom: 0; }
+
+.mwm-hero-interior__lead {
+	font-size: 21px;
+	line-height: 1.55;
+	color: var(--mwm-text-body);
+	margin: 0;
+	max-width: 720px;
+}
+.mwm-hero-interior.is-size-xl .mwm-hero-interior__lead { font-size: 19px; max-width: 560px; }
+.mwm-hero-interior.is-size-m .mwm-hero-interior__lead { font-size: 19px; max-width: 640px; margin-bottom: 8px; }
+.mwm-hero-interior__lead strong { color: var(--mwm-text); font-weight: 700; }
+.mwm-hero-interior__lead a { color: var(--mwm-primary); }
+
+.mwm-hero-interior__updated { font-size: 13px; color: var(--mwm-text-secondary); margin: 0; }
+.mwm-hero-interior__ctas { margin-top: 32px; }
+
+/* Variante buscador: dos columnas 1.5fr / 1fr alineadas abajo */
+.mwm-hero-interior.is-buscador .mwm-hero-interior__grid {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr;
+	gap: 64px;
+	align-items: end;
+}
+.mwm-hero-interior.is-buscador .mwm-hero-interior__text { max-width: none; }
+
+/* 3. Tarjeta del buscador */
+.mwm-hero-interior__search {
+	background: #fff;
+	border-radius: var(--mwm-radius-xl);
+	box-shadow: var(--mwm-shadow-lg);
+	border: 1px solid var(--mwm-border-subtle);
+	padding: 24px;
+	margin: 0;
+}
+.mwm-hero-interior__search-label {
+	display: block;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--mwm-primary);
+	margin-bottom: 10px;
+}
+.mwm-hero-interior__search-field { position: relative; }
+.mwm-hero-interior__search-field .mwm-icon {
+	position: absolute;
+	left: 16px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--mwm-text-tertiary);
+	pointer-events: none;
+}
+.mwm-hero-interior__search-field input {
+	width: 100%;
+	padding: 14px 16px 14px 48px;
+	font-size: 16px;
+	font-family: var(--mwm-font);
+	border: 1px solid var(--mwm-border);
+	border-radius: var(--mwm-radius-md);
+	background: #fff;
+	color: var(--mwm-text);
+	box-sizing: border-box;
+	outline: none;
+	transition: border-color var(--mwm-dur-fast), box-shadow var(--mwm-dur-fast);
+}
+.mwm-hero-interior__search-field input::placeholder { color: var(--mwm-text-tertiary); }
+.mwm-hero-interior__suggestions {
+	margin-top: 12px;
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	font-size: 13px;
+	color: var(--mwm-text-secondary);
+}
+.mwm-hero-interior__suggestions-label { font-weight: 700; }
+.mwm-hero-interior__suggestions a {
+	color: var(--mwm-primary);
+	text-decoration: underline;
+	font-weight: 700;
+}
+
+/* 4. Hover / focus */
+.mwm-hero-interior__search-field input:focus { border-color: var(--mwm-primary); box-shadow: var(--mwm-shadow-focus); }
+.mwm-hero-interior__suggestions a:hover { color: var(--mwm-accent); }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-hero-interior.is-size-xl .mwm-hero-interior__title { font-size: 64px; }
+}
+@media (max-width: 760px) {
+	.mwm-hero-interior.is-buscador .mwm-hero-interior__grid { grid-template-columns: 1fr; gap: 28px; }
+	.mwm-hero-interior__title,
+	.mwm-hero-interior.is-size-m .mwm-hero-interior__title { font-size: clamp(36px, 10vw, 52px); }
+	.mwm-hero-interior.is-size-xl .mwm-hero-interior__title { font-size: clamp(40px, 11vw, 56px); }
+}

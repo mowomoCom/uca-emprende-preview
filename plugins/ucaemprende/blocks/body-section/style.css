@@ -1,0 +1,33 @@
+/* ========== FICHA · BLOQUE DE CONTENIDO (BodyBlock / PgBlock) ==========
+   .mwm-body-section__title lo reutilizan check-list, time-list, person-card y pill-list
+   (declaran esta hoja como dependencia en su block.json). */
+
+/* 1. Wrapper */
+.mwm-body-section,
+.mwm-body-block { margin: 0 0 44px; font-family: var(--mwm-font); }
+
+/* 2. Título */
+.mwm-body-section__title {
+	font-size: 24px;
+	line-height: 1.25;
+	font-weight: 900;
+	letter-spacing: -0.01em;
+	color: var(--mwm-text);
+	margin: 0 0 18px;
+}
+
+/* Contenido del post dentro de la ficha: párrafos de 17px como la maqueta */
+.mwm-body-section__content > :first-child { margin-top: 0; }
+.mwm-body-section__content > :last-child { margin-bottom: 0; }
+.mwm-body-section__content .wp-block-post-content > * { margin-block: 0 16px; }
+.mwm-body-section__content .wp-block-post-content > :last-child { margin-bottom: 0; }
+.mwm-body-section__content .wp-block-post-content > p,
+.mwm-body-section__content .mwm-prose p,
+.mwm-body-section__content > p {
+	font-size: var(--mwm-fs-body);
+	line-height: 1.7;
+	color: var(--mwm-text-body);
+	margin: 0 0 16px;
+}
+.mwm-body-section__content .wp-block-post-content > h2,
+.mwm-body-section__content .wp-block-post-content > h3 { margin: 32px 0 12px; }

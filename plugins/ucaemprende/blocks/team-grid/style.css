@@ -1,0 +1,71 @@
+/* ============================================================
+   mwm/team-grid — Equipo (SobrePage.jsx → equipo)
+   ============================================================ */
+
+/* 1. Wrapper */
+.mwm-team-grid { padding-block: 96px; scroll-margin-top: 100px; }
+
+/* 2. Cabecera */
+.mwm-team-grid__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 24px;
+	flex-wrap: wrap;
+	margin-bottom: 48px;
+}
+.mwm-team-grid__head-text { max-width: 620px; }
+.mwm-team-grid__title {
+	font-size: var(--mwm-fs-h2-sm);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 12px 0 0;
+	text-wrap: balance;
+}
+.mwm-team-grid__note {
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--mwm-text-secondary);
+	max-width: 320px;
+	margin: 0;
+}
+.mwm-team-grid__note a { color: var(--mwm-primary); }
+
+/* 3. Tarjetas */
+.mwm-team-grid__grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 24px;
+}
+.mwm-team-grid__card {
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-lg);
+	overflow: hidden;
+	margin: 0;
+}
+.mwm-team-grid__photo {
+	aspect-ratio: 1 / 1;
+	background: var(--mwm-brand-tint);
+	color: var(--mwm-primary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.mwm-team-grid__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mwm-team-grid__body { padding: 20px; }
+.mwm-team-grid__name { font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--mwm-text); margin: 0; }
+.mwm-team-grid__role { font-size: 13px; line-height: 1.4; color: var(--mwm-text-secondary); margin: 4px 0 0; }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-team-grid__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+	.mwm-team-grid__grid { grid-template-columns: 1fr; }
+}

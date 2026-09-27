@@ -131,8 +131,10 @@
 	font-size: 14px;
 	border-width: 1px !important;
 }
-.mwm-form .wpcf7 form.sent .wpcf7-response-output,
+form.mwm-form.sent .wpcf7-response-output,
 .mwm-form form.sent .wpcf7-response-output { border-color: #15803d !important; background: #e7f7ee; color: #15803d; }
+form.mwm-form.invalid .wpcf7-response-output,
+form.mwm-form.unaccepted .wpcf7-response-output { border-color: var(--mwm-accent) !important; background: var(--mwm-accent-tint); color: var(--mwm-text); }
 .mwm-form .wpcf7-not-valid-tip { font-size: 12px; margin-top: 6px; text-transform: none; letter-spacing: normal; }
 
 /* ---------- Variante sobre fondo oscuro / azul ---------- */
@@ -158,3 +160,7 @@
 	.mwm-form__inline .wpcf7-submit,
 	.mwm-form__inline .mwm-btn { width: 100%; }
 }
+
+/* CF7 envuelve en <p> el contenido de .mwm-form__inline: el <p> no debe romper el flex */
+.mwm-form__inline > p { display: contents; }
+.mwm-form__inline > p > br { display: none; }

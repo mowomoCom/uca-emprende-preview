@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/single-layout",
+	"title": "Ficha · cuerpo en dos columnas",
+	"category": "uca-single",
+	"icon": "columns",
+	"description": "Cuerpo de las fichas de actividad y programa (rejilla 1fr + 380px): los bloques interiores forman la columna principal y la columna lateral fija pinta la tarjeta de inscripción (mwm/activity-signup) o de convocatoria (mwm/program-sidebar).",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"aside": {
+			"type": "string",
+			"default": "activity",
+			"control": "select",
+			"label": "Columna lateral",
+			"options": [
+				{ "value": "activity", "label": "Tarjeta de inscripción (actividad)" },
+				{ "value": "program", "label": "Tarjeta de convocatoria (programa)" },
+				{ "value": "none", "label": "Sin columna lateral" }
+			]
+		},
+		"sticky": { "type": "boolean", "default": true, "control": "toggle", "label": "Columna lateral fija al hacer scroll", "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "mwmInnerBlocks": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

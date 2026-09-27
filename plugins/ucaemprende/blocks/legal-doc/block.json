@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/legal-doc",
+	"title": "Documento legal con índice",
+	"category": "uca-secciones",
+	"icon": "media-document",
+	"description": "Contenedor del texto legal (normalmente «Contenido de la entrada»): índice lateral fijo generado con los H2 del contenido + columna del documento + botón final de contacto (páginas legales).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"showIndex": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar índice", "help": "Se genera automáticamente con los títulos H2 del contenido." },
+		"indexLabel": { "type": "string", "default": "En esta página", "control": "text", "label": "Título del índice", "showIf": { "showIndex": true } },
+		"showCta": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar botón final", "panel": "Botón final" },
+		"ctaLabel": { "type": "string", "default": "¿Dudas? Contáctanos", "control": "text", "label": "Texto del botón", "panel": "Botón final", "showIf": { "showCta": true } },
+		"ctaUrl": { "type": "string", "default": "/contacto/", "control": "url", "label": "Enlace del botón", "panel": "Botón final", "showIf": { "showCta": true } },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true, "mwmInnerBlocks": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

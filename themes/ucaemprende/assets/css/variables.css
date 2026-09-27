@@ -61,6 +61,7 @@
 	--mwm-section-y: 112px;        /* Padding vertical estándar de sección */
 	--mwm-section-y-sm: 80px;
 	--mwm-header-h: 80px;
+	--mwm-topbar-h: 40px;         /* Barra superior de enlaces (se oculta al hacer scroll) */
 
 	/* ---------- Tipografía ---------- */
 	--mwm-font: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
@@ -112,5 +113,6 @@
 		--mwm-section-y: 64px;
 		--mwm-section-y-sm: 56px;
 		--mwm-header-h: 64px;
+		--mwm-topbar-h: 34px;
 	}
 }

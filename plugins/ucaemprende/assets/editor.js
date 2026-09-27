@@ -1,5 +1,5 @@
 /**
- * Editor genérico de los bloques mwm/* de UCA Emprende (patrón mwm / Horizonte).
+ * Editor genérico de los bloques mwm/* de UCA Emprende (patrón mwm).
  *
  * Los bloques se registran en PHP con render.php (dinámicos, sin script de edición).
  * Este script:

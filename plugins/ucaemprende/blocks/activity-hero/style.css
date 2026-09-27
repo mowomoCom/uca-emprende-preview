@@ -1,0 +1,109 @@
+/* ========== FICHA DE ACTIVIDAD · CABECERA (ActividadDetalle.jsx → hero) ========== */
+
+/* 1. Wrapper */
+.mwm-activity-hero { background: var(--mwm-bg); padding: 40px 0 64px; font-family: var(--mwm-font); }
+.mwm-activity-hero .mwm-container { position: relative; }
+.mwm-activity-hero__grid {
+	display: grid;
+	grid-template-columns: 1.15fr 1fr;
+	gap: 56px;
+	align-items: center;
+}
+
+/* 2. Elementos */
+.mwm-activity-hero__badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+.mwm-activity-hero__price {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--mwm-accent);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.mwm-activity-hero__title {
+	font-size: 60px;
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 0 0 20px;
+	text-wrap: balance;
+}
+.mwm-activity-hero__lead {
+	font-size: var(--mwm-fs-lead);
+	line-height: 1.55;
+	color: var(--mwm-text-body);
+	margin: 0 0 28px;
+	max-width: 560px;
+}
+.mwm-activity-hero__meta { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; flex-wrap: wrap; }
+.mwm-activity-hero__meta-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--mwm-text);
+}
+.mwm-activity-hero__meta-item .mwm-icon { color: var(--mwm-primary); }
+
+/* 3. Imagen con insignia de fecha */
+.mwm-activity-hero__media { position: relative; }
+.mwm-activity-hero__frame {
+	position: relative;
+	border-radius: var(--mwm-radius-2xl);
+	overflow: hidden;
+	box-shadow: var(--mwm-shadow-lg);
+	aspect-ratio: 4 / 3;
+	background: var(--mwm-brand-tint);
+}
+.mwm-activity-hero__frame img,
+.mwm-activity-hero__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mwm-activity-hero__frame.is-empty::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	opacity: 0.6;
+	background-image: radial-gradient(rgba(0, 88, 119, 0.16) 1.1px, transparent 1.3px);
+	background-size: 13px 13px;
+}
+.mwm-activity-hero.is-featured .mwm-activity-hero__frame.is-empty { background: var(--mwm-accent-tint); }
+.mwm-activity-hero.is-featured .mwm-activity-hero__frame.is-empty::before { background-image: radial-gradient(rgba(232, 123, 0, 0.16) 1.1px, transparent 1.3px); }
+.mwm-activity-hero__fallback {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--mwm-primary);
+	opacity: 0.85;
+}
+.mwm-activity-hero.is-featured .mwm-activity-hero__fallback { color: var(--mwm-accent); }
+.mwm-activity-hero__date {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	background: #fff;
+	border-radius: var(--mwm-radius-md);
+	padding: 10px 14px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	line-height: 1;
+	box-shadow: var(--mwm-shadow-md);
+}
+.mwm-activity-hero__date-day { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; color: var(--mwm-accent); }
+.mwm-activity-hero__date-month {
+	font-size: 11px;
+	font-weight: 900;
+	letter-spacing: 0.1em;
+	color: var(--mwm-text-secondary);
+	text-transform: uppercase;
+	margin-top: 3px;
+}
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-activity-hero__grid { grid-template-columns: 1fr; gap: 40px; }
+	.mwm-activity-hero__title { font-size: clamp(36px, 10vw, 52px); }
+	.mwm-activity-hero__meta { gap: 12px 24px; }
+}

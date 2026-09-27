@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/milestones",
+	"title": "Hitos (línea temporal)",
+	"category": "uca-secciones",
+	"icon": "backup",
+	"description": "Cabecera + tarjetas de hitos con año, título y texto, con borde superior naranja (Sobre → Nuestra historia).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Nuestra historia", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "De 1981 a hoy.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "", "control": "richtext", "label": "Entradilla (opcional)" },
+		"items": { "type": "array", "default": [
+			{ "year": "1981", "title": "Nace la Cátedra", "desc": "La Universidad de Cádiz crea la Cátedra de Emprendedores para acercar la empresa al aula." },
+			{ "year": "2009", "title": "Primer Premio Atrévete", "desc": "Arranca el concurso de ideas que hoy es referente del emprendimiento universitario andaluz." },
+			{ "year": "2016", "title": "Abre El Olivillo", "desc": "Un antiguo cine del casco histórico se convierte en coworking y sede de la comunidad." },
+			{ "year": "2026", "title": "Red de 450+", "desc": "Más de 450 emprendedores formados y una cartera viva de 28 startups en activo." }
+		], "control": "repeater", "label": "Hitos", "item": {
+			"year": { "type": "string", "control": "text", "label": "Año" },
+			"title": { "type": "string", "control": "text", "label": "Título" },
+			"desc": { "type": "string", "control": "textarea", "label": "Texto" }
+		} },
+		"background": { "type": "string", "default": "alt", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

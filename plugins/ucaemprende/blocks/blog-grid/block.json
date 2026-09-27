@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/blog-grid",
+	"title": "Rejilla del blog",
+	"category": "uca-dinamicos",
+	"icon": "screenoptions",
+	"description": "Píldoras de categoría (enlaces ?categoria=slug) + rejilla de 3 columnas de artículos + paginación (?pag=N). En archivos y búsqueda usa la consulta principal. BlogPage.jsx → filtros y grid.",
+	"textdomain": "ucaemprende",
+	"keywords": [ "blog", "artículos", "noticias", "posts" ],
+	"attributes": {
+		"showFilters": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar filtros por categoría" },
+		"allLabel": { "type": "string", "default": "Todas", "control": "text", "label": "Texto de «todas»", "showIf": { "showFilters": true } },
+		"perPage": { "type": "integer", "default": 9, "control": "number", "label": "Artículos por página", "panel": "Consulta" },
+		"excludeFeatured": { "type": "boolean", "default": true, "control": "toggle", "label": "No repetir el artículo destacado", "help": "Excluye el artículo que muestra «Artículo destacado del blog».", "panel": "Consulta" },
+		"useMainQuery": { "type": "boolean", "default": false, "control": "toggle", "label": "Usar la consulta principal", "help": "Para plantillas de archivo, categoría y búsqueda (paginación nativa).", "panel": "Consulta" },
+		"readLabel": { "type": "string", "default": "Leer", "control": "text", "label": "Texto del enlace de la tarjeta", "panel": "Textos" },
+		"emptyText": { "type": "string", "default": "No hay artículos en esta categoría todavía.", "control": "text", "label": "Texto sin resultados", "panel": "Textos" },
+		"emptyButton": { "type": "string", "default": "Ver todos", "control": "text", "label": "Botón sin resultados", "panel": "Textos" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/check-list",
+	"title": "Ficha · lista con viñetas",
+	"category": "uca-single",
+	"icon": "yes-alt",
+	"description": "Lista con viñeta circular y título (ActividadDetalle.jsx «Qué te llevas», ProgramaPage.jsx «A quién va dirigido»). Lee el metacampo de la ficha actual o usa una lista propia.",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"title": { "type": "string", "default": "Qué te llevas", "control": "text", "label": "Título" },
+		"source": {
+			"type": "string",
+			"default": "aprendizajes",
+			"control": "select",
+			"label": "Origen de los elementos",
+			"options": [
+				{ "value": "aprendizajes", "label": "Actividad · Qué te llevas" },
+				{ "value": "dirigido", "label": "Programa · A quién va dirigido" },
+				{ "value": "manual", "label": "Lista propia" }
+			]
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				"Formular las hipótesis de negocio que de verdad hay que comprobar primero.",
+				"Diseñar y ejecutar entrevistas de descubrimiento sin sesgar las respuestas.",
+				"Montar experimentos baratos (landing, preventa, concierge) para medir interés real.",
+				"Interpretar las métricas de validación y decidir si seguir, pivotar o parar."
+			],
+			"control": "list",
+			"label": "Elementos",
+			"showIf": { "source": "manual" }
+		}
+	},
+	"supports": { "html": false },
+	"render": "file:./render.php",
+	"style": [ "mwm-body-section-style", "file:./style.css" ]
+}

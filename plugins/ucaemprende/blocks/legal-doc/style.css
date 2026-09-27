@@ -1,0 +1,122 @@
+/* ============================================================
+   mwm/legal-doc — Documento legal con índice (LegalPages.jsx)
+   Los selectores del documento llevan .mwm-legal-doc delante para
+   ganar a los estilos de contenido nativo de global.css.
+   ============================================================ */
+
+/* 1. Wrapper */
+.mwm-legal-doc { padding: 24px 0 96px; }
+
+/* 2. Rejilla */
+.mwm-legal-doc__grid {
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	gap: 56px;
+	align-items: start;
+}
+.mwm-legal-doc.has-no-index .mwm-legal-doc__grid { grid-template-columns: minmax(0, 1fr); }
+
+/* Índice */
+.mwm-legal-doc__index { position: sticky; top: 100px; }
+.admin-bar .mwm-legal-doc__index { top: 132px; }
+.mwm-legal-doc__index-title {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mwm-text-secondary);
+	margin: 0 0 14px;
+}
+.mwm-legal-doc__index-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.mwm-legal-doc__index-list a {
+	font-size: 14px;
+	line-height: 1.4;
+	font-weight: 700;
+	color: var(--mwm-primary);
+	text-decoration: none;
+}
+
+/* 3. Documento */
+.mwm-legal-doc__doc { max-width: 720px; min-width: 0; }
+.mwm-legal-doc .mwm-legal-doc__doc h2 {
+	font-size: 24px;
+	line-height: 1.25;
+	font-weight: 900;
+	letter-spacing: -0.01em;
+	color: var(--mwm-text);
+	margin: 50px 0 14px;
+	scroll-margin-top: 100px;
+}
+.mwm-legal-doc .mwm-legal-doc__doc > h2:first-child,
+.mwm-legal-doc .mwm-legal-doc__doc > .wp-block-post-content > h2:first-child { margin-top: 0; }
+.mwm-legal-doc .mwm-legal-doc__doc h3 {
+	font-size: 19px;
+	line-height: 1.3;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 28px 0 10px;
+}
+.mwm-legal-doc .mwm-legal-doc__doc p,
+.mwm-legal-doc .mwm-legal-doc__doc li {
+	font-size: 16px;
+	line-height: 1.7;
+	color: var(--mwm-text-body);
+}
+.mwm-legal-doc .mwm-legal-doc__doc p { margin: 0 0 14px; }
+.mwm-legal-doc .mwm-legal-doc__doc ul,
+.mwm-legal-doc .mwm-legal-doc__doc ol { margin: 0 0 14px; padding-left: 22px; }
+.mwm-legal-doc .mwm-legal-doc__doc a:not([class]) { color: var(--mwm-primary); text-underline-offset: 3px; }
+
+/* Tabla (cookies) */
+.mwm-legal-doc .mwm-legal-doc__doc .wp-block-table {
+	border: 0;
+	border-radius: 0;
+	overflow-x: auto;
+	margin: 8px 0 14px;
+}
+.mwm-legal-doc .mwm-legal-doc__doc table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 14px; }
+.mwm-legal-doc .mwm-legal-doc__doc th,
+.mwm-legal-doc .mwm-legal-doc__doc td {
+	text-align: left;
+	padding: 10px 14px;
+	border: 0;
+	border-bottom: 1px solid var(--mwm-border-subtle);
+	color: var(--mwm-text-body);
+	font-weight: 400;
+}
+.mwm-legal-doc .mwm-legal-doc__doc thead th {
+	background: var(--mwm-bg-alt);
+	color: var(--mwm-text);
+	font-weight: 700;
+	border-bottom: 2px solid var(--mwm-border);
+}
+.mwm-legal-doc .mwm-legal-doc__doc tbody td:first-child { color: var(--mwm-text); font-weight: 700; }
+.mwm-legal-doc .mwm-legal-doc__doc thead,
+.mwm-legal-doc .mwm-legal-doc__doc tfoot { border: 0; }
+
+/* CTA final */
+.mwm-legal-doc__cta {
+	margin-top: 48px;
+	padding-top: 24px;
+	border-top: 1px solid var(--mwm-border-subtle);
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+/* 4. Hover */
+.mwm-legal-doc__index-list a:hover { color: var(--mwm-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-legal-doc { padding-bottom: 64px; }
+	.mwm-legal-doc__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.mwm-legal-doc__index { position: static; margin-bottom: 32px; }
+}

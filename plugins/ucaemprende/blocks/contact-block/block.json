@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/contact-block",
+	"title": "Formulario + datos de contacto",
+	"category": "uca-secciones",
+	"icon": "email-alt",
+	"description": "Formulario de Contact Form 7 en caja gris + columna de tarjetas con dirección, email, teléfono y horario (Contacto). Los datos vacíos se toman de Ajustes → UCA Emprende.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"formTitle": { "type": "string", "default": "Escríbenos", "control": "text", "label": "Título del formulario", "help": "Si el formulario de CF7 ya incluye su propio título (clase mwm-form__title) no se repite." },
+		"formId": { "type": "string", "default": "" },
+		"cards": { "type": "array", "default": [
+			{ "type": "address", "icon": "mapPin", "label": "Dónde estamos", "value": "", "sub": "" },
+			{ "type": "email", "icon": "send", "label": "Escríbenos", "value": "", "sub": "Respondemos en menos de 48 h" },
+			{ "type": "phone", "icon": "users", "label": "Llámanos", "value": "", "sub": "Lunes a viernes, 9:00 a 14:00" },
+			{ "type": "custom", "icon": "clock", "label": "Horario de El Olivillo", "value": "9:00 a 21:00", "sub": "De lunes a viernes" }
+		], "control": "repeater", "label": "Tarjetas de contacto", "help": "En las tarjetas de tipo dirección, email o teléfono, deja el valor vacío para usar el de Ajustes → UCA Emprende.", "item": {
+			"label": { "type": "string", "control": "text", "label": "Antetítulo" },
+			"type": { "type": "string", "control": "select", "label": "Tipo", "options": [ { "value": "address", "label": "Dirección" }, { "value": "email", "label": "Email (enlace mailto)" }, { "value": "phone", "label": "Teléfono (enlace tel)" }, { "value": "custom", "label": "Texto libre" } ] },
+			"icon": { "type": "string", "control": "select", "label": "Icono", "options": [ { "value": "mapPin", "label": "Ubicación" }, { "value": "send", "label": "Enviar" }, { "value": "mail", "label": "Email" }, { "value": "phone", "label": "Teléfono" }, { "value": "users", "label": "Personas" }, { "value": "clock", "label": "Reloj" }, { "value": "calendar", "label": "Calendario" }, { "value": "globe", "label": "Mundo" }, { "value": "home", "label": "Casa" }, { "value": "briefcase", "label": "Maletín" } ] },
+			"value": { "type": "string", "control": "text", "label": "Dato principal" },
+			"sub": { "type": "string", "control": "text", "label": "Texto secundario" }
+		} },
+		"padTop": { "type": "boolean", "default": false, "control": "toggle", "label": "Espacio superior", "help": "Desactívalo cuando va justo debajo del hero (como en la maqueta).", "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

@@ -1,0 +1,217 @@
+/* ========== HERO DE INICIO (HeroEditorial.jsx) ========== */
+
+/* 1. Wrapper */
+.mwm-hero-home {
+	background: var(--mwm-bg);
+	padding-top: 64px;
+	padding-bottom: 0;
+	font-family: var(--mwm-font);
+}
+
+/* 2. Elementos */
+.mwm-hero-home .mwm-hero-home__eyebrow { display: block; margin: 0 0 40px; }
+
+.mwm-hero-home__grid {
+	display: grid;
+	grid-template-columns: 1.35fr 1fr;
+	gap: 56px;
+	align-items: end;
+}
+.mwm-hero-home__grid.is-single { grid-template-columns: 1fr; }
+.mwm-hero-home__main { min-width: 0; }
+
+.mwm-hero-home__title {
+	font-size: var(--mwm-fs-hero);
+	line-height: 0.98;
+	letter-spacing: -0.035em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 0;
+	text-wrap: balance;
+}
+
+.mwm-hero-home__lead {
+	margin-top: 48px;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 32px;
+	align-items: start;
+	max-width: 720px;
+}
+.mwm-hero-home__lead-bar {
+	width: 3px;
+	background: var(--mwm-accent);
+	align-self: stretch;
+	min-height: 80px;
+}
+.mwm-hero-home__lead p {
+	font-size: 21px;
+	line-height: 1.5;
+	color: var(--mwm-text-body);
+	margin: 0;
+	font-weight: 400;
+}
+.mwm-hero-home__lead strong,
+.mwm-hero-home__lead b { color: var(--mwm-text); font-weight: 700; }
+.mwm-hero-home__lead a { color: var(--mwm-primary); }
+
+.mwm-hero-home__ctas { margin-top: 40px; }
+
+/* Columna derecha: diagrama + próxima actividad */
+.mwm-hero-home__aside {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	padding-bottom: 8px;
+	min-width: 0;
+}
+
+.mwm-hero-home__visual {
+	position: relative;
+	width: 100%;
+	max-width: 460px;
+	aspect-ratio: 1 / 1;
+	margin: 0 auto;
+}
+.mwm-hero-home__visual svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.mwm-hero-home__visual-logo {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 28.8%;   /* 144 / 500 */
+	height: 16.8%;  /* 84 / 500 */
+	transform: translate(-50%, -50%);
+	object-fit: contain;
+	filter: brightness(0) invert(1);
+	pointer-events: none;
+}
+
+/* 3. Tarjeta "Próxima actividad" (TodayCard) */
+.mwm-hero-home__today {
+	position: relative;
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-lg);
+	padding: 16px 20px;
+	box-shadow: var(--mwm-shadow-md);
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 18px;
+	transition: box-shadow var(--mwm-dur) var(--mwm-ease-out);
+}
+.mwm-hero-home__today-date {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: var(--mwm-accent-tint);
+	color: var(--mwm-accent);
+	border-radius: var(--mwm-radius-md);
+	padding: 8px 10px;
+	min-width: 54px;
+	line-height: 1;
+	box-sizing: border-box;
+}
+.mwm-hero-home__today-day { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+.mwm-hero-home__today-month { font-size: 10px; font-weight: 900; letter-spacing: 0.1em; margin-top: 3px; }
+.mwm-hero-home__today-body { min-width: 0; }
+.mwm-hero-home__today-label {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mwm-text-secondary);
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	line-height: 1.3;
+}
+.mwm-hero-home__today-dot {
+	position: relative;
+	width: 8px;
+	height: 8px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: #22c55e;
+	box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+}
+.mwm-hero-home__today-title {
+	margin: 3px 0 0;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--mwm-text);
+	letter-spacing: -0.005em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.mwm-hero-home__today-link {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--mwm-accent);
+	text-decoration: none;
+	white-space: nowrap;
+	padding-left: 4px;
+}
+/* Toda la tarjeta es clicable */
+.mwm-hero-home__today-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+/* Ticker de cifras (StatInline) */
+.mwm-hero-home__ticker {
+	margin-top: 80px;
+	border-top: 1px solid var(--mwm-border-subtle);
+	border-bottom: 1px solid var(--mwm-border-subtle);
+	padding: 32px 0;
+}
+.mwm-hero-home__stats {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 40px;
+	align-items: stretch;
+}
+.mwm-hero-home__stat { display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; }
+.mwm-hero-home__stat-value {
+	margin: 0;
+	font-size: 38px;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.025em;
+	color: var(--mwm-primary);
+	white-space: nowrap;
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+}
+.mwm-hero-home__stat-suffix {
+	color: var(--mwm-accent);
+	font-size: 22px;
+	letter-spacing: -0.01em;
+	line-height: 1;
+}
+.mwm-hero-home__stat-label {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--mwm-text-secondary);
+	min-height: 36px;
+}
+
+/* 4. Hover / focus */
+.mwm-hero-home__today:hover { box-shadow: var(--mwm-shadow-lg); }
+.mwm-hero-home__today-link:hover { color: var(--mwm-accent-hover); }
+.mwm-hero-home__today-link:focus-visible { box-shadow: none; }
+.mwm-hero-home__today:has(.mwm-hero-home__today-link:focus-visible) { box-shadow: var(--mwm-shadow-focus); }
+
+/* 5. Responsive */
+@media (min-width: 761px) and (max-width: 1080px) {
+	.mwm-hero-home__stats { gap: 24px; }
+}
+
+@media (max-width: 760px) {
+	.mwm-hero-home__grid { grid-template-columns: 1fr; gap: 32px; }
+	.mwm-hero-home__visual { display: none; }
+	.mwm-hero-home__stats { grid-template-columns: 1fr 1fr; gap: 24px; }
+	.mwm-hero-home__lead p { font-size: 20px; }
+}

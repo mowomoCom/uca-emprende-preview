@@ -1,0 +1,19 @@
+/* ========== FICHA · LISTA CON VIÑETAS («Qué te llevas», «A quién va dirigido») ========== */
+
+/* 2. Lista */
+.mwm-check-list__items { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+
+/* 3. Elementos */
+.mwm-check-list__item { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; margin: 0; }
+.mwm-check-list__bullet {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--mwm-brand-tint);
+	color: var(--mwm-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-top: 1px;
+}
+.mwm-check-list__text { font-size: var(--mwm-fs-body); line-height: 1.55; color: var(--mwm-text-body); }

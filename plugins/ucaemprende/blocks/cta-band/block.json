@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/cta-band",
+	"title": "Banda de llamada a la acción",
+	"category": "uca-secciones",
+	"icon": "megaphone",
+	"description": "Banda de cierre con título, texto y dos botones. Variantes: tarjeta azul (Programas), oscura (Sobre), fondo claro a dos columnas (Actividades · Propón una actividad) y oscura con datos e imagen (Coworking · Pásate por El Olivillo).",
+	"textdomain": "ucaemprende",
+	"keywords": [ "cta", "llamada", "banda", "contacto" ],
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "azul",
+			"control": "select",
+			"label": "Variante",
+			"panel": "Diseño",
+			"options": [
+				{ "value": "azul", "label": "Tarjeta azul (Programas)" },
+				{ "value": "oscuro", "label": "Banda oscura (Sobre)" },
+				{ "value": "alt", "label": "Fondo claro, 2 columnas (Actividades)" },
+				{ "value": "oscuro-imagen", "label": "Oscura con datos e imagen (Coworking)" }
+			]
+		},
+		"eyebrow": { "type": "string", "default": "", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "¿No sabes por dónde empezar?", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"text": { "type": "string", "default": "Pide una primera cita gratuita y te orientamos hacia el programa que encaja contigo.", "control": "richtext", "label": "Texto" },
+		"rows": {
+			"type": "array",
+			"default": [
+				{ "icon": "mapPin", "label": "Dirección", "value": "Calle del Olivillo, 2 · 11002 Cádiz" },
+				{ "icon": "clock", "label": "Horario", "value": "Lunes a viernes · 9:00 a 21:00" },
+				{ "icon": "send", "label": "Contacto", "value": "emprende@uca.es · 956 015 898" }
+			],
+			"control": "repeater",
+			"label": "Filas de datos",
+			"showIf": { "variant": "oscuro-imagen" },
+			"item": {
+				"icon": { "type": "string", "control": "select", "label": "Icono", "options": [
+					{ "value": "mapPin", "label": "Ubicación" }, { "value": "clock", "label": "Reloj" }, { "value": "send", "label": "Enviar" },
+					{ "value": "mail", "label": "Email" }, { "value": "phone", "label": "Teléfono" }, { "value": "calendar", "label": "Calendario" },
+					{ "value": "users", "label": "Personas" }, { "value": "wifi", "label": "Wifi" }, { "value": "coffee", "label": "Café" },
+					{ "value": "monitor", "label": "Pantalla" }, { "value": "lock", "label": "Candado" }, { "value": "globe", "label": "Mundo" },
+					{ "value": "home", "label": "Casa" }, { "value": "briefcase", "label": "Maletín" }, { "value": "check", "label": "Check" }
+				] },
+				"label": { "type": "string", "control": "text", "label": "Etiqueta (lectores de pantalla)" },
+				"value": { "type": "string", "control": "text", "label": "Valor" }
+			}
+		},
+		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "Fachada del edificio El Olivillo" }, "control": "media", "label": "Imagen", "showIf": { "variant": "oscuro-imagen" }, "help": "Vacío = foto de la fachada de El Olivillo." },
+		"cta1Label": { "type": "string", "default": "Pedir cita", "control": "text", "label": "Botón 1 · texto", "panel": "Botones" },
+		"cta1Url": { "type": "string", "default": "/contacto/", "control": "url", "label": "Botón 1 · enlace", "panel": "Botones" },
+		"cta1Variant": {
+			"type": "string", "default": "primary", "control": "select", "label": "Botón 1 · estilo", "panel": "Botones",
+			"options": [
+				{ "value": "primary", "label": "Naranja" }, { "value": "secondary", "label": "Azul" }, { "value": "outline", "label": "Contorno azul" },
+				{ "value": "white", "label": "Blanco" }, { "value": "outline-inverse", "label": "Contorno blanco" }, { "value": "ghost", "label": "Texto" }
+			]
+		},
+		"cta1Arrow": { "type": "boolean", "default": true, "control": "toggle", "label": "Botón 1 · flecha", "panel": "Botones" },
+		"cta2Label": { "type": "string", "default": "Ver agenda", "control": "text", "label": "Botón 2 · texto", "panel": "Botones" },
+		"cta2Url": { "type": "string", "default": "/actividades/", "control": "url", "label": "Botón 2 · enlace", "panel": "Botones" },
+		"cta2Variant": {
+			"type": "string", "default": "white", "control": "select", "label": "Botón 2 · estilo", "panel": "Botones",
+			"options": [
+				{ "value": "primary", "label": "Naranja" }, { "value": "secondary", "label": "Azul" }, { "value": "outline", "label": "Contorno azul" },
+				{ "value": "white", "label": "Blanco" }, { "value": "outline-inverse", "label": "Contorno blanco" }, { "value": "ghost", "label": "Texto" }
+			]
+		},
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

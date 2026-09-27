@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/activity-hero",
+	"title": "Ficha de actividad · cabecera",
+	"category": "uca-single",
+	"icon": "calendar-alt",
+	"description": "Hero de la ficha de actividad (ActividadDetalle.jsx): migas, categoría, destacada, precio, título, entradilla, fecha/hora/lugar e imagen destacada con insignia de fecha. Lee los datos de la actividad actual.",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showBreadcrumb": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar migas de pan" },
+		"featuredLabel": { "type": "string", "default": "★ Destacada", "control": "text", "label": "Texto de la insignia de destacada" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

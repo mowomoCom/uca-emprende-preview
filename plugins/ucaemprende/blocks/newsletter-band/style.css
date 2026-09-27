@@ -1,0 +1,76 @@
+/* ========== BANDA DE BOLETÍN (StoriesAndNewsletter.jsx → NewsletterBand) ========== */
+
+/* 1. Wrapper: azul UCA + textura de puntos */
+.mwm-newsletter-band.mwm-section { padding-block: 96px; overflow: hidden; color: #fff; }
+.mwm-newsletter-band::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.06;
+	background-image: radial-gradient(circle at 2px 2px, #fff 1px, transparent 1.4px);
+	background-size: 24px 24px;
+}
+
+/* 2. Elementos */
+.mwm-newsletter-band__grid {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 80px;
+	align-items: center;
+}
+.mwm-newsletter-band__title {
+	font-size: 52px;
+	line-height: 1.05;
+	letter-spacing: var(--mwm-ls-tight);
+	font-weight: 900;
+	color: #fff;
+	margin: 12px 0 20px;
+	text-wrap: balance;
+}
+.mwm-newsletter-band__lead {
+	font-size: 17px;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	max-width: 440px;
+}
+
+/* 3. Formulario (CF7 o respaldo) */
+.mwm-newsletter-band__label,
+.mwm-newsletter-band .mwm-form label.mwm-newsletter-band__label {
+	display: block;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.7);
+	margin: 0 0 12px;
+}
+.mwm-newsletter-band__form,
+.mwm-newsletter-band__form form { gap: 20px; }
+/* CF7 (autop) envuelve el contenido de .mwm-form__inline en un <p>: que no rompa el flex */
+.mwm-newsletter-band .mwm-form__inline > p { display: contents; }
+.mwm-newsletter-band .mwm-form__inline .wpcf7-form-control-wrap { flex: 1; min-width: 0; }
+.mwm-newsletter-band .mwm-form__inline .wpcf7-spinner { display: none; }
+.mwm-newsletter-band .mwm-form input[type="email"] {
+	font-size: 16px;
+	padding: 14px 18px;
+}
+.mwm-newsletter-band .mwm-form input[type="email"]:focus { border-color: rgba(255, 255, 255, 0.6); }
+.mwm-newsletter-band .mwm-form__legal { font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+.mwm-newsletter-band .mwm-form__legal a,
+.mwm-newsletter-band .wpcf7-acceptance a { color: #fff; font-weight: 400; }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-newsletter-band__grid { gap: 48px; }
+	.mwm-newsletter-band__title { font-size: 44px; }
+}
+
+@media (max-width: 760px) {
+	.mwm-newsletter-band.mwm-section { padding-block: var(--mwm-section-y); }
+	.mwm-newsletter-band__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	.mwm-newsletter-band__title { font-size: var(--mwm-fs-h2); }
+}

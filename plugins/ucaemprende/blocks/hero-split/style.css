@@ -1,0 +1,108 @@
+/* ============================================================
+   mwm/hero-split — Hero dividido con foto (CoworkingPage.jsx)
+   ============================================================ */
+
+/* 1. Wrapper */
+.mwm-hero-split {
+	background: var(--mwm-bg);
+	padding: 40px 0 72px;
+}
+
+/* 2. Elementos */
+.mwm-hero-split__grid {
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	gap: 56px;
+	align-items: center;
+}
+.mwm-hero-split.is-image-left .mwm-hero-split__grid { grid-template-columns: 1fr 1.1fr; }
+.mwm-hero-split.is-image-left .mwm-hero-split__media { order: -1; }
+
+.mwm-hero-split__title {
+	font-size: 68px;
+	line-height: 1;
+	letter-spacing: -0.035em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 14px 0 22px;
+	text-wrap: balance;
+}
+.mwm-hero-split__lead {
+	font-size: var(--mwm-fs-lead);
+	line-height: 1.55;
+	color: var(--mwm-text-body);
+	margin: 0 0 32px;
+	max-width: 540px;
+}
+.mwm-hero-split__lead strong { color: var(--mwm-text); }
+.mwm-hero-split__lead a { color: var(--mwm-primary); }
+
+/* 3. Foto con elementos superpuestos */
+.mwm-hero-split__media {
+	position: relative;
+	border-radius: var(--mwm-radius-2xl);
+	overflow: hidden;
+	box-shadow: var(--mwm-shadow-lg);
+	aspect-ratio: 4 / 3;
+	background: var(--mwm-brand-tint);
+}
+.mwm-hero-split__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.mwm-hero-split__shade {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.55) 100%);
+	pointer-events: none;
+}
+.mwm-hero-split__stat {
+	position: absolute;
+	left: 20px;
+	bottom: 20px;
+	color: #fff;
+}
+.mwm-hero-split__stat-value {
+	font-size: 44px;
+	font-weight: 900;
+	letter-spacing: -0.03em;
+	line-height: 0.9;
+	margin: 0;
+	color: #fff;
+}
+.mwm-hero-split__stat-value span { color: var(--mwm-accent); }
+.mwm-hero-split__stat-label {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.75);
+	margin: 4px 0 0;
+}
+.mwm-hero-split__pill {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: var(--mwm-radius-full);
+	background: rgba(255, 255, 255, 0.95);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mwm-primary);
+}
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-hero-split__grid,
+	.mwm-hero-split.is-image-left .mwm-hero-split__grid { grid-template-columns: 1fr; }
+	.mwm-hero-split.is-image-left .mwm-hero-split__media { order: 0; }
+	.mwm-hero-split__title { font-size: clamp(36px, 10vw, 52px); }
+}

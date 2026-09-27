@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/program-sidebar",
+	"title": "Ficha de programa · convocatoria",
+	"category": "uca-single",
+	"icon": "clipboard",
+	"description": "Tarjeta lateral de convocatoria (ProgramaPage.jsx :149-179): estado, duración/inicio/cierre/plazas/formato, «Solicitar plaza» (URL de solicitud o /contacto/), «Descargar bases» (PDF) y nota. Lee los datos del programa actual. mwm/single-layout la pinta en su columna lateral.",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"ctaLabel": { "type": "string", "default": "Solicitar plaza", "control": "text", "label": "Texto del botón principal" },
+		"basesLabel": { "type": "string", "default": "Descargar bases", "control": "text", "label": "Texto del botón de bases", "help": "Solo se muestra si el programa tiene PDF de bases." }
+	},
+	"supports": { "html": false },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

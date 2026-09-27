@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/body-section",
+	"title": "Ficha · bloque de contenido",
+	"category": "uca-single",
+	"icon": "text",
+	"description": "Bloque del cuerpo de las fichas (BodyBlock/PgBlock): título H2 de 24px y los bloques interiores debajo (p. ej. el contenido del post).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"title": { "type": "string", "default": "Sobre la actividad", "control": "text", "label": "Título" }
+	},
+	"supports": { "html": false, "mwmInnerBlocks": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

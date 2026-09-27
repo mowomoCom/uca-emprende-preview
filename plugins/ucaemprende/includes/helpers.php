@@ -404,7 +404,7 @@ function mwm_uca_activity_thumb( array $a, int $size = 104, string $class = '' )
 	$inner   = $a['image_id']
 		? wp_get_attachment_image( $a['image_id'], 'medium', false, array( 'alt' => $a['title'], 'loading' => 'lazy' ) )
 		: '<span class="mwm-thumb__icon">' . mwm_uca_icon( mwm_uca_activity_icon( $a['category'] ), (int) round( $size * 0.34 ), 1.75 ) . '</span>';
-	return sprintf( '<div class="%s" style="--mwm-thumb-size:%dpx">%s</div>', esc_attr( $classes ), $size, $inner );
+	return sprintf( '<div class="%s" style="--mwm-thumb-base:%dpx">%s</div>', esc_attr( $classes ), $size, $inner );
 }
 
 /**
@@ -475,6 +475,12 @@ function mwm_uca_cf7( $form_id, string $html_class = '' ): string {
 	if ( '' === $form_id || ! shortcode_exists( 'contact-form-7' ) ) {
 		return '';
 	}
-	$key = ctype_digit( $form_id ) ? 'id' : 'id';
-	return do_shortcode( sprintf( '[contact-form-7 %s="%s" html_class="%s"]', $key, esc_attr( $form_id ), esc_attr( $html_class ) ) );
+	// Solo si el formulario existe (por ID numérico o hash): si no, el bloque pinta su respaldo.
+	if ( function_exists( 'wpcf7_contact_form' ) && ctype_digit( $form_id ) && ! wpcf7_contact_form( (int) $form_id ) ) {
+		return '';
+	}
+	if ( function_exists( 'wpcf7_get_contact_form_by_hash' ) && ! ctype_digit( $form_id ) && ! wpcf7_get_contact_form_by_hash( $form_id ) ) {
+		return '';
+	}
+	return do_shortcode( sprintf( '[contact-form-7 id="%s" html_class="%s"]', esc_attr( $form_id ), esc_attr( $html_class ) ) );
 }

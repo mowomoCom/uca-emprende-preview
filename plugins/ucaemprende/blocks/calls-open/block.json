@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/calls-open",
+	"title": "Convocatorias abiertas",
+	"category": "uca-dinamicos",
+	"icon": "megaphone",
+	"description": "Banda de convocatorias con cuenta atrás (días restantes o «Cerrada»), fecha de cierre y enlace para presentar el proyecto o ver las bases. Se alimenta del CPT Convocatorias (ActividadesPageNueva.jsx → CallCard).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"showHead": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar cabecera" },
+		"eyebrow": { "type": "string", "default": "Convocatorias abiertas", "control": "text", "label": "Antetítulo", "showIf": { "showHead": true } },
+		"note": { "type": "string", "default": "Cierran pronto · presenta tu proyecto", "control": "text", "label": "Texto junto al antetítulo", "showIf": { "showHead": true } },
+		"count": { "type": "number", "default": 3, "control": "number", "label": "Número de convocatorias", "panel": "Listado" },
+		"includeClosed": { "type": "boolean", "default": true, "control": "toggle", "label": "Incluir convocatorias cerradas", "panel": "Listado", "help": "Se muestran con la etiqueta «Cerrada» y el enlace «Ver bases»." },
+		"ctaOpen": { "type": "string", "default": "Presentar proyecto", "control": "text", "label": "Enlace si está abierta (por defecto)", "panel": "Listado", "help": "Se usa si la convocatoria no tiene su propio texto de botón." },
+		"ctaClosed": { "type": "string", "default": "Ver bases", "control": "text", "label": "Enlace si está cerrada", "panel": "Listado" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

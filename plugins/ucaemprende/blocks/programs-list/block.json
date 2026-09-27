@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/programs-list",
+	"title": "Listado de programas",
+	"category": "uca-dinamicos",
+	"icon": "list-view",
+	"description": "Filas detalladas de los programas (CPT Programa, orden manual): icono, etiqueta, «★ Más popular» si es destacado, entradilla, tres datos clave y enlace a la ficha. ProgramasPage.jsx → «Nuestros programas».",
+	"textdomain": "ucaemprende",
+	"keywords": [ "programas", "listado", "formación" ],
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Qué ofrecemos", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Nuestros programas.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "", "control": "textarea", "label": "Entradilla" },
+		"tipo": { "type": "string", "default": "", "control": "text", "label": "Filtrar por tipo de programa", "help": "Slug(s) de «Tipo de programa» separados por comas. Vacío = todos.", "panel": "Listado" },
+		"count": { "type": "integer", "default": -1, "control": "number", "label": "Número máximo", "help": "-1 = todos.", "panel": "Listado" },
+		"linkLabel": { "type": "string", "default": "Más información", "control": "text", "label": "Texto del botón", "panel": "Listado" },
+		"ribbonLabel": { "type": "string", "default": "★ Más popular", "control": "text", "label": "Distintivo de destacado", "panel": "Listado" },
+		"background": {
+			"type": "string",
+			"default": "alt",
+			"control": "select",
+			"label": "Fondo",
+			"panel": "Diseño",
+			"options": [
+				{ "value": "alt", "label": "Gris claro" },
+				{ "value": "white", "label": "Blanco" }
+			]
+		},
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

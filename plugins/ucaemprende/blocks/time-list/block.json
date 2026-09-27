@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/time-list",
+	"title": "Ficha · programa / itinerario",
+	"category": "uca-single",
+	"icon": "clock",
+	"description": "Lista de hitos con etiqueta (hora o rango), título y descripción (ActividadDetalle.jsx «Programa», ProgramaPage.jsx «Cómo es el itinerario»). Lee la agenda de la actividad, las fases del programa o una lista propia.",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"title": { "type": "string", "default": "Programa", "control": "text", "label": "Título" },
+		"source": {
+			"type": "string",
+			"default": "agenda",
+			"control": "select",
+			"label": "Origen de los elementos",
+			"options": [
+				{ "value": "agenda", "label": "Actividad · Programa (agenda)" },
+				{ "value": "fases", "label": "Programa · Itinerario (fases)" },
+				{ "value": "manual", "label": "Lista propia" }
+			]
+		},
+		"variant": {
+			"type": "string",
+			"default": "hora",
+			"control": "select",
+			"label": "Estilo de la etiqueta",
+			"options": [
+				{ "value": "hora", "label": "Hora (columna estrecha)" },
+				{ "value": "fase", "label": "Rango en mayúsculas (columna ancha)" }
+			],
+			"showIf": { "source": "manual" }
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{ "etiqueta": "17:00", "titulo": "Bienvenida y por qué validamos", "desc": "El coste de construir sin validar y el marco de la sesión." },
+				{ "etiqueta": "17:30", "titulo": "Hipótesis y entrevistas de cliente", "desc": "Práctica en grupos con casos reales de la comunidad UCA." },
+				{ "etiqueta": "18:45", "titulo": "Experimentos de bajo coste", "desc": "Landing pages, preventas y pruebas de humo paso a paso." },
+				{ "etiqueta": "19:45", "titulo": "Plan de validación y cierre", "desc": "Cada asistente define sus próximos 14 días de validación." }
+			],
+			"control": "repeater",
+			"label": "Elementos",
+			"showIf": { "source": "manual" },
+			"item": {
+				"etiqueta": { "type": "string", "control": "text", "label": "Etiqueta (hora o rango)" },
+				"titulo": { "type": "string", "control": "text", "label": "Título" },
+				"desc": { "type": "string", "control": "textarea", "label": "Descripción" }
+			}
+		}
+	},
+	"supports": { "html": false },
+	"render": "file:./render.php",
+	"style": [ "mwm-body-section-style", "file:./style.css" ]
+}

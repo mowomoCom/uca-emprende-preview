@@ -1,0 +1,54 @@
+/* ========== FICHA · ETIQUETAS Y COMPARTIR ========== */
+
+/* 1. Wrapper */
+.mwm-post-tags-share {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin: 40px 0 0;
+	padding-top: 28px;
+	border-top: 1px solid var(--mwm-border-subtle);
+	font-family: var(--mwm-font);
+}
+.mwm-post-tags-share.is-tags-only { margin-top: 32px; padding-top: 0; border-top: 0; }
+
+/* 2. Etiquetas */
+.mwm-post-tags-share__tags { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.mwm-post-tags-share__tags li { margin: 0; }
+.mwm-post-tags-share__tag {
+	display: inline-block;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.4;
+	color: var(--mwm-text-secondary);
+	background: var(--mwm-bg-muted);
+	border-radius: var(--mwm-radius-full);
+	padding: 6px 14px;
+	text-decoration: none;
+	transition: background var(--mwm-dur-fast) ease, color var(--mwm-dur-fast) ease;
+}
+
+/* 3. Compartir */
+.mwm-post-tags-share__share { display: flex; gap: 8px; align-items: center; }
+.mwm-post-tags-share__label { font-size: 13px; font-weight: 700; color: var(--mwm-text-secondary); }
+.mwm-post-tags-share__btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	background: var(--mwm-bg-muted);
+	color: var(--mwm-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background var(--mwm-dur-fast) ease, color var(--mwm-dur-fast) ease;
+}
+.mwm-post-tags-share__btn[hidden] { display: none; }
+
+/* 4. Hover */
+a.mwm-post-tags-share__tag:hover { background: var(--mwm-brand-tint); color: var(--mwm-primary); }
+.mwm-post-tags-share__btn:hover { background: var(--mwm-primary); color: #fff; }

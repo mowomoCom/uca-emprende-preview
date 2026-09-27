@@ -1,0 +1,41 @@
+/* ========== FICHA · PROGRAMA / ITINERARIO ========== */
+
+/* 2. Lista */
+.mwm-time-list__items { list-style: none; margin: 0; padding: 0; }
+
+/* 3. Filas */
+.mwm-time-list__item {
+	display: grid;
+	grid-template-columns: 72px 1fr;
+	gap: 20px;
+	padding: 18px 0;
+	margin: 0;
+	border-top: 1px solid var(--mwm-border-subtle);
+}
+.mwm-time-list__label {
+	font-size: 16px;
+	font-weight: 900;
+	line-height: 1.5;
+	color: var(--mwm-accent);
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+}
+.mwm-time-list__title { font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--mwm-text); margin: 0 0 3px; }
+.mwm-time-list__desc { font-size: 15px; line-height: 1.5; color: var(--mwm-text-secondary); margin: 0; }
+
+/* Variante fase (itinerario del programa) */
+.mwm-time-list.is-fase .mwm-time-list__item { grid-template-columns: 132px 1fr; }
+.mwm-time-list.is-fase .mwm-time-list__label {
+	font-size: 13px;
+	line-height: 1.5;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	padding-top: 2px;
+}
+.mwm-time-list.is-fase .mwm-time-list__title { font-size: 18px; line-height: 1.4; }
+.mwm-time-list.is-fase .mwm-time-list__desc { line-height: 1.55; }
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-time-list.is-fase .mwm-time-list__item { grid-template-columns: 1fr; gap: 4px; }
+}

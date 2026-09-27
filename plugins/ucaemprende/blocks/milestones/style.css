@@ -1,0 +1,61 @@
+/* ============================================================
+   mwm/milestones — Hitos (SobrePage.jsx → historia)
+   ============================================================ */
+
+/* 1. Wrapper */
+.mwm-milestones { padding-block: 96px; }
+
+/* 2. Cabecera */
+.mwm-milestones__head { max-width: 620px; margin-bottom: 48px; }
+.mwm-milestones__title {
+	font-size: var(--mwm-fs-h2-sm);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 12px 0 0;
+	text-wrap: balance;
+}
+.mwm-milestones__lead { font-size: var(--mwm-fs-body); line-height: 1.6; color: var(--mwm-text-body); margin: 12px 0 0; }
+
+/* 3. Tarjetas */
+.mwm-milestones__grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 24px;
+}
+.mwm-milestones__card {
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-top: 3px solid var(--mwm-accent);
+	border-radius: var(--mwm-radius-lg);
+	padding: 28px;
+	margin: 0;
+}
+.mwm-milestones__year {
+	font-size: 32px;
+	line-height: 1.2;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	color: var(--mwm-primary);
+	margin: 0 0 10px;
+}
+.mwm-milestones__card-title {
+	font-size: 18px;
+	line-height: 1.3;
+	font-weight: 700;
+	color: var(--mwm-text);
+	margin: 0 0 8px;
+}
+.mwm-milestones__desc { font-size: 14px; line-height: 1.6; color: var(--mwm-text-body); margin: 0; }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-milestones__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+	.mwm-milestones__grid { grid-template-columns: 1fr; }
+}

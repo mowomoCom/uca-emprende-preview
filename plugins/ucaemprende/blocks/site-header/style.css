@@ -9,7 +9,7 @@ header.wp-block-template-part:has(.mwm-site-header) {
 	margin: 0;
 }
 
-.mwm-site-header { --mwm-topbar-h: 40px; font-family: var(--mwm-font); }
+.mwm-site-header { font-family: var(--mwm-font); }
 
 /* 1. Barra superior de enlaces externos */
 .mwm-site-header__top {
@@ -142,7 +142,6 @@ header.wp-block-template-part:has(.mwm-site-header) {
 	.mwm-site-header__mobile { display: none !important; }
 }
 @media (max-width: 760px) {
-	.mwm-site-header { --mwm-topbar-h: 34px; }
 	.mwm-site-header__top { padding: 0 16px; font-size: 12px; }
 	.mwm-site-header__top-list { gap: 14px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
 	.mwm-site-header__inner { height: 64px; }

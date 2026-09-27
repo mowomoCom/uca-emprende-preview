@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/location-card",
+	"title": "Ubicación (foto + tarjeta)",
+	"category": "uca-secciones",
+	"icon": "location",
+	"description": "Foto panorámica de 360px con tarjeta superpuesta: dirección, horario y enlace «Cómo llegar» (Contacto → mapa). Datos vacíos = Ajustes → UCA Emprende.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"label": { "type": "string", "default": "Coworking El Olivillo", "control": "text", "label": "Antetítulo de la tarjeta" },
+		"address": { "type": "string", "default": "", "control": "text", "label": "Dirección", "help": "Vacío = dirección de Ajustes → UCA Emprende." },
+		"sub": { "type": "string", "default": "11002 Cádiz · Casco histórico", "control": "text", "label": "Texto bajo la dirección" },
+		"showHours": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar horario" },
+		"hours": { "type": "string", "default": "", "control": "text", "label": "Horario", "help": "Vacío = horario de Ajustes → UCA Emprende.", "showIf": { "showHours": true } },
+		"showLink": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar enlace «Cómo llegar»" },
+		"linkLabel": { "type": "string", "default": "Cómo llegar", "control": "text", "label": "Texto del enlace", "showIf": { "showLink": true } },
+		"linkUrl": { "type": "string", "default": "", "control": "url", "label": "Enlace", "help": "Vacío = enlace a Google Maps de Ajustes → UCA Emprende.", "showIf": { "showLink": true } },
+		"image": { "type": "object", "control": "media", "label": "Foto", "panel": "Imagen" },
+		"imageAlt": { "type": "string", "default": "El Olivillo, en el casco histórico de Cádiz", "control": "text", "label": "Texto alternativo", "panel": "Imagen" },
+		"padTop": { "type": "boolean", "default": false, "control": "toggle", "label": "Espacio superior", "help": "Desactívalo si va justo debajo del formulario de contacto (como en la maqueta).", "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

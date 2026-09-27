@@ -295,9 +295,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--mwm-font); color: var(--mwm-text); }
 
 /* ---------- Miniatura de actividad (ActivityThumb) ---------- */
 .mwm-thumb {
-	--mwm-thumb-size: 104px;
-	width: var(--mwm-thumb-size);
-	height: var(--mwm-thumb-size);
+	/* --mwm-thumb-base llega en línea desde mwm_uca_activity_thumb(); --mwm-thumb-size lo sobrescribe desde CSS (responsive) */
+	width: var(--mwm-thumb-size, var(--mwm-thumb-base, 104px));
+	height: var(--mwm-thumb-size, var(--mwm-thumb-base, 104px));
 	flex-shrink: 0;
 	border-radius: var(--mwm-radius-md);
 	overflow: hidden;
@@ -392,9 +392,9 @@ a.mwm-card:hover,
 }
 .wp-block-post-content > h3,
 .mwm-prose h3 { font-size: 22px; font-weight: 900; margin: 32px 0 12px; }
-.wp-block-post-content a:not([class]),
+.wp-block-post-content > :is(p, ul, ol, h2, h3, h4, .wp-block-table) a:not([class]),
 .mwm-prose a:not([class]) { color: var(--mwm-primary); text-underline-offset: 3px; }
-.wp-block-post-content a:not([class]):hover,
+.wp-block-post-content > :is(p, ul, ol, h2, h3, h4, .wp-block-table) a:not([class]):hover,
 .mwm-prose a:not([class]):hover { color: var(--mwm-accent); }
 
 /* Cita con borde naranja */
@@ -459,3 +459,6 @@ ul.mwm-check-list li::before {
 
 /* Botón nativo con el estilo de la marca */
 .wp-block-button__link { font-weight: 700; border-radius: var(--mwm-radius-md); }
+
+/* Imagen destacada del artículo (ArticuloPage.jsx: radio 24px + sombra lg) */
+.wp-block-post-featured-image.mwm-featured-shadow { border-radius: var(--mwm-radius-2xl); overflow: hidden; box-shadow: var(--mwm-shadow-lg); }

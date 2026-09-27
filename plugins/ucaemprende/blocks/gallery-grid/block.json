@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/gallery-grid",
+	"title": "Galería en rejilla",
+	"category": "uca-secciones",
+	"icon": "format-gallery",
+	"description": "Cabecera opcional + rejilla de fotos de 4 columnas con tamaños combinables (Coworking → El espacio). En móvil, una columna.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "El espacio", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Un vistazo a El Olivillo", "control": "textarea", "label": "Título (H2)", "help": "Vacío = sin cabecera. *cursiva* y ==naranja== para destacar" },
+		"items": { "type": "array", "default": [
+			{ "image": null, "alt": "Sala principal de coworking El Olivillo con puestos de trabajo", "span": "4x1", "fallback": "img/defaults/olivillo.jpg" },
+			{ "image": null, "alt": "Edificio El Olivillo, antiguo cine en el casco histórico de Cádiz", "span": "2x1", "fallback": "img/defaults/olivillo-fachada.jpg" },
+			{ "image": null, "alt": "Sesión de mentoring en El Olivillo", "span": "2x1", "fallback": "img/defaults/mentores.jpg" }
+		], "control": "repeater", "label": "Fotos", "item": {
+			"alt": { "type": "string", "control": "text", "label": "Texto alternativo" },
+			"image": { "type": "object", "control": "media", "label": "Foto" },
+			"span": { "type": "string", "control": "select", "label": "Tamaño (columnas × filas)", "options": [ { "value": "1x1", "label": "1 × 1" }, { "value": "2x1", "label": "2 × 1 (media fila)" }, { "value": "3x1", "label": "3 × 1" }, { "value": "4x1", "label": "4 × 1 (fila completa)" }, { "value": "1x2", "label": "1 × 2 (vertical)" }, { "value": "2x2", "label": "2 × 2 (grande)" } ] },
+			"fallback": { "type": "string" }
+		} },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

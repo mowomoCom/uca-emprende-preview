@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/stats",
+	"title": "Cifras",
+	"category": "uca-secciones",
+	"icon": "chart-bar",
+	"description": "Banda de cifras reutilizable: variante en línea (ticker del hero y Coworking) o centrada grande (StatBlock de Sobre).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [
+				{ "value": "45", "suffix": "años", "label": "acompañando al emprendimiento UCA" },
+				{ "value": "450", "suffix": "+", "label": "emprendedores y emprendedoras formados" },
+				{ "value": "28", "suffix": "", "label": "startups activas en cartera" },
+				{ "value": "6,2", "suffix": "M€", "label": "financiación captada por proyectos UCA" }
+			],
+			"control": "repeater",
+			"label": "Cifras",
+			"item": {
+				"value": { "type": "string", "control": "text", "label": "Cifra" },
+				"suffix": { "type": "string", "control": "text", "label": "Sufijo (naranja)" },
+				"label": { "type": "string", "control": "text", "label": "Etiqueta" }
+			}
+		},
+		"variant": { "type": "string", "default": "inline", "control": "select", "label": "Estilo", "options": [ { "value": "inline", "label": "En línea (cifra 38 px, etiqueta debajo)" }, { "value": "centrado", "label": "Centrado grande (cifra 72 px)" } ], "panel": "Diseño" },
+		"columns": { "type": "string", "default": "4", "control": "select", "label": "Columnas", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "panel": "Diseño" },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"spacing": { "type": "string", "default": "compact", "control": "select", "label": "Espaciado vertical", "options": [ { "value": "compact", "label": "Compacto (32 px)" }, { "value": "normal", "label": "Sección (80 px)" } ], "panel": "Diseño" },
+		"borderTop": { "type": "boolean", "default": true, "control": "toggle", "label": "Borde superior", "panel": "Diseño" },
+		"borderBottom": { "type": "boolean", "default": true, "control": "toggle", "label": "Borde inferior", "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

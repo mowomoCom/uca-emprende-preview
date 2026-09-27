@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/activities-upcoming",
+	"title": "Próximas actividades",
+	"category": "uca-dinamicos",
+	"icon": "calendar-alt",
+	"description": "Agenda de la home (FlagshipAndActivities.jsx → ActivitiesTimeline): cabecera y filas con las próximas actividades publicadas, ordenadas por fecha.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "", "control": "text", "label": "Antetítulo", "help": "Vacío = «Agenda · {mes actual}»." },
+		"title": { "type": "string", "default": "Próximas actividades.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "Talleres, eventos, webinars y sesiones de mentoring. Apúntate al que te encaje — todas son gratuitas para la comunidad UCA.", "control": "textarea", "label": "Entradilla" },
+		"buttonLabel": { "type": "string", "default": "Ver calendario completo", "control": "text", "label": "Botón · texto" },
+		"buttonUrl": { "type": "string", "default": "/actividades/", "control": "url", "label": "Botón · enlace" },
+		"count": { "type": "string", "default": "4", "control": "select", "label": "Número de actividades", "options": [ { "value": "4", "label": "4" }, { "value": "6", "label": "6" } ], "panel": "Listado" },
+		"ctaLabel": { "type": "string", "default": "Inscribirme", "control": "text", "label": "Texto del enlace de cada fila", "panel": "Listado" },
+		"emptyTitle": { "type": "string", "default": "No hay actividades programadas", "control": "text", "label": "Sin actividades · título", "panel": "Listado" },
+		"emptyText": { "type": "string", "default": "Estamos preparando la próxima agenda. Vuelve pronto o suscríbete al boletín para enterarte el primero.", "control": "textarea", "label": "Sin actividades · texto", "panel": "Listado" },
+		"background": { "type": "string", "default": "alt", "control": "select", "label": "Fondo", "options": [ { "value": "alt", "label": "Gris claro" }, { "value": "white", "label": "Blanco" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

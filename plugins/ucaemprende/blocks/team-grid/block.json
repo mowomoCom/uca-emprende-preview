@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/team-grid",
+	"title": "Equipo",
+	"category": "uca-secciones",
+	"icon": "groups",
+	"description": "Cabecera con nota lateral + tarjetas de personas con foto (o icono de respaldo), nombre y cargo (Sobre → El equipo). Ancla #equipo por defecto.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "El equipo", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Personas detrás de la Cátedra.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"note": { "type": "string", "default": "Los nombres y fotos del equipo se completarán con la información que aporte UCA Emprende.", "control": "richtext", "label": "Nota lateral" },
+		"members": { "type": "array", "default": [
+			{ "name": "Dirección de la Cátedra", "role": "Vicerrectorado de Emprendimiento", "photo": null },
+			{ "name": "Coordinación de programas", "role": "Formación y mentoring", "photo": null },
+			{ "name": "Gestión de El Olivillo", "role": "Coworking y comunidad", "photo": null },
+			{ "name": "Comunicación y alumni", "role": "Difusión y red de contactos", "photo": null }
+		], "control": "repeater", "label": "Personas", "item": {
+			"name": { "type": "string", "control": "text", "label": "Nombre" },
+			"role": { "type": "string", "control": "text", "label": "Cargo" },
+			"photo": { "type": "object", "control": "media", "label": "Foto (cuadrada)" }
+		} },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"anchor": { "type": "string", "default": "equipo" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

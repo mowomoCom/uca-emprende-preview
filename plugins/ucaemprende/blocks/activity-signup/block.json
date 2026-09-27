@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/activity-signup",
+	"title": "Ficha de actividad · inscripción",
+	"category": "uca-single",
+	"icon": "tickets-alt",
+	"description": "Tarjeta de inscripción (ActividadDetalle.jsx :178-222): precio, ficha de fecha/horario/lugar/modalidad, barra de plazas, botón «Inscribirme» (URL de inscripción o /contacto/), «Compartir» y nota. Lee los datos de la actividad actual. mwm/single-layout la pinta en su columna lateral.",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"priceNote": { "type": "string", "default": "· plaza limitada", "control": "text", "label": "Texto junto al precio (si hay cupo)" },
+		"ctaLabel": { "type": "string", "default": "Inscribirme", "control": "text", "label": "Texto del botón" },
+		"showShare": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar botón «Compartir»" },
+		"shareLabel": { "type": "string", "default": "Compartir", "control": "text", "label": "Texto de «Compartir»", "showIf": { "showShare": true } },
+		"copiedLabel": { "type": "string", "default": "Enlace copiado", "control": "text", "label": "Texto tras copiar el enlace", "showIf": { "showShare": true } }
+	},
+	"supports": { "html": false },
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

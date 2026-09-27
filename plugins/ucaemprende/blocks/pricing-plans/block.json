@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/pricing-plans",
+	"title": "Tarifas / planes",
+	"category": "uca-secciones",
+	"icon": "money-alt",
+	"description": "Cabecera + tarjetas de planes con precio, descripción, lista de ventajas, distintivo «El más elegido» y botón (Coworking → Tarifas).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Tarifas", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Elige cómo quieres trabajar.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "Todas las modalidades incluyen wifi, zonas comunes, café y acceso a la agenda de actividades. Sin permanencia.", "control": "richtext", "label": "Entradilla" },
+		"featuredLabel": { "type": "string", "default": "El más elegido", "control": "text", "label": "Texto del distintivo de plan destacado" },
+		"plans": { "type": "array", "default": [
+			{ "name": "Puesto flex", "price": "45 €", "period": "/ mes", "desc": "Acceso a puesto libre en horario de mañana o tarde. Ideal para quien alterna con la universidad.", "features": [ "Puesto no asignado", "Wifi y taquilla de día", "Zonas comunes y café" ], "featured": false, "tone": "muted", "ctaLabel": "Reservar plaza", "ctaUrl": "/contacto/" },
+			{ "name": "Puesto fijo", "price": "85 €", "period": "/ mes", "desc": "Tu mesa reservada de lunes a viernes, con almacenamiento propio y prioridad en salas.", "features": [ "Puesto asignado 24/7", "Taquilla personal", "4 h de sala al mes", "Mentoring semanal" ], "featured": true, "tone": "primary", "ctaLabel": "Reservar plaza", "ctaUrl": "/contacto/" },
+			{ "name": "Equipo", "price": "A medida", "period": "", "desc": "Espacio para equipos de 3 a 6 personas del programa UCA Emprende. Consúltanos disponibilidad.", "features": [ "Zona reservada", "Salas incluidas", "Acompañamiento del programa" ], "featured": false, "tone": "muted", "ctaLabel": "Consultar", "ctaUrl": "/contacto/" }
+		], "control": "repeater", "label": "Planes", "item": {
+			"name": { "type": "string", "control": "text", "label": "Nombre" },
+			"price": { "type": "string", "control": "text", "label": "Precio" },
+			"period": { "type": "string", "control": "text", "label": "Periodo (p. ej. «/ mes»)" },
+			"desc": { "type": "string", "control": "textarea", "label": "Descripción" },
+			"features": { "type": "array", "control": "list", "label": "Ventajas" },
+			"featured": { "type": "boolean", "control": "toggle", "label": "Destacado (distintivo)" },
+			"tone": { "type": "string", "control": "select", "label": "Estilo", "options": [ { "value": "muted", "label": "Blanco" }, { "value": "primary", "label": "Azul UCA" } ] },
+			"ctaLabel": { "type": "string", "control": "text", "label": "Botón · texto" },
+			"ctaUrl": { "type": "string", "control": "url", "label": "Botón · enlace" }
+		} },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

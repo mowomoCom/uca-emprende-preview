@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/post-tags-share",
+	"title": "Ficha · etiquetas y compartir",
+	"category": "uca-single",
+	"icon": "tag",
+	"description": "Etiquetas (#tag) del post actual y botones de compartir en X/Twitter, LinkedIn y Facebook, más compartir nativo si el navegador lo admite (ArticuloPage.jsx :99-113; en la actividad solo etiquetas).",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"share": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar botones de compartir" },
+		"shareLabel": { "type": "string", "default": "Compartir", "control": "text", "label": "Texto antes de los botones", "showIf": { "share": true } }
+	},
+	"supports": { "html": false },
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/related",
+	"title": "Relacionados",
+	"category": "uca-dinamicos",
+	"icon": "screenoptions",
+	"description": "Tres tarjetas relacionadas con la ficha actual sobre fondo alternativo: próximas actividades, otros programas o artículos de la misma categoría (ActividadDetalle.jsx, ProgramaPage.jsx y ArticuloPage.jsx).",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "actividad",
+			"control": "select",
+			"label": "Tipo de contenido",
+			"options": [
+				{ "value": "actividad", "label": "Actividades (próximas)" },
+				{ "value": "programa", "label": "Programas" },
+				{ "value": "post", "label": "Artículos del blog" }
+			]
+		},
+		"eyebrow": { "type": "string", "default": "", "control": "text", "label": "Antetítulo", "help": "Vacío = automático según el tipo (Sigue explorando / Otros programas / Sigue leyendo). Escribe «-» para ocultarlo." },
+		"title": { "type": "string", "default": "Otras actividades este mes", "control": "text", "label": "Título" },
+		"linkLabel": { "type": "string", "default": "Ver toda la agenda", "control": "text", "label": "Texto del enlace" },
+		"linkUrl": { "type": "string", "default": "/actividades/", "control": "url", "label": "URL del enlace" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": [ "file:./style.css", "mwm-blog-grid-style" ]
+}

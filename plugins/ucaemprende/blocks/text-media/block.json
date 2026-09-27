@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/text-media",
+	"title": "Texto + foto (con cifras)",
+	"category": "uca-secciones",
+	"icon": "align-pull-right",
+	"description": "Antetítulo, H2 y párrafos junto a una foto 4:3; debajo, fila opcional de cifras grandes centradas (Sobre → Nuestra misión).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Nuestra misión", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Que ninguna buena idea se quede en el cajón.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"body": { "type": "string", "default": "Damos a la comunidad universitaria las herramientas, el espacio y la red que necesita para emprender con garantías: formación práctica, mentoring con quienes ya lo han hecho, un coworking en pleno centro y acceso a financiación pública y privada.<br><br>Todo gratuito para la comunidad UCA, porque creemos que emprender no debería depender del bolsillo con el que empiezas.", "control": "richtext", "label": "Texto", "help": "Deja una línea en blanco (dos saltos) para separar párrafos." },
+		"image": { "type": "object", "control": "media", "label": "Foto (4:3)", "panel": "Imagen" },
+		"imageAlt": { "type": "string", "default": "Comunidad UCA Emprende trabajando en El Olivillo", "control": "text", "label": "Texto alternativo", "panel": "Imagen" },
+		"imagePosition": { "type": "string", "default": "right", "control": "select", "label": "Posición de la foto", "options": [ { "value": "right", "label": "Derecha" }, { "value": "left", "label": "Izquierda" } ], "panel": "Imagen" },
+		"showStats": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar cifras", "panel": "Cifras" },
+		"stats": { "type": "array", "default": [
+			{ "value": "45", "suffix": "", "label": "años de trayectoria" },
+			{ "value": "450", "suffix": "+", "label": "emprendedores formados" },
+			{ "value": "28", "suffix": "", "label": "startups activas" },
+			{ "value": "6,2", "suffix": "M€", "label": "captados por proyectos" }
+		], "control": "repeater", "label": "Cifras", "panel": "Cifras", "showIf": { "showStats": true }, "item": {
+			"value": { "type": "string", "control": "text", "label": "Cifra" },
+			"suffix": { "type": "string", "control": "text", "label": "Sufijo (naranja)" },
+			"label": { "type": "string", "control": "text", "label": "Texto" }
+		} },
+		"background": { "type": "string", "default": "alt", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

@@ -1,0 +1,74 @@
+/* ============================================================
+   mwm/faq — Preguntas frecuentes (ContactoPage.jsx → FAQ)
+   ============================================================ */
+
+/* 1. Wrapper */
+.mwm-faq { padding-block: 88px; }
+
+/* 2. Elementos */
+.mwm-faq__grid {
+	display: grid;
+	grid-template-columns: 1fr 1.4fr;
+	gap: 56px;
+	align-items: start;
+}
+.mwm-faq__title {
+	font-size: 40px;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	font-weight: 900;
+	color: var(--mwm-text);
+	margin: 12px 0 16px;
+	text-wrap: balance;
+}
+.mwm-faq__text { font-size: 16px; line-height: 1.6; color: var(--mwm-text-body); margin: 0; }
+.mwm-faq__text a { color: var(--mwm-primary); }
+
+/* 3. Acordeón */
+.mwm-faq__list { display: flex; flex-direction: column; gap: 12px; }
+.mwm-faq__item {
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-lg);
+	overflow: hidden;
+}
+.mwm-faq__q {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	padding: 20px 24px;
+	cursor: pointer;
+	list-style: none;
+	font-size: 17px;
+	line-height: 1.4;
+	font-weight: 700;
+	color: var(--mwm-text);
+}
+.mwm-faq__q::-webkit-details-marker { display: none; }
+.mwm-faq__q::marker { content: ""; }
+.mwm-faq__chevron {
+	color: var(--mwm-primary);
+	transition: transform var(--mwm-dur-fast) var(--mwm-ease-out);
+}
+.mwm-faq__item[open] .mwm-faq__chevron { transform: rotate(180deg); }
+.mwm-faq__a {
+	padding: 0 24px 20px;
+	font-size: 15px;
+	line-height: 1.65;
+	color: var(--mwm-text-body);
+}
+.mwm-faq__a p { margin: 0 0 10px; }
+.mwm-faq__a p:last-child { margin-bottom: 0; }
+.mwm-faq__a a { color: var(--mwm-primary); text-underline-offset: 3px; }
+
+/* 4. Hover / focus */
+.mwm-faq__q:hover { color: var(--mwm-primary); }
+.mwm-faq__q:focus-visible { box-shadow: inset var(--mwm-shadow-focus); border-radius: var(--mwm-radius-lg); }
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-faq { padding-block: 64px; }
+	.mwm-faq__grid { grid-template-columns: 1fr; }
+	.mwm-faq__title { font-size: var(--mwm-fs-h2-sm); }
+}

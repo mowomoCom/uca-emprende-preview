@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/stories",
+	"title": "Casos de éxito",
+	"category": "uca-dinamicos",
+	"icon": "format-quote",
+	"description": "Referentes de la home (StoriesAndNewsletter.jsx → SuccessStories): tarjetas de startups (CPT Startup) elegidas al azar en cada visita.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Casos de éxito", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Empezaron *como tú*.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "Tres proyectos de la Cátedra que pasaron del aula al mercado. Todos pasaron por El Olivillo; todos siguen en la red alumni.", "control": "textarea", "label": "Entradilla" },
+		"buttonLabel": { "type": "string", "default": "Todas las startups", "control": "text", "label": "Botón · texto" },
+		"buttonUrl": { "type": "string", "default": "/sobre/", "control": "url", "label": "Botón · enlace" },
+		"count": { "type": "string", "default": "3", "control": "select", "label": "Número de tarjetas", "options": [ { "value": "3", "label": "3" }, { "value": "6", "label": "6" } ], "panel": "Listado", "help": "Se eligen al azar en cada visita entre todas las startups publicadas." },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

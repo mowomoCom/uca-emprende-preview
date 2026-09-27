@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/article-header",
+	"title": "Artículo · cabecera",
+	"category": "uca-single",
+	"icon": "media-document",
+	"description": "Cabecera centrada del artículo (ArticuloPage.jsx :32-62): migas Inicio / Blog / Categoría, categoría, título, entradilla (meta «lead» o extracto) y autor con avatar, fecha y tiempo de lectura.",
+	"textdomain": "ucaemprende",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"showBreadcrumb": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar migas de pan" },
+		"showMeta": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar autor, fecha y tiempo de lectura" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ] },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

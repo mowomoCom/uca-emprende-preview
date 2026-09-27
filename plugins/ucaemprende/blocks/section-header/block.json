@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/section-header",
+	"title": "Sección con cabecera",
+	"category": "uca-secciones",
+	"icon": "heading",
+	"description": "Sección con cabecera estándar (antetítulo + H2 + entradilla + botón a la derecha) y hueco para componer debajo con bloques nativos.",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Cómo trabajamos", "control": "text", "label": "Antetítulo" },
+		"eyebrowTone": { "type": "string", "default": "primary", "control": "select", "label": "Color del antetítulo", "options": [ { "value": "primary", "label": "Azul UCA" }, { "value": "accent", "label": "Naranja UCA" } ] },
+		"title": { "type": "string", "default": "Cuatro principios que no negociamos.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "", "control": "richtext", "label": "Entradilla" },
+		"ctaLabel": { "type": "string", "default": "", "control": "text", "label": "Botón · texto", "help": "Vacío = sin botón.", "panel": "Botón" },
+		"ctaUrl": { "type": "string", "default": "", "control": "url", "label": "Botón · enlace", "panel": "Botón" },
+		"ctaVariant": { "type": "string", "default": "outline", "control": "select", "label": "Botón · estilo", "options": [ { "value": "primary", "label": "Naranja" }, { "value": "secondary", "label": "Azul" }, { "value": "outline", "label": "Contorno" }, { "value": "ghost", "label": "Texto" } ], "panel": "Botón" },
+		"alignment": { "type": "string", "default": "left", "control": "select", "label": "Alineación", "options": [ { "value": "left", "label": "Izquierda (botón a la derecha)" }, { "value": "center", "label": "Centrada" } ], "panel": "Diseño" },
+		"titleSize": { "type": "string", "default": "44", "control": "select", "label": "Tamaño del título", "options": [ { "value": "56", "label": "Grande (56px)" }, { "value": "44", "label": "Mediano (44px)" } ], "panel": "Diseño" },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"padding": { "type": "string", "default": "md", "control": "select", "label": "Espaciado vertical", "options": [ { "value": "lg", "label": "Grande (112px)" }, { "value": "md", "label": "Normal (96px)" }, { "value": "sm", "label": "Reducido (80px)" }, { "value": "none", "label": "Sin espaciado" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true, "mwmInnerBlocks": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

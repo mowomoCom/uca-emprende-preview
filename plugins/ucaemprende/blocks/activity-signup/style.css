@@ -1,0 +1,86 @@
+/* ========== FICHA DE ACTIVIDAD · TARJETA DE INSCRIPCIÓN (ActividadDetalle.jsx → aside) ========== */
+
+/* 1. Wrapper */
+.mwm-activity-signup {
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-xl);
+	box-shadow: var(--mwm-shadow-lg);
+	padding: 28px;
+	font-family: var(--mwm-font);
+	box-sizing: border-box;
+}
+
+/* 2. Precio */
+.mwm-activity-signup__price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.mwm-activity-signup__price-value { font-size: 28px; font-weight: 900; color: var(--mwm-primary); letter-spacing: -0.02em; line-height: 1.2; }
+.mwm-activity-signup__price-note { font-size: 14px; color: var(--mwm-text-secondary); }
+
+/* 3. Ficha (filas con icono) */
+.mwm-activity-signup__rows {
+	display: grid;
+	gap: 12px;
+	margin: 20px 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--mwm-border-subtle);
+}
+.mwm-activity-signup__price + .mwm-activity-signup__rows { margin-top: 20px; }
+.mwm-activity-signup__rows:first-child { padding-top: 0; border-top: 0; margin-top: 0; }
+.mwm-activity-signup__row { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
+.mwm-activity-signup__row-icon { color: var(--mwm-primary); margin-top: 1px; }
+.mwm-activity-signup__row-key {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mwm-text-secondary);
+	line-height: 1.4;
+}
+.mwm-activity-signup__row-value { font-size: 15px; font-weight: 700; color: var(--mwm-text); margin: 1px 0 0; line-height: 1.4; }
+
+/* Plazas */
+.mwm-activity-signup__seats { margin-bottom: 20px; }
+.mwm-activity-signup__seats-head {
+	display: flex;
+	justify-content: space-between;
+	font-size: 13px;
+	font-weight: 700;
+	margin-bottom: 6px;
+	color: var(--mwm-text-secondary);
+}
+.mwm-activity-signup__seats-count { color: var(--mwm-primary); }
+.mwm-activity-signup__bar { display: block; height: 8px; border-radius: var(--mwm-radius-full); background: var(--mwm-bg-muted); overflow: hidden; }
+.mwm-activity-signup__bar-fill { display: block; height: 100%; background: var(--mwm-accent); border-radius: var(--mwm-radius-full); }
+.mwm-activity-signup__seats-left { font-size: 12px; color: var(--mwm-text-secondary); margin-top: 6px; }
+
+/* Acciones */
+.mwm-activity-signup .mwm-btn--block { width: 100%; }
+.mwm-activity-signup__share {
+	width: 100%;
+	margin-top: 10px;
+	background: transparent;
+	border: 1px solid var(--mwm-border);
+	border-radius: var(--mwm-radius-md);
+	padding: 12px 16px;
+	font-family: var(--mwm-font);
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--mwm-primary);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	line-height: 1.25;
+	transition: background var(--mwm-dur) var(--mwm-ease-out), border-color var(--mwm-dur);
+}
+.mwm-activity-signup__note {
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--mwm-text-secondary);
+	margin: 16px 0 0;
+	text-align: center;
+}
+
+/* 4. Hover/focus */
+.mwm-activity-signup__share:hover { background: var(--mwm-brand-tint); border-color: var(--mwm-primary); }

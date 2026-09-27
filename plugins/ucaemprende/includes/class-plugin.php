@@ -2,7 +2,7 @@
 /**
  * Núcleo del plugin: registro de bloques, categorías del inserter y assets del editor.
  *
- * Patrón mwm (Horizonte): cada bloque es una carpeta blocks/{slug} con block.json +
+ * Patrón mwm: cada bloque es una carpeta blocks/{slug} con block.json +
  * render.php + style.css (+ view.js si tiene interactividad). El editor es un único
  * assets/editor.js genérico que pinta los controles a partir de los attributes.
  *

@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/faq",
+	"title": "Preguntas frecuentes",
+	"category": "uca-secciones",
+	"icon": "editor-help",
+	"description": "Columna con antetítulo, H2 y texto + acordeón de preguntas (una abierta a la vez) con datos estructurados FAQPage (Contacto → FAQ).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Preguntas frecuentes", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Antes de escribir, quizá esto ayude.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"text": { "type": "string", "default": "Y si no encuentras lo que buscas, escríbenos sin problema: para eso está el formulario.", "control": "richtext", "label": "Texto" },
+		"items": { "type": "array", "default": [
+			{ "q": "¿Tengo que ser estudiante de la UCA para participar?", "a": "La mayoría de programas están abiertos a estudiantes, egresados, personal y alumni de la Universidad de Cádiz. Algunas actividades son abiertas a todo el público." },
+			{ "q": "¿Los programas y el asesoramiento tienen coste?", "a": "El asesoramiento y la gran mayoría de actividades son gratuitos para la comunidad UCA. El coworking tiene tarifas reducidas desde 45 € al mes." },
+			{ "q": "¿Cómo pido la primera cita de asesoramiento?", "a": "Rellena el formulario indicando que quieres una primera cita, o escríbenos a emprende@uca.es. Te contestamos con varias franjas disponibles." }
+		], "control": "repeater", "label": "Preguntas", "item": {
+			"q": { "type": "string", "control": "text", "label": "Pregunta" },
+			"a": { "type": "string", "control": "richtext", "label": "Respuesta" }
+		} },
+		"firstOpen": { "type": "boolean", "default": true, "control": "toggle", "label": "Primera pregunta abierta", "panel": "Diseño" },
+		"schema": { "type": "boolean", "default": true, "control": "toggle", "label": "Datos estructurados FAQPage (SEO)", "help": "Desactívalo si hay otro bloque de preguntas con datos estructurados en la misma página.", "panel": "Diseño" },
+		"background": { "type": "string", "default": "alt", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

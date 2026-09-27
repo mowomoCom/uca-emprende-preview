@@ -1,0 +1,81 @@
+/* ========== CIFRAS (StatInline · StatBlock) ========== */
+
+/* 1. Wrapper */
+.mwm-stats {
+	font-family: var(--mwm-font);
+	background: var(--mwm-bg);
+	padding-block: 32px;
+}
+.mwm-stats.is-bg-alt { background: var(--mwm-bg-alt); }
+.mwm-stats.is-spacing-normal { padding-block: var(--mwm-section-y-sm); }
+.mwm-stats.has-border-top { border-top: 1px solid var(--mwm-border-subtle); }
+.mwm-stats.has-border-bottom { border-bottom: 1px solid var(--mwm-border-subtle); }
+
+/* 2. Rejilla */
+.mwm-stats__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--mwm-stats-cols, 4), 1fr);
+	gap: 40px;
+	align-items: stretch;
+}
+.mwm-stats__item p { margin: 0; }
+
+/* 3a. Variante en línea (StatInline del hero / cifras de Coworking) */
+.is-inline .mwm-stats__item { display: flex; flex-direction: column; gap: 10px; }
+.is-inline .mwm-stats__value {
+	font-size: 38px;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.025em;
+	color: var(--mwm-primary);
+	white-space: nowrap;
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+}
+.is-inline .mwm-stats__suffix {
+	color: var(--mwm-accent);
+	font-size: 22px;
+	letter-spacing: -0.01em;
+	line-height: 1;
+}
+.is-inline .mwm-stats__label {
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--mwm-text-secondary);
+	min-height: 36px;
+}
+
+/* 3b. Variante centrada (StatBlock de Sobre) */
+.is-centrado .mwm-stats__grid { gap: 32px; }
+.is-centrado .mwm-stats__item { text-align: center; }
+.is-centrado .mwm-stats__value {
+	font-size: 72px;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--mwm-primary);
+}
+.is-centrado .mwm-stats__suffix { color: var(--mwm-accent); }
+.is-centrado .mwm-stats__label {
+	margin-top: 8px;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mwm-text-secondary);
+	line-height: 1.4;
+}
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-stats__grid { gap: 24px; }
+	.mwm-stats__grid.is-cols-4 { grid-template-columns: 1fr 1fr; }
+	.is-centrado .mwm-stats__value { font-size: 56px; }
+}
+@media (max-width: 760px) {
+	.is-inline .mwm-stats__grid { grid-template-columns: 1fr 1fr; }
+	.is-inline .mwm-stats__value { white-space: normal; flex-wrap: wrap; }
+	.is-centrado .mwm-stats__grid { grid-template-columns: 1fr; }
+	.is-centrado .mwm-stats__value { font-size: 56px; }
+}

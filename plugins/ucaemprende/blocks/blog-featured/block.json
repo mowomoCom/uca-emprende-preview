@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/blog-featured",
+	"title": "Artículo destacado del blog",
+	"category": "uca-dinamicos",
+	"icon": "star-filled",
+	"description": "Tarjeta partida imagen + texto con el último artículo marcado como «destacado» (o el más reciente si no hay ninguno). BlogPage.jsx → DESTACADO.",
+	"textdomain": "ucaemprende",
+	"keywords": [ "blog", "destacado", "artículo" ],
+	"attributes": {
+		"postId": { "type": "integer", "default": 0, "control": "number", "label": "ID del artículo", "help": "0 = automático (último destacado o el más reciente)." },
+		"ribbonLabel": { "type": "string", "default": "★ Destacado", "control": "text", "label": "Distintivo" },
+		"linkLabel": { "type": "string", "default": "Leer artículo", "control": "text", "label": "Texto del enlace" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

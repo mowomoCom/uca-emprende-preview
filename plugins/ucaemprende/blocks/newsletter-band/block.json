@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/newsletter-band",
+	"title": "Banda de boletín",
+	"category": "uca-secciones",
+	"icon": "email-alt",
+	"description": "Banda azul con textura de puntos: antetítulo, título, texto y formulario de suscripción (Contact Form 7; si no hay, el de Ajustes → UCA Emprende). StoriesAndNewsletter.jsx → NewsletterBand.",
+	"textdomain": "ucaemprende",
+	"keywords": [ "boletín", "newsletter", "suscripción", "email" ],
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Boletín UCA Emprende", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Una vez al mes, lo ==esencial==.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"text": { "type": "string", "default": "Convocatorias con deadline, nuevas actividades en El Olivillo, casos de éxito y oportunidades de financiación. Sin spam y con un botón de baja que sí funciona.", "control": "textarea", "label": "Texto" },
+		"formLabel": { "type": "string", "default": "Tu email", "control": "text", "label": "Etiqueta del campo", "panel": "Formulario de respaldo" },
+		"buttonLabel": { "type": "string", "default": "Suscribirme", "control": "text", "label": "Texto del botón", "help": "Solo en el formulario de ejemplo (sin Contact Form 7).", "panel": "Formulario de respaldo" },
+		"formId": { "type": "string", "default": "" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}
