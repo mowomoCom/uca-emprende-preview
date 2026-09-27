@@ -406,7 +406,7 @@ a.mwm-card:hover,
 	background: var(--mwm-bg-alt);
 	border-radius: 0 var(--mwm-radius-lg) var(--mwm-radius-lg) 0;
 }
-.wp-block-quote p { font-size: 22px !important; line-height: 1.5 !important; font-weight: 700; color: var(--mwm-text) !important; margin: 0; }
+.wp-block-quote p { font-size: 21px; line-height: 1.5; font-style: italic; color: var(--mwm-text); margin: 0; }
 .wp-block-quote cite { display: block; margin-top: 12px; font-size: 14px; font-style: normal; color: var(--mwm-text-secondary); }
 
 /* Lista con viñeta circular ("Qué te llevas", "A quién va dirigido") */

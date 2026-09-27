@@ -107,6 +107,16 @@
 		var catBtns = root.querySelectorAll( '[data-ae-cat]' );
 		var viewBtns = root.querySelectorAll( '[data-ae-view]' );
 
+		// Nombre visible de una categoría a partir de su slug (para el chip de filtro aplicado).
+		function catLabel( slug ) {
+			for ( var i = 0; i < catBtns.length; i++ ) {
+				if ( catBtns[ i ].getAttribute( 'data-ae-cat' ) === slug ) {
+					return catBtns[ i ].textContent.trim();
+				}
+			}
+			return slug;
+		}
+
 		var params = new URLSearchParams( window.location.search );
 		var state = {
 			view: 'calendario' === data.view ? 'calendario' : 'lista',
@@ -144,7 +154,7 @@
 			var inner = a.image
 				? '<img src="' + esc( a.image ) + '" alt="' + esc( a.title ) + '" loading="lazy" decoding="async">'
 				: '<span class="mwm-thumb__icon">' + icon( a.icon || 'calendar', 30, 1.75 ) + '</span>';
-			return '<div class="mwm-thumb' + ( a.featured ? ' is-featured' : '' ) + ' mwm-activities-explorer__thumb" style="--mwm-thumb-size:88px">' + inner + '</div>';
+			return '<div class="mwm-thumb' + ( a.featured ? ' is-featured' : '' ) + ' mwm-activities-explorer__thumb" style="--mwm-thumb-base:88px">' + inner + '</div>';
 		}
 
 		function row( a ) {
@@ -175,7 +185,7 @@
 		/* ---------- filtrado ---------- */
 
 		function matchesBase( a ) {
-			if ( state.cat && a.category !== state.cat ) {
+			if ( state.cat && a.categorySlug !== state.cat ) {
 				return false;
 			}
 			var q = norm( state.q.trim() );
@@ -365,7 +375,7 @@
 				chips.push( { key: 'date', label: dl } );
 			}
 			if ( state.cat ) {
-				chips.push( { key: 'cat', label: state.cat } );
+				chips.push( { key: 'cat', label: catLabel( state.cat ) } );
 			}
 			if ( state.q.trim() ) {
 				chips.push( { key: 'q', label: '"' + state.q.trim() + '"' } );

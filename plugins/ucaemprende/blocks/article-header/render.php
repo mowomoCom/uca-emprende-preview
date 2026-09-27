@@ -12,23 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'mwm_uca_article_header_post' ) ) {
-	function mwm_uca_article_header_post( $block = null ): int {
-		$id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : (int) get_the_ID();
-		if ( $id && 'post' === get_post_type( $id ) ) {
-			return $id;
-		}
-		$args  = array( 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' );
-		$key   = '';
-		$first = $key ? get_posts( $args + array( 'meta_query' => array( array( 'key' => $key, 'value' => array( '', 'a:0:{}' ), 'compare' => 'NOT IN' ) ) ) ) : array();
-		if ( ! $first ) {
-			$first = get_posts( $args );
-		}
-		return $first ? (int) $first[0] : 0;
-	}
-}
-
-$mwm_id = mwm_uca_article_header_post( $block ?? null );
+$mwm_id = mwm_uca_context_post( 'post', $block ?? null );
 if ( ! $mwm_id ) {
 	return;
 }

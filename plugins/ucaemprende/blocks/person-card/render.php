@@ -12,22 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'mwm_uca_person_card_post' ) ) {
-	function mwm_uca_person_card_post( string $post_type, $block = null, string $meta_key = '' ): int {
-		$id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : (int) get_the_ID();
-		if ( $id && $post_type === get_post_type( $id ) ) {
-			return $id;
-		}
-		$args  = array( 'post_type' => $post_type, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' );
-		$key   = $meta_key;
-		$first = $key ? get_posts( $args + array( 'meta_query' => array( array( 'key' => $key, 'value' => array( '', 'a:0:{}' ), 'compare' => 'NOT IN' ) ) ) ) : array();
-		if ( ! $first ) {
-			$first = get_posts( $args );
-		}
-		return $first ? (int) $first[0] : 0;
-	}
-}
-
 $mwm_source = (string) ( $attributes['source'] ?? 'ponente' );
 $mwm_name   = '';
 $mwm_role   = '';
@@ -35,7 +19,7 @@ $mwm_bio    = '';
 $mwm_photo  = null;
 
 if ( 'ponente' === $mwm_source ) {
-	$mwm_id = mwm_uca_person_card_post( 'actividad', $block ?? null, 'ponente_nombre' );
+	$mwm_id = mwm_uca_context_post( 'actividad', $block ?? null, 'ponente_nombre' );
 	if ( $mwm_id ) {
 		$mwm_name  = (string) mwm_uca_meta( $mwm_id, 'ponente_nombre' );
 		$mwm_role  = (string) mwm_uca_meta( $mwm_id, 'ponente_cargo' );
@@ -46,7 +30,7 @@ if ( 'ponente' === $mwm_source ) {
 	$mwm_id  = (int) ( ( isset( $block ) && $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? $block->context['postId'] : get_the_ID() );
 	$mwm_pt  = $mwm_id ? get_post_type( $mwm_id ) : '';
 	if ( ! $mwm_id || ! in_array( $mwm_pt, array( 'post', 'actividad', 'programa' ), true ) ) {
-		$mwm_id = mwm_uca_person_card_post( 'post', $block ?? null );
+		$mwm_id = mwm_uca_context_post( 'post', $block ?? null );
 	}
 	$mwm_uid = $mwm_id ? (int) get_post_field( 'post_author', $mwm_id ) : 0;
 	if ( $mwm_uid ) {

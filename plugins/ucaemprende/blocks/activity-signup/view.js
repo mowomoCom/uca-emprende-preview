@@ -36,7 +36,6 @@
 						return;
 					}
 					label.textContent = btn.getAttribute( 'data-copied' ) || original;
-					btn.setAttribute( 'aria-live', 'polite' );
 					setTimeout( function () { label.textContent = original; }, 2400 );
 				} );
 			} );

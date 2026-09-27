@@ -12,22 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'mwm_uca_time_list_post' ) ) {
-	function mwm_uca_time_list_post( string $post_type, $block = null, string $meta_key = '' ): int {
-		$id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : (int) get_the_ID();
-		if ( $id && $post_type === get_post_type( $id ) ) {
-			return $id;
-		}
-		$args  = array( 'post_type' => $post_type, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' );
-		$key   = $meta_key;
-		$first = $key ? get_posts( $args + array( 'meta_query' => array( array( 'key' => $key, 'value' => array( '', 'a:0:{}' ), 'compare' => 'NOT IN' ) ) ) ) : array();
-		if ( ! $first ) {
-			$first = get_posts( $args );
-		}
-		return $first ? (int) $first[0] : 0;
-	}
-}
-
 $mwm_source  = (string) ( $attributes['source'] ?? 'agenda' );
 $mwm_sources = array(
 	'agenda' => array( 'actividad', 'hora' ),
@@ -35,7 +19,7 @@ $mwm_sources = array(
 );
 
 if ( isset( $mwm_sources[ $mwm_source ] ) ) {
-	$mwm_id      = mwm_uca_time_list_post( $mwm_sources[ $mwm_source ][0], $block ?? null, $mwm_source );
+	$mwm_id      = mwm_uca_context_post( $mwm_sources[ $mwm_source ][0], $block ?? null, $mwm_source );
 	$mwm_items   = $mwm_id ? mwm_uca_meta( $mwm_id, $mwm_source ) : array();
 	$mwm_variant = $mwm_sources[ $mwm_source ][1];
 } else {

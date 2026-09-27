@@ -7,7 +7,9 @@
  *   wp mwm-uca seed forms     → formularios Contact Form 7 (contacto y boletín)
  *   wp mwm-uca seed all
  *
- * Idempotente: busca por slug antes de crear y actualiza si ya existe.
+ * Seguro por defecto: crea lo que falta y NO toca lo que ya existe (páginas, entradas, menús,
+ * ajustes de lectura). Con --update sobrescribe con el contenido de la maqueta (pide confirmación).
+ * En un entorno de producción (wp_get_environment_type) se niega salvo con --force.
  *
  * @package MwmUcaEmprende
  */
@@ -21,6 +23,9 @@ class Mwm_Uca_Seed_Command {
 	/** @var array<string,int> Cache de adjuntos importados (nombre de archivo → ID). */
 	private $images = array();
 
+	/** @var bool Sobrescribir contenido existente (--update). */
+	public $update = false;
+
 	/**
 	 * Carga contenido de ejemplo.
 	 *
@@ -29,10 +34,28 @@ class Mwm_Uca_Seed_Command {
 	 * <what>
 	 * : content | pages | forms | all
 	 *
-	 * @param array $args Args.
+	 * [--update]
+	 * : Sobrescribe páginas, entradas y menús existentes con el contenido de la maqueta.
+	 *
+	 * [--force]
+	 * : Permite ejecutarlo en un entorno de producción.
+	 *
+	 * [--yes]
+	 * : No pedir confirmación con --update.
+	 *
+	 * @param array $args       Args.
+	 * @param array $assoc_args Flags.
 	 */
-	public function __invoke( $args ) {
+	public function __invoke( $args, $assoc_args = array() ) {
 		$what = $args[0] ?? 'all';
+
+		if ( 'production' === wp_get_environment_type() && empty( $assoc_args['force'] ) ) {
+			WP_CLI::error( 'Entorno de producción: el seed de ejemplo está bloqueado. Usa --force si de verdad quieres ejecutarlo.' );
+		}
+		$this->update = ! empty( $assoc_args['update'] );
+		if ( $this->update ) {
+			WP_CLI::confirm( 'Se sobrescribirán páginas, entradas y menús existentes con el contenido de la maqueta. ¿Continuar?', $assoc_args );
+		}
 		if ( in_array( $what, array( 'content', 'all' ), true ) ) {
 			$this->content();
 		}
@@ -116,18 +139,22 @@ class Mwm_Uca_Seed_Command {
 	}
 
 	/**
-	 * Crea o actualiza un post por slug.
+	 * Crea un post por slug; si ya existe solo lo actualiza con --update (si no, lo deja intacto).
 	 */
 	public function upsert( string $type, string $slug, array $data, array $meta = array(), array $terms = array(), string $image = '' ): int {
 		$found = get_posts(
 			array(
 				'post_type'      => $type,
 				'name'           => $slug,
-				'post_status'    => 'any',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
 			)
 		);
+		if ( $found && ! $this->update ) {
+			WP_CLI::debug( "Existe ($type/$slug): no se toca (usa --update para sobrescribir)." );
+			return (int) $found[0];
+		}
 		$post  = array_merge(
 			array(
 				'post_type'   => $type,
@@ -543,12 +570,15 @@ class Mwm_Uca_Seed_Command {
 			);
 			unset( $id );
 		}
-		// Borra el post de ejemplo de WordPress.
+		// Post de ejemplo de WordPress a la papelera (recuperable) y categoría por defecto con nombre neutro.
 		$hello = get_page_by_path( 'hello-world', OBJECT, 'post' );
-		if ( $hello ) {
-			wp_delete_post( $hello->ID, true );
+		if ( $hello && 'trash' !== $hello->post_status ) {
+			wp_trash_post( $hello->ID );
 		}
-		wp_update_term( (int) get_option( 'default_category' ), 'category', array( 'name' => 'General', 'slug' => 'general' ) );
+		$default_cat = get_term( (int) get_option( 'default_category' ), 'category' );
+		if ( $default_cat && ! is_wp_error( $default_cat ) && 'uncategorized' === $default_cat->slug ) {
+			wp_update_term( $default_cat->term_id, 'category', array( 'name' => 'General', 'slug' => 'general' ) );
+		}
 		WP_CLI::log( 'Posts: ' . count( $posts ) );
 	}
 
@@ -594,16 +624,23 @@ class Mwm_Uca_Seed_Command {
 					'fields'         => 'ids',
 				)
 			);
-			$form     = $existing ? WPCF7_ContactForm::get_instance( $existing[0] ) : WPCF7_ContactForm::get_template();
+			if ( $existing && ! $this->update ) {
+				$ids[ $key ] = (int) $existing[0];
+				continue;
+			}
+			$form = $existing ? WPCF7_ContactForm::get_instance( $existing[0] ) : WPCF7_ContactForm::get_template();
 			$form->set_title( $f['title'] );
-			$props            = $form->get_properties();
-			$props['form']    = $f['form'];
-			$props['mail']    = array_merge(
+			$props         = $form->get_properties();
+			$props['form'] = $f['form'];
+			// Fuera de producción los envíos van al admin del sitio, nunca al buzón real del cliente.
+			$recipient     = 'production' === wp_get_environment_type() ? (string) mwm_uca_setting( 'email' ) : (string) get_option( 'admin_email' );
+			$props['mail'] = array_merge(
 				(array) $props['mail'],
 				array(
-					'subject'   => $f['subject'],
-					'body'      => $f['mail'],
-					'recipient' => (string) mwm_uca_setting( 'email' ),
+					'subject'            => $f['subject'],
+					'body'               => $f['mail'],
+					'recipient'          => $recipient,
+					'additional_headers' => 'Reply-To: [email]',
 				)
 			);
 			$props['messages'] = array_merge( (array) $props['messages'], array( 'mail_sent_ok' => 'boletin' === $key ? 'Suscripción recibida. Te escribimos el primer martes del mes.' : 'Mensaje enviado. Te respondemos en menos de 48 horas.' ) );

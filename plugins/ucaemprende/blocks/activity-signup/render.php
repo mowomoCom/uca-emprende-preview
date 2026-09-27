@@ -12,23 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'mwm_uca_activity_signup_post' ) ) {
-	function mwm_uca_activity_signup_post( $block = null ): int {
-		$id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : (int) get_the_ID();
-		if ( $id && 'actividad' === get_post_type( $id ) ) {
-			return $id;
-		}
-		$args  = array( 'post_type' => 'actividad', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' );
-		$key   = 'fecha';
-		$first = $key ? get_posts( $args + array( 'meta_query' => array( array( 'key' => $key, 'value' => array( '', 'a:0:{}' ), 'compare' => 'NOT IN' ) ) ) ) : array();
-		if ( ! $first ) {
-			$first = get_posts( $args );
-		}
-		return $first ? (int) $first[0] : 0;
-	}
-}
-
-$mwm_id = mwm_uca_activity_signup_post( $block ?? null );
+$mwm_id = mwm_uca_context_post( 'actividad', $block ?? null );
 if ( ! $mwm_id ) {
 	return;
 }
@@ -84,11 +68,8 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activity-sig
 		<dl class="mwm-activity-signup__rows">
 			<?php foreach ( $mwm_rows as $mwm_r ) : ?>
 				<div class="mwm-activity-signup__row">
-					<?php echo mwm_uca_icon( $mwm_r[0], 18, 2, 'mwm-activity-signup__row-icon' ); // phpcs:ignore ?>
-					<div>
-						<dt class="mwm-activity-signup__row-key"><?php echo esc_html( $mwm_r[1] ); ?></dt>
-						<dd class="mwm-activity-signup__row-value"><?php echo esc_html( $mwm_r[2] ); ?></dd>
-					</div>
+					<dt class="mwm-activity-signup__row-key"><?php echo mwm_uca_icon( $mwm_r[0], 18, 2, 'mwm-activity-signup__row-icon' ); // phpcs:ignore ?><?php echo esc_html( $mwm_r[1] ); ?></dt>
+					<dd class="mwm-activity-signup__row-value"><?php echo esc_html( $mwm_r[2] ); ?></dd>
 				</div>
 			<?php endforeach; ?>
 		</dl>
@@ -121,7 +102,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activity-sig
 	<?php if ( ! empty( $attributes['showShare'] ) && ! empty( $attributes['shareLabel'] ) ) : ?>
 		<button type="button" class="mwm-activity-signup__share" data-mwm-activity-signup-share data-url="<?php echo esc_url( get_permalink( $mwm_id ) ); ?>" data-title="<?php echo esc_attr( $mwm_a['title'] ); ?>" data-copied="<?php echo esc_attr( $attributes['copiedLabel'] ); ?>">
 			<?php echo mwm_uca_icon( 'send', 16 ); // phpcs:ignore ?>
-			<span><?php echo esc_html( $attributes['shareLabel'] ); ?></span>
+			<span aria-live="polite"><?php echo esc_html( $attributes['shareLabel'] ); ?></span>
 		</button>
 	<?php endif; ?>
 

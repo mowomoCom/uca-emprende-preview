@@ -49,9 +49,9 @@
 			} );
 		} );
 
-		var initial = new URL( window.location.href ).searchParams.get( 'sector' ) || '';
 		var active = root.querySelector( '.mwm-startups-grid__filters .is-active' );
-		apply( active ? active.getAttribute( 'data-sector' ) : initial );
+		// El servidor ya aplica ?sector=; sin píldora activa (sector inexistente o sin filtros) se muestran todas.
+		apply( active ? active.getAttribute( 'data-sector' ) : '' );
 		// En móvil las píldoras se desplazan en horizontal: deja visible la activa.
 		if ( active && active.scrollIntoView && active.getAttribute( 'data-sector' ) ) {
 			active.parentNode.scrollLeft = active.offsetLeft - 16;

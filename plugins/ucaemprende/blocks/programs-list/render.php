@@ -83,7 +83,7 @@ $mwm_ribbon  = (string) ( $attributes['ribbonLabel'] ?? '' );
 						3
 					);
 					$mwm_url      = get_permalink( $mwm_p );
-					$mwm_title_id = 'mwm-prg-' . $mwm_pid;
+					$mwm_title_id = wp_unique_id( 'mwm-prg-' . $mwm_pid . '-' );
 					$mwm_row_cls  = 'mwm-programs-list__row' . ( 'accent' === $mwm_tone ? ' is-accent' : '' ) . ( $mwm_featured ? ' is-featured' : '' );
 					?>
 					<li class="<?php echo esc_attr( $mwm_row_cls ); ?>">

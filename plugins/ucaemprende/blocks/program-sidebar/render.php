@@ -12,23 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'mwm_uca_program_sidebar_post' ) ) {
-	function mwm_uca_program_sidebar_post( $block = null ): int {
-		$id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : (int) get_the_ID();
-		if ( $id && 'programa' === get_post_type( $id ) ) {
-			return $id;
-		}
-		$args  = array( 'post_type' => 'programa', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' );
-		$key   = 'estado';
-		$first = $key ? get_posts( $args + array( 'meta_query' => array( array( 'key' => $key, 'value' => array( '', 'a:0:{}' ), 'compare' => 'NOT IN' ) ) ) ) : array();
-		if ( ! $first ) {
-			$first = get_posts( $args );
-		}
-		return $first ? (int) $first[0] : 0;
-	}
-}
-
-$mwm_id = mwm_uca_program_sidebar_post( $block ?? null );
+$mwm_id = mwm_uca_context_post( 'programa', $block ?? null );
 if ( ! $mwm_id ) {
 	return;
 }
@@ -78,11 +62,8 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-program-side
 		<dl class="mwm-program-sidebar__rows">
 			<?php foreach ( $mwm_rows as $mwm_r ) : ?>
 				<div class="mwm-program-sidebar__row">
-					<?php echo mwm_uca_icon( $mwm_r[0], 18, 2, 'mwm-program-sidebar__row-icon' ); // phpcs:ignore ?>
-					<div>
-						<dt class="mwm-program-sidebar__row-key"><?php echo esc_html( $mwm_r[1] ); ?></dt>
-						<dd class="mwm-program-sidebar__row-value"><?php echo esc_html( $mwm_r[2] ); ?></dd>
-					</div>
+					<dt class="mwm-program-sidebar__row-key"><?php echo mwm_uca_icon( $mwm_r[0], 18, 2, 'mwm-program-sidebar__row-icon' ); // phpcs:ignore ?><?php echo esc_html( $mwm_r[1] ); ?></dt>
+					<dd class="mwm-program-sidebar__row-value"><?php echo esc_html( $mwm_r[2] ); ?></dd>
 				</div>
 			<?php endforeach; ?>
 		</dl>

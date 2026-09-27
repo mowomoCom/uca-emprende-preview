@@ -484,3 +484,64 @@ function mwm_uca_cf7( $form_id, string $html_class = '' ): string {
 	}
 	return do_shortcode( sprintf( '[contact-form-7 id="%s" html_class="%s"]', esc_attr( $form_id ), esc_attr( $html_class ) ) );
 }
+
+/**
+ * ¿Se está pintando la vista previa del editor (ServerSideRender)?
+ */
+function mwm_uca_is_editor_preview(): bool {
+	return defined( 'REST_REQUEST' ) && REST_REQUEST;
+}
+
+/**
+ * Aviso cuando un formulario no está configurado (CF7 inactivo o ID inexistente).
+ * En el front sustituye al formulario de ejemplo para que nadie envíe algo que se pierde.
+ *
+ * @param string $class Clases extra (p. ej. is-inverse sobre fondo oscuro).
+ */
+function mwm_uca_form_unavailable( string $class = '' ): string {
+	$email = (string) mwm_uca_setting( 'email' );
+	return sprintf(
+		'<p class="mwm-form-unavailable %1$s">%2$s <a href="mailto:%3$s">%4$s</a></p>',
+		esc_attr( $class ),
+		esc_html__( 'El formulario no está disponible en este momento. Escríbenos a', 'ucaemprende' ),
+		esc_attr( antispambot( $email ) ),
+		esc_html( antispambot( $email ) )
+	);
+}
+
+/**
+ * Post del que leen los bloques de ficha (uca-single): el del contexto/loop si es del tipo esperado;
+ * si no (p. ej. vista previa en el editor de una página), el último publicado de ese tipo que tenga
+ * relleno $meta_key, o el último publicado sin más.
+ *
+ * @param string        $post_type Tipo esperado.
+ * @param WP_Block|null $block     Bloque (para context.postId en plantillas).
+ * @param string        $meta_key  Metacampo que debe tener contenido el post de respaldo.
+ */
+function mwm_uca_context_post( string $post_type, $block = null, string $meta_key = '' ): int {
+	$id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : (int) get_the_ID();
+	if ( $id && $post_type === get_post_type( $id ) ) {
+		return $id;
+	}
+	$args  = array(
+		'post_type'   => $post_type,
+		'post_status' => 'publish',
+		'numberposts' => 1,
+		'fields'      => 'ids',
+	);
+	$first = $meta_key ? get_posts(
+		$args + array(
+			'meta_query' => array(
+				array(
+					'key'     => $meta_key,
+					'value'   => array( '', 'a:0:{}' ),
+					'compare' => 'NOT IN',
+				),
+			),
+		)
+	) : array();
+	if ( ! $first ) {
+		$first = get_posts( $args );
+	}
+	return $first ? (int) $first[0] : 0;
+}

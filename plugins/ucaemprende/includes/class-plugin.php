@@ -33,9 +33,7 @@ class Plugin {
 		add_action( 'init', array( $this, 'register_block_styles' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 
-		( new Svg_Support() )->init();
 		( new Post_Types() )->init();
-		( new Rest() )->init();
 		( new Settings() )->init();
 	}
 

@@ -46,7 +46,6 @@ if ( has_nav_menu( 'principal' ) ) {
 		'blog'        => __( 'Blog', 'ucaemprende' ),
 		'contacto'    => __( 'Contacto', 'ucaemprende' ),
 	);
-	$mwm_current  = trailingslashit( home_url( add_query_arg( array() ) ) );
 	$mwm_menu     = '<ul class="mwm-site-header__menu">';
 	foreach ( $mwm_fallback as $mwm_slug => $mwm_label ) {
 		$mwm_url    = '' === $mwm_slug ? home_url( '/' ) : mwm_uca_page_url( $mwm_slug );
@@ -131,7 +130,14 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-site-header'
 		<?php endif; ?>
 
 		<nav class="mwm-site-header__mobile" id="<?php echo esc_attr( $mwm_uid ); ?>-mobile" aria-label="<?php esc_attr_e( 'Principal (móvil)', 'ucaemprende' ); ?>" hidden>
-			<?php echo $mwm_menu; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo preg_replace( '/\sid="[^"]*"/', '', $mwm_menu ); // Copia móvil sin IDs duplicados. phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php if ( $mwm_show_search ) : ?>
+				<form class="mwm-site-header__mobile-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<label class="mwm-sr-only" for="<?php echo esc_attr( $mwm_uid ); ?>-ms"><?php esc_html_e( 'Buscar en UCA Emprende', 'ucaemprende' ); ?></label>
+					<input type="search" id="<?php echo esc_attr( $mwm_uid ); ?>-ms" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Buscar…', 'ucaemprende' ); ?>">
+					<button type="submit" class="mwm-btn mwm-btn--secondary mwm-btn--sm" aria-label="<?php esc_attr_e( 'Buscar', 'ucaemprende' ); ?>"><?php echo mwm_uca_icon( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+				</form>
+			<?php endif; ?>
 		</nav>
 	</div>
 </div>

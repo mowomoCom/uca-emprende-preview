@@ -68,10 +68,12 @@ function mwm_uca_seed_pages( $seed ): void {
 		}
 	}
 
-	// Portada estática.
-	update_option( 'show_on_front', 'page' );
-	update_option( 'page_on_front', $ids['inicio'] );
-	update_option( 'page_for_posts', 0 );
+	// Portada estática (solo si el sitio aún muestra las últimas entradas, o con --update).
+	if ( $seed->update || 'page' !== get_option( 'show_on_front' ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $ids['inicio'] );
+		update_option( 'page_for_posts', 0 );
+	}
 
 	// Menús.
 	$menus = array(
@@ -90,7 +92,12 @@ function mwm_uca_seed_pages( $seed ): void {
 	foreach ( $menus as $location => $m ) {
 		$menu = wp_get_nav_menu_object( $m[0] );
 		$menu_id = $menu ? $menu->term_id : wp_create_nav_menu( $m[0] );
-		foreach ( wp_get_nav_menu_items( $menu_id ) ?: array() as $item ) {
+		$items   = wp_get_nav_menu_items( $menu_id ) ?: array();
+		if ( $items && ! $seed->update ) {
+			$locations[ $location ] = $locations[ $location ] ?? $menu_id;
+			continue; // Menú ya creado (posiblemente editado): no se toca sin --update.
+		}
+		foreach ( $items as $item ) {
 			wp_delete_post( $item->ID, true );
 		}
 		foreach ( $m[1] as $pos => $slug ) {

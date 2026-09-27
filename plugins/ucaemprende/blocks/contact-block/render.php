@@ -84,6 +84,8 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => $mwm_class ) );
 
 				<?php if ( $mwm_cf7 ) : ?>
 					<?php echo $mwm_cf7; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php elseif ( ! mwm_uca_is_editor_preview() ) : ?>
+					<?php echo mwm_uca_form_unavailable(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
 					<form class="mwm-form mwm-contact-block__form" action="#" method="post" onsubmit="return false;">
 						<div class="mwm-form__row">

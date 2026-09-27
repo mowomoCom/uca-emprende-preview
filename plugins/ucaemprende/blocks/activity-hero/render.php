@@ -12,26 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'mwm_uca_activity_hero_post' ) ) {
-	/**
-	 * Actividad a pintar: la actual o, fuera de contexto (editor de una página), la última publicada.
-	 */
-	function mwm_uca_activity_hero_post( $block = null ): int {
-		$id = ( $block instanceof WP_Block && ! empty( $block->context['postId'] ) ) ? (int) $block->context['postId'] : (int) get_the_ID();
-		if ( $id && 'actividad' === get_post_type( $id ) ) {
-			return $id;
-		}
-		$args  = array( 'post_type' => 'actividad', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' );
-		$key   = 'lead';
-		$first = $key ? get_posts( $args + array( 'meta_query' => array( array( 'key' => $key, 'value' => array( '', 'a:0:{}' ), 'compare' => 'NOT IN' ) ) ) ) : array();
-		if ( ! $first ) {
-			$first = get_posts( $args );
-		}
-		return $first ? (int) $first[0] : 0;
-	}
-}
-
-$mwm_id = mwm_uca_activity_hero_post( $block ?? null );
+$mwm_id = mwm_uca_context_post( 'actividad', $block ?? null, 'lead' );
 if ( ! $mwm_id ) {
 	return;
 }

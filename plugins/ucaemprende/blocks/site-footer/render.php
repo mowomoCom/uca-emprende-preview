@@ -99,6 +99,8 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-site-footer'
 				</div>
 				<?php if ( $mwm_cf7 ) : ?>
 					<?php echo $mwm_cf7; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php elseif ( ! mwm_uca_is_editor_preview() ) : ?>
+					<?php echo mwm_uca_form_unavailable( 'is-inverse' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
 					<form class="mwm-form mwm-form--inverse mwm-site-footer__form" action="#" method="post" onsubmit="return false;">
 						<div class="mwm-form__inline">
@@ -158,7 +160,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-site-footer'
 		</div>
 
 		<div class="mwm-site-footer__bottom">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( mwm_uca_setting( 'footer_copy' ) ); ?></span>
+			<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( mwm_uca_setting( 'footer_copy' ) ); ?></span>
 			<?php echo $mwm_legal; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</div>
 	</div>

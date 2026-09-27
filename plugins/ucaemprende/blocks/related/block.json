@@ -28,5 +28,5 @@
 	},
 	"supports": { "html": false, "align": [ "full" ] },
 	"render": "file:./render.php",
-	"style": [ "file:./style.css", "mwm-blog-grid-style" ]
+	"style": "file:./style.css"
 }

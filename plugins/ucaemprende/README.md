@@ -18,7 +18,7 @@ includes/class-settings.php   Ajustes → UCA Emprende (datos globales) → mwm_
 includes/helpers.php          iconos, títulos destacados, botones, imágenes, fechas, breadcrumb…
 assets/editor.js              editor genérico (controles a partir de los attributes)
 blocks/{slug}/                block.json + render.php + style.css (+ view.js)
-cli/seed.php                  wp mwm-uca seed content|forms|pages|all
+cli/seed.php                  wp mwm-uca seed content|forms|pages|all [--update] (no pisa lo existente sin --update)
 ```
 
 ## Cómo se hace un bloque
@@ -108,13 +108,13 @@ JS plano sin dependencias, en IIFE, que busca `[data-mwm-{slug}]`. Accesible (ar
 - WP-CLI de Local (script `wp` del scratchpad de la sesión, o el shell de Local): `wp eval 'echo render_block( parse_blocks( "<!-- wp:mwm/{slug} /-->" )[0] );'`
 - Captura: `node shot.js <url> <out.png> [ancho]` (playwright-core en el scratchpad).
 
-## Inventario de bloques (40)
+## Inventario de bloques (41)
 
 | Categoría | Bloques |
 |---|---|
 | Cabecera y pie | `site-header`, `site-footer` |
 | Secciones | `hero-home`, `hero-interior` (simple/buscador/legal), `hero-split`, `section-header`, `stats`, `feature-grid` (joined/cards/plain/includes), `text-media`, `promo-card`, `cta-band` (azul/oscuro/alt/oscuro-imagen), `pricing-plans`, `gallery-grid`, `milestones`, `team-grid`, `contact-block`, `location-card`, `faq`, `newsletter-band`, `legal-doc` |
-| Listados | `activities-upcoming`, `activities-explorer`, `calls-open`, `programs-list`, `stories`, `blog-featured`, `blog-grid`, `related` |
+| Listados | `activities-upcoming`, `activities-explorer`, `calls-open`, `programs-list`, `stories`, `startups-grid`, `blog-featured`, `blog-grid`, `related` |
 | Fichas | `activity-hero`, `activity-signup`, `program-hero`, `program-sidebar`, `single-layout`, `body-section`, `check-list`, `time-list`, `person-card`, `pill-list`, `article-header`, `post-tags-share` |
 
 Páginas de ejemplo: `wp mwm-uca seed all` (composición en `cli/seed-pages-data.php`).

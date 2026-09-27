@@ -164,3 +164,9 @@ form.mwm-form.unaccepted .wpcf7-response-output { border-color: var(--mwm-accent
 /* CF7 envuelve en <p> el contenido de .mwm-form__inline: el <p> no debe romper el flex */
 .mwm-form__inline > p { display: contents; }
 .mwm-form__inline > p > br { display: none; }
+
+/* Formulario no configurado (CF7 inactivo o ID inexistente) */
+.mwm-form-unavailable { margin: 0; padding: 16px 20px; border-radius: var(--mwm-radius-md); background: var(--mwm-bg-muted); color: var(--mwm-text-body); font-size: 15px; line-height: 1.5; }
+.mwm-form-unavailable a { color: var(--mwm-primary); font-weight: 700; }
+.mwm-form-unavailable.is-inverse { background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.85); }
+.mwm-form-unavailable.is-inverse a { color: #fff; }

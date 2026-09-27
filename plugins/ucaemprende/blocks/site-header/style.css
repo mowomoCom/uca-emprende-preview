@@ -147,3 +147,16 @@ header.wp-block-template-part:has(.mwm-site-header) {
 	.mwm-site-header__inner { height: 64px; }
 	.mwm-site-header__logo-img { height: 44px; }
 }
+
+/* Buscador dentro del menú móvil (el de la barra se oculta por debajo de 1080px) */
+.mwm-site-header__mobile-search { display: flex; gap: 8px; padding: 0 16px 20px; }
+.mwm-site-header__mobile-search input[type="search"] {
+	flex: 1;
+	min-width: 0;
+	font-family: var(--mwm-font);
+	font-size: 16px;
+	padding: 10px 14px;
+	border: 1px solid var(--mwm-border);
+	border-radius: var(--mwm-radius-md);
+	color: var(--mwm-text);
+}

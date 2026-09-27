@@ -4,7 +4,7 @@
  * Plugin URI:        https://mowomo.com/
  * Description:       Bloques Gutenberg a medida de UCA Emprende (una sección del diseño = un bloque) y tipos de contenido: actividades, programas, convocatorias y startups.
  * Version:           0.1.0
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            mowomo
  * Author URI:        https://mowomo.com/
@@ -26,7 +26,6 @@ define( 'MWM_UCA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'MWM_UCA_BLOCKS_DIR', MWM_UCA_PLUGIN_DIR . 'blocks/' );
 
 require_once MWM_UCA_PLUGIN_DIR . 'includes/helpers.php';
-require_once MWM_UCA_PLUGIN_DIR . 'includes/class-svg-support.php';
 require_once MWM_UCA_PLUGIN_DIR . 'includes/class-meta-schema.php';
 require_once MWM_UCA_PLUGIN_DIR . 'includes/class-post-types.php';
 require_once MWM_UCA_PLUGIN_DIR . 'includes/class-queries.php';

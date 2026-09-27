@@ -58,6 +58,7 @@ class Queries {
 			)
 		);
 
+		update_post_thumbnail_cache( $query );
 		$list = array_map( 'mwm_uca_activity', $query->posts );
 		// Desempate por hora dentro del mismo día.
 		usort(
@@ -78,49 +79,53 @@ class Queries {
 	}
 
 	/**
-	 * Convocatorias ordenadas por cierre. Las cerradas van al final si $include_closed.
+	 * Convocatorias: primero las abiertas (orden manual y cierre más próximo), después las cerradas.
+	 * Una convocatoria sin fecha de cierre se considera abierta ("plazo abierto").
 	 */
 	public static function calls( int $count = 3, bool $include_closed = true ): array {
-		$args = array(
-			'post_type'      => 'convocatoria',
-			'post_status'    => 'publish',
-			'posts_per_page' => $count,
-			'no_found_rows'  => true,
-			'meta_key'       => 'cierre',
-			'orderby'        => array(
-				'menu_order'     => 'ASC',
-				'meta_value'     => 'DESC',
-			),
+		$posts = get_posts(
+			array(
+				'post_type'      => 'convocatoria',
+				'post_status'    => 'publish',
+				'posts_per_page' => 50,
+				'no_found_rows'  => true,
+				'orderby'        => array( 'menu_order' => 'ASC', 'date' => 'DESC' ),
+			)
 		);
-		if ( ! $include_closed ) {
-			$args['meta_query'] = array(
-				array(
-					'key'     => 'cierre',
-					'value'   => current_time( 'Y-m-d' ),
-					'compare' => '>=',
-					'type'    => 'DATE',
-				),
-			);
-		}
-		$posts = get_posts( $args );
 
 		$out = array();
 		foreach ( $posts as $p ) {
 			$cierre = (string) mwm_uca_meta( $p->ID, 'cierre' );
-			$out[]  = array(
-				'id'        => $p->ID,
-				'title'     => get_the_title( $p ),
-				'tag'       => (string) mwm_uca_meta( $p->ID, 'tag' ),
-				'desc'      => (string) mwm_uca_meta( $p->ID, 'desc' ),
-				'deadline'  => mwm_uca_date_short( $cierre ),
-				'days'      => mwm_uca_days_until( $cierre ),
-				'tone'      => (string) mwm_uca_meta( $p->ID, 'tono' ),
-				'cta_text'  => (string) mwm_uca_meta( $p->ID, 'cta_texto' ),
-				'cta_url'   => (string) mwm_uca_meta( $p->ID, 'cta_url' ),
-				'bases_url' => (string) mwm_uca_meta( $p->ID, 'bases_url' ),
+			$days   = mwm_uca_days_until( $cierre );
+			$open   = '' === $cierre || $days > 0;
+			if ( ! $open && ! $include_closed ) {
+				continue;
+			}
+			$out[] = array(
+				'id'           => $p->ID,
+				'title'        => get_the_title( $p ),
+				'tag'          => (string) mwm_uca_meta( $p->ID, 'tag' ),
+				'desc'         => (string) mwm_uca_meta( $p->ID, 'desc' ),
+				'deadline'     => mwm_uca_date_short( $cierre ),
+				'has_deadline' => '' !== $cierre,
+				'days'         => $days,
+				'open'         => $open,
+				'tone'         => (string) mwm_uca_meta( $p->ID, 'tono' ),
+				'cta_text'     => (string) mwm_uca_meta( $p->ID, 'cta_texto' ),
+				'cta_url'      => (string) mwm_uca_meta( $p->ID, 'cta_url' ),
+				'bases_url'    => (string) mwm_uca_meta( $p->ID, 'bases_url' ),
+				'order'        => (int) $p->menu_order,
+				'sort_date'    => '' === $cierre ? '9999-12-31' : $cierre,
 			);
 		}
-		return $out;
+
+		usort(
+			$out,
+			static function ( $a, $b ) {
+				return array( ! $a['open'], $a['order'], $a['sort_date'] ) <=> array( ! $b['open'], $b['order'], $b['sort_date'] );
+			}
+		);
+		return array_slice( $out, 0, max( 1, $count ) );
 	}
 
 	/**
@@ -135,7 +140,7 @@ class Queries {
 				'posts_per_page' => $pool,
 				'no_found_rows'  => true,
 				'orderby'        => $orderby,
-				'order'          => 'ASC',
+				'order'          => 'date' === $orderby ? 'DESC' : 'ASC',
 				'tax_query'      => $tax_query,
 			)
 		);

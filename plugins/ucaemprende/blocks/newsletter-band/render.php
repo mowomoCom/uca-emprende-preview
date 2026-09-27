@@ -13,6 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $mwm_form_id = ! empty( $attributes['formId'] ) ? $attributes['formId'] : mwm_uca_setting( 'newsletter_form' );
 $mwm_cf7     = mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-form--inverse mwm-newsletter-band__form' );
+if ( '' === $mwm_cf7 && ! empty( $attributes['formId'] ) ) {
+	// ID del bloque inexistente: se usa el boletín global de Ajustes.
+	$mwm_cf7 = mwm_uca_cf7( mwm_uca_setting( 'newsletter_form' ), 'mwm-form mwm-form--inverse mwm-newsletter-band__form' );
+}
 $mwm_label   = (string) ( $attributes['formLabel'] ?? '' );
 $mwm_uid     = wp_unique_id( 'mwm-nl-' );
 $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-newsletter-band mwm-section is-bg-brand alignfull' ) );
@@ -38,6 +42,8 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-newsletter-b
 						<p class="mwm-newsletter-band__label" aria-hidden="true"><?php echo esc_html( $mwm_label ); ?></p>
 					<?php endif; ?>
 					<?php echo $mwm_cf7; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php elseif ( ! mwm_uca_is_editor_preview() ) : ?>
+					<?php echo mwm_uca_form_unavailable( 'is-inverse' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
 					<form class="mwm-form mwm-form--inverse mwm-newsletter-band__form" action="#" method="post" onsubmit="return false;">
 						<label class="mwm-newsletter-band__label" for="<?php echo esc_attr( $mwm_uid ); ?>"><?php echo esc_html( $mwm_label ? $mwm_label : __( 'Tu email', 'ucaemprende' ) ); ?></label>

@@ -186,7 +186,7 @@ class Meta_Schema {
 
 		if ( 'media' === ( $def['control'] ?? '' ) ) {
 			return array(
-				'type'                 => array( 'object', 'null' ),
+				'type'                 => 'object', // REST solo expone metacampos con tipo escalar declarado (no admite array de tipos).
 				'properties'           => array(
 					'id'  => array( 'type' => 'integer' ),
 					'url' => array( 'type' => 'string' ),
@@ -239,7 +239,7 @@ class Meta_Schema {
 			case 'boolean':
 				return false;
 			case 'object':
-				return null;
+				return array();
 			default:
 				return '';
 		}

@@ -133,7 +133,7 @@ $mwm_updated = '';
 if ( 'legal' === $mwm_variant ) {
 	$mwm_modified = get_post_modified_time( 'U', false, get_post() );
 	if ( $mwm_modified ) {
-		$mwm_updated = trim( (string) ( $attributes['updatedLabel'] ?? '' ) . ' ' . mwm_uca_month( (int) gmdate( 'n', $mwm_modified ) ) . ' de ' . gmdate( 'Y', $mwm_modified ) );
+		$mwm_updated = trim( (string) ( $attributes['updatedLabel'] ?? '' ) . ' ' . mwm_uca_month( (int) wp_date( 'n', $mwm_modified ) ) . ' de ' . wp_date( 'Y', $mwm_modified ) );
 	}
 }
 

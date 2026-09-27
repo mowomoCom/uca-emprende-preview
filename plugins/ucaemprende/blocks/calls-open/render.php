@@ -39,7 +39,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-calls-open a
 		<div class="mwm-calls-open__grid">
 			<?php foreach ( $mwm_calls as $mwm_c ) : ?>
 				<?php
-				$mwm_closed = (int) $mwm_c['days'] <= 0;
+				$mwm_closed = empty( $mwm_c['open'] );
 				$mwm_tone   = in_array( $mwm_c['tone'], array( 'primary', 'accent', 'muted' ), true ) ? $mwm_c['tone'] : 'primary';
 				$mwm_label  = $mwm_closed
 					? (string) ( $attributes['ctaClosed'] ?? '' )
@@ -49,7 +49,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-calls-open a
 				<article class="mwm-calls-open__card is-tone-<?php echo esc_attr( $mwm_tone ); ?><?php echo $mwm_closed ? ' is-closed' : ''; ?>">
 					<div class="mwm-calls-open__top">
 						<span class="mwm-calls-open__tag"><?php echo esc_html( $mwm_closed ? __( 'Cerrada', 'ucaemprende' ) : $mwm_c['tag'] ); ?></span>
-						<?php if ( ! $mwm_closed ) : ?>
+						<?php if ( ! $mwm_closed && ! empty( $mwm_c['has_deadline'] ) ) : ?>
 							<div class="mwm-calls-open__days">
 								<span class="mwm-calls-open__days-n"><?php echo (int) $mwm_c['days']; ?></span>
 								<span class="mwm-calls-open__days-l"><?php echo esc_html( _n( 'día', 'días', (int) $mwm_c['days'], 'ucaemprende' ) ); ?></span>
@@ -64,7 +64,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-calls-open a
 						<span class="mwm-calls-open__deadline">
 							<?php
 							/* translators: %s: fecha de cierre. */
-							echo esc_html( sprintf( __( 'Cierra · %s', 'ucaemprende' ), $mwm_c['deadline'] ) );
+							echo esc_html( ! empty( $mwm_c['has_deadline'] ) ? sprintf( __( 'Cierra · %s', 'ucaemprende' ), $mwm_c['deadline'] ) : __( 'Plazo abierto', 'ucaemprende' ) );
 							?>
 						</span>
 						<?php if ( '' !== $mwm_label ) : ?>

@@ -28,10 +28,16 @@
 			return;
 		}
 
+		// Debounce: el explorador repinta toda la lista en cada búsqueda.
+		var timer = null;
 		input.addEventListener( 'input', function () {
-			if ( explorer() ) {
-				emit( input.value );
+			if ( ! explorer() ) {
+				return;
 			}
+			clearTimeout( timer );
+			timer = setTimeout( function () {
+				emit( input.value );
+			}, 180 );
 		} );
 
 		form.addEventListener( 'submit', function ( e ) {

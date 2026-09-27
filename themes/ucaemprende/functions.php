@@ -31,7 +31,6 @@ function mwm_uca_theme_setup() {
 	);
 
 	add_image_size( 'mwm-square', 640, 640, true );
-	add_image_size( 'mwm-card', 800, 500, true );
 
 	add_editor_style( array( 'assets/css/variables.css', 'assets/css/global.css' ) );
 }

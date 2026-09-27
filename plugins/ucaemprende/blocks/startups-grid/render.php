@@ -16,7 +16,7 @@ require_once MWM_UCA_BLOCKS_DIR . 'stories/card.php';
 
 $mwm_orderby = in_array( $attributes['orderby'] ?? 'title', array( 'title', 'date', 'rand' ), true ) ? $attributes['orderby'] : 'title';
 $mwm_all     = \MwmUcaEmprende\Queries::startups( -1, $mwm_orderby );
-$mwm_current = isset( $_GET['sector'] ) ? sanitize_title( wp_unslash( $_GET['sector'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$mwm_current = ! empty( $attributes['showFilters'] ) && isset( $_GET['sector'] ) ? sanitize_title( wp_unslash( $_GET['sector'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 // Sectores presentes en la cartera (solo los que tienen startups).
 $mwm_sectors = array();

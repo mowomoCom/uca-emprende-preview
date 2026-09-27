@@ -44,9 +44,17 @@
 		}
 
 		document.addEventListener( 'keydown', function ( e ) {
-			if ( 'Escape' === e.key ) {
+			if ( 'Escape' !== e.key ) {
+				return;
+			}
+			// Cierra lo que esté abierto y devuelve el foco a su botón.
+			if ( burger && 'true' === burger.getAttribute( 'aria-expanded' ) ) {
 				setMenu( false );
+				burger.focus();
+			}
+			if ( searchBtn && 'true' === searchBtn.getAttribute( 'aria-expanded' ) ) {
 				setSearch( false );
+				searchBtn.focus();
 			}
 		} );
 

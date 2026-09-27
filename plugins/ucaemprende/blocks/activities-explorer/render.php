@@ -73,7 +73,8 @@ if ( ! function_exists( 'mwm_uca_activities_explorer_row' ) ) {
 	}
 }
 
-$mwm_acts = \MwmUcaEmprende\Queries::upcoming_activities( -1 );
+// Ventana de 12 meses (tope 150): la agenda embebida no crece sin límite.
+$mwm_acts = \MwmUcaEmprende\Queries::upcoming_activities( 150, array( 'to' => wp_date( 'Y-m-d', strtotime( '+12 months' ) ) ) );
 
 // Agrupación por mes (Y-m).
 $mwm_months = array();
@@ -145,7 +146,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activities-e
 						<div class="mwm-activities-explorer__cats-list">
 							<button type="button" class="mwm-activities-explorer__cat" aria-pressed="true" data-ae-cat=""><?php echo esc_html( (string) ( $attributes['allCategoriesLabel'] ?? '' ) ); ?></button>
 							<?php foreach ( $mwm_terms as $mwm_term ) : ?>
-								<button type="button" class="mwm-activities-explorer__cat" aria-pressed="false" data-ae-cat="<?php echo esc_attr( $mwm_term->name ); ?>" data-ae-cat-slug="<?php echo esc_attr( $mwm_term->slug ); ?>"><?php echo esc_html( $mwm_term->name ); ?></button>
+								<button type="button" class="mwm-activities-explorer__cat" aria-pressed="false" data-ae-cat="<?php echo esc_attr( $mwm_term->slug ); ?>" data-ae-cat-slug="<?php echo esc_attr( $mwm_term->slug ); ?>"><?php echo esc_html( $mwm_term->name ); ?></button>
 							<?php endforeach; ?>
 						</div>
 					</div>
