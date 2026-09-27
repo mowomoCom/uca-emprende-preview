@@ -1,0 +1,33 @@
+/* Controles del sidebar de los bloques mwm (editor.js). */
+.mwm-field-media,
+.mwm-field-richtext,
+.mwm-field-color,
+.mwm-field-repeater { margin-bottom: 16px; }
+
+.mwm-field-media__preview { display: block; max-width: 120px; height: auto; margin-bottom: 8px; border-radius: 2px; }
+.mwm-field-media__file { display: block; margin-bottom: 8px; font-size: 11px; word-break: break-all; }
+
+.mwm-richtext-input { border: 1px solid #949494; border-radius: 2px; padding: 8px; min-height: 72px; }
+
+.mwm-repeater-item { border: 1px solid #ddd; border-radius: 4px; margin-bottom: 8px; background: #fff; }
+.mwm-repeater-item > summary { cursor: pointer; padding: 8px 12px; font-weight: 500; list-style: none; }
+.mwm-repeater-item > summary::-webkit-details-marker { display: none; }
+.mwm-repeater-item > summary::before { content: "▸ "; color: #757575; }
+.mwm-repeater-item[open] > summary::before { content: "▾ "; }
+.mwm-repeater-item__body { padding: 4px 12px 12px; border-top: 1px solid #eee; }
+.mwm-repeater-item__actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+
+.mwm-field-repeater .components-base-control,
+.mwm-uca-meta-panel .components-base-control { margin-bottom: 12px; }
+
+/* Vista previa en el lienzo */
+.mwm-editor-block { position: relative; }
+.mwm-editor-block .components-placeholder { min-height: 80px; }
+.mwm-editor-inner {
+	outline: 1px dashed rgba(0, 88, 119, 0.25);
+	outline-offset: 4px;
+	margin: 8px 0 24px;
+	padding: 8px 0;
+}
+/* Los enlaces de la vista SSR no deben navegar dentro del editor */
+.mwm-editor-block a { pointer-events: none; }

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/site-header",
+	"title": "Cabecera del sitio",
+	"category": "uca-layout",
+	"icon": "table-row-before",
+	"description": "Barra superior de enlaces externos + logo, menú principal, buscador, botón de inscripción y menú móvil. Los textos y URLs se editan en Ajustes → UCA Emprende; el menú en Apariencia → Menús (ubicación «Menú principal»).",
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"showTopBar": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar barra superior de enlaces" },
+		"showSearch": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar buscador" },
+		"showCta": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar botón de cabecera" }
+	},
+	"supports": { "html": false, "multiple": false, "reusable": false },
+	"render": "file:./render.php",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

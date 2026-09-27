@@ -1,0 +1,150 @@
+/* ========== CABECERA DEL SITIO (Layout.jsx → IntranetBar + Header) ========== */
+
+/* La template-part <header> es la que se pega arriba: la barra superior se va con el scroll
+   (top negativo = su altura) y la barra principal queda fija. */
+header.wp-block-template-part:has(.mwm-site-header) {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) - var(--mwm-topbar-h, 40px));
+	z-index: 50;
+	margin: 0;
+}
+
+.mwm-site-header { --mwm-topbar-h: 40px; font-family: var(--mwm-font); }
+
+/* 1. Barra superior de enlaces externos */
+.mwm-site-header__top {
+	background: var(--mwm-bg-dark);
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 13px;
+	height: var(--mwm-topbar-h);
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 0 24px;
+	box-sizing: border-box;
+}
+.mwm-site-header__top-list { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; }
+.mwm-site-header__top-list a {
+	color: inherit;
+	text-decoration: none;
+	opacity: 0.9;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.mwm-site-header__top-list a:hover { opacity: 1; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 2. Barra principal */
+.mwm-site-header__bar {
+	background: rgba(255, 255, 255, 0.95);
+	-webkit-backdrop-filter: saturate(140%) blur(8px);
+	backdrop-filter: saturate(140%) blur(8px);
+	box-shadow: var(--mwm-shadow-sticky);
+}
+.mwm-site-header__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 80px;
+	gap: 16px;
+}
+.mwm-site-header__logo { display: flex; align-items: center; flex-shrink: 0; }
+.mwm-site-header__logo-img { height: 60px; width: auto; display: block; }
+
+.mwm-site-header__menu { list-style: none; display: flex; gap: 32px; margin: 0; padding: 0; }
+.mwm-site-header__nav .mwm-site-header__menu a {
+	color: var(--mwm-text);
+	font-weight: 700;
+	font-size: 15px;
+	text-decoration: none;
+	padding-bottom: 6px;
+	border-bottom: 2px solid transparent;
+	transition: all var(--mwm-dur-fast) ease;
+	white-space: nowrap;
+}
+.mwm-site-header__nav .mwm-site-header__menu a:hover { color: var(--mwm-primary); }
+.mwm-site-header__nav .current-menu-item > a,
+.mwm-site-header__nav .current-menu-ancestor > a,
+.mwm-site-header__nav .current_page_parent > a {
+	color: var(--mwm-accent);
+	border-bottom-color: var(--mwm-accent);
+}
+
+.mwm-site-header__actions { display: flex; align-items: center; gap: 12px; }
+.mwm-site-header__search-toggle {
+	width: 40px; height: 40px;
+	border-radius: 50%;
+	border: none;
+	background: transparent;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--mwm-primary);
+	cursor: pointer;
+	transition: background var(--mwm-dur-fast);
+}
+.mwm-site-header__search-toggle:hover,
+.mwm-site-header__search-toggle[aria-expanded="true"] { background: var(--mwm-brand-tint); }
+
+.mwm-site-header__burger {
+	width: 44px; height: 44px;
+	border-radius: var(--mwm-radius-md);
+	border: 1px solid var(--mwm-border-subtle);
+	background: #fff;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	color: var(--mwm-primary);
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.mwm-site-header__burger .mwm-burger-close { display: none; }
+.mwm-site-header__burger[aria-expanded="true"] .mwm-burger-open { display: none; }
+.mwm-site-header__burger[aria-expanded="true"] .mwm-burger-close { display: inline; }
+
+/* 3. Buscador desplegable */
+.mwm-site-header__search { border-top: 1px solid var(--mwm-border-subtle); background: #fff; }
+.mwm-site-header__search-form { display: flex; align-items: center; gap: 12px; padding-block: 14px; color: var(--mwm-text-secondary); }
+.mwm-site-header__search-form input[type="search"] {
+	flex: 1;
+	font-family: var(--mwm-font);
+	font-size: 16px;
+	border: none;
+	outline: none;
+	padding: 8px 0;
+	background: transparent;
+	color: var(--mwm-text);
+	min-width: 0;
+}
+
+/* 4. Menú móvil */
+.mwm-site-header__mobile { border-top: 1px solid var(--mwm-border-subtle); background: #fff; }
+.mwm-site-header__mobile .mwm-site-header__menu { flex-direction: column; gap: 0; padding: 8px 16px 16px; }
+.mwm-site-header__mobile li { border-bottom: 1px solid var(--mwm-border-subtle); }
+.mwm-site-header__mobile a {
+	display: block;
+	padding: 14px 8px;
+	color: var(--mwm-text);
+	font-weight: 700;
+	font-size: 16px;
+	text-decoration: none;
+}
+.mwm-site-header__mobile .current-menu-item > a { color: var(--mwm-accent); }
+
+/* Responsive (responsive.css: 1080 navegación · 760 barra/altura) */
+@media (max-width: 1080px) {
+	.mwm-site-header__nav { display: none; }
+	.mwm-site-header__burger { display: inline-flex; }
+	.mwm-site-header__search-toggle { display: none; }
+}
+@media (min-width: 1081px) {
+	.mwm-site-header__mobile { display: none !important; }
+}
+@media (max-width: 760px) {
+	.mwm-site-header { --mwm-topbar-h: 34px; }
+	.mwm-site-header__top { padding: 0 16px; font-size: 12px; }
+	.mwm-site-header__top-list { gap: 14px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+	.mwm-site-header__inner { height: 64px; }
+	.mwm-site-header__logo-img { height: 44px; }
+}

@@ -1,0 +1,392 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/theme.json",
+    "version": 3,
+    "settings": {
+        "appearanceTools": true,
+        "useRootPaddingAwareAlignments": true,
+        "color": {
+            "palette": [
+                {
+                    "slug": "primary",
+                    "name": "Azul UCA",
+                    "color": "#005877"
+                },
+                {
+                    "slug": "accent",
+                    "name": "Naranja UCA",
+                    "color": "#E87B00"
+                },
+                {
+                    "slug": "neutral",
+                    "name": "Gris UCA",
+                    "color": "#6B6E6D"
+                },
+                {
+                    "slug": "dark",
+                    "name": "Oscuro institucional",
+                    "color": "#2e3d43"
+                },
+                {
+                    "slug": "text",
+                    "name": "Texto",
+                    "color": "#1a2428"
+                },
+                {
+                    "slug": "body",
+                    "name": "Texto cuerpo",
+                    "color": "#3c3c3b"
+                },
+                {
+                    "slug": "bg-alt",
+                    "name": "Fondo alternativo",
+                    "color": "#f7f9fb"
+                },
+                {
+                    "slug": "muted",
+                    "name": "Fondo neutro",
+                    "color": "#f0f2f5"
+                },
+                {
+                    "slug": "accent-tint",
+                    "name": "Tinte naranja",
+                    "color": "#fff1e0"
+                },
+                {
+                    "slug": "brand-tint",
+                    "name": "Tinte azul",
+                    "color": "#e6f0f4"
+                },
+                {
+                    "slug": "white",
+                    "name": "Blanco",
+                    "color": "#ffffff"
+                }
+            ],
+            "defaultPalette": false,
+            "defaultGradients": false,
+            "custom": true
+        },
+        "layout": {
+            "contentSize": "720px",
+            "wideSize": "1280px"
+        },
+        "spacing": {
+            "units": [
+                "px",
+                "em",
+                "rem",
+                "%",
+                "vw"
+            ],
+            "defaultSpacingSizes": false,
+            "spacingSizes": [
+                {
+                    "slug": "20",
+                    "name": "XS",
+                    "size": "8px"
+                },
+                {
+                    "slug": "30",
+                    "name": "S",
+                    "size": "16px"
+                },
+                {
+                    "slug": "40",
+                    "name": "M",
+                    "size": "24px"
+                },
+                {
+                    "slug": "50",
+                    "name": "L",
+                    "size": "40px"
+                },
+                {
+                    "slug": "60",
+                    "name": "XL",
+                    "size": "64px"
+                },
+                {
+                    "slug": "70",
+                    "name": "XXL",
+                    "size": "96px"
+                }
+            ]
+        },
+        "typography": {
+            "defaultFontSizes": false,
+            "fluid": true,
+            "fontFamilies": [
+                {
+                    "slug": "lato",
+                    "name": "Lato",
+                    "fontFamily": "Lato, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "100",
+                            "fontStyle": "normal",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-Thin.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "100",
+                            "fontStyle": "italic",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-ThinItalic.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "300",
+                            "fontStyle": "normal",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-Light.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "300",
+                            "fontStyle": "italic",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-LightItalic.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "400",
+                            "fontStyle": "normal",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-Regular.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "400",
+                            "fontStyle": "italic",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-Italic.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "700",
+                            "fontStyle": "normal",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-Bold.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "700",
+                            "fontStyle": "italic",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-BoldItalic.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "900",
+                            "fontStyle": "normal",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-Black.ttf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Lato",
+                            "fontWeight": "900",
+                            "fontStyle": "italic",
+                            "fontDisplay": "swap",
+                            "src": [
+                                "file:./assets/fonts/Lato-BlackItalic.ttf"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "fontSizes": [
+                {
+                    "slug": "caption",
+                    "name": "Caption",
+                    "size": "13px"
+                },
+                {
+                    "slug": "small",
+                    "name": "Pequeño",
+                    "size": "15px"
+                },
+                {
+                    "slug": "medium",
+                    "name": "Cuerpo",
+                    "size": "17px"
+                },
+                {
+                    "slug": "large",
+                    "name": "Grande",
+                    "size": "20px",
+                    "fluid": {
+                        "min": "18px",
+                        "max": "20px"
+                    }
+                },
+                {
+                    "slug": "h4",
+                    "name": "H4",
+                    "size": "22px",
+                    "fluid": {
+                        "min": "18px",
+                        "max": "22px"
+                    }
+                },
+                {
+                    "slug": "h3",
+                    "name": "H3",
+                    "size": "28px",
+                    "fluid": {
+                        "min": "22px",
+                        "max": "28px"
+                    }
+                },
+                {
+                    "slug": "h2",
+                    "name": "H2",
+                    "size": "40px",
+                    "fluid": {
+                        "min": "28px",
+                        "max": "40px"
+                    }
+                },
+                {
+                    "slug": "h1",
+                    "name": "H1",
+                    "size": "56px",
+                    "fluid": {
+                        "min": "34px",
+                        "max": "56px"
+                    }
+                }
+            ]
+        }
+    },
+    "styles": {
+        "color": {
+            "background": "var:preset|color|white",
+            "text": "var:preset|color|body"
+        },
+        "spacing": {
+            "padding": {
+                "left": "24px",
+                "right": "24px",
+                "top": "0",
+                "bottom": "0"
+            },
+            "blockGap": "24px"
+        },
+        "typography": {
+            "fontFamily": "var:preset|font-family|lato",
+            "fontSize": "var:preset|font-size|medium",
+            "lineHeight": "1.6"
+        },
+        "elements": {
+            "heading": {
+                "color": {
+                    "text": "var:preset|color|text"
+                },
+                "typography": {
+                    "fontWeight": "900",
+                    "lineHeight": "1.15",
+                    "letterSpacing": "-0.015em"
+                }
+            },
+            "h1": {
+                "typography": {
+                    "fontSize": "var:preset|font-size|h1"
+                }
+            },
+            "h2": {
+                "typography": {
+                    "fontSize": "var:preset|font-size|h2"
+                }
+            },
+            "h3": {
+                "typography": {
+                    "fontSize": "var:preset|font-size|h3",
+                    "fontWeight": "700"
+                }
+            },
+            "h4": {
+                "typography": {
+                    "fontSize": "var:preset|font-size|h4",
+                    "fontWeight": "700"
+                }
+            },
+            "link": {
+                "color": {
+                    "text": "var:preset|color|primary"
+                },
+                ":hover": {
+                    "color": {
+                        "text": "var:preset|color|accent"
+                    }
+                }
+            },
+            "button": {
+                "color": {
+                    "background": "var:preset|color|accent",
+                    "text": "var:preset|color|white"
+                },
+                "border": {
+                    "radius": "8px"
+                },
+                "typography": {
+                    "fontWeight": "700",
+                    "fontSize": "16px"
+                },
+                "spacing": {
+                    "padding": {
+                        "top": "12px",
+                        "bottom": "12px",
+                        "left": "24px",
+                        "right": "24px"
+                    }
+                },
+                ":hover": {
+                    "color": {
+                        "background": "#cc6a00"
+                    }
+                }
+            }
+        }
+    },
+    "templateParts": [
+        {
+            "name": "header",
+            "title": "Cabecera",
+            "area": "header"
+        },
+        {
+            "name": "footer",
+            "title": "Pie",
+            "area": "footer"
+        }
+    ],
+    "customTemplates": [
+        {
+            "name": "legal",
+            "title": "Documento legal",
+            "postTypes": [
+                "page"
+            ]
+        }
+    ]
+}
