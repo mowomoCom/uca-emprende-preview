@@ -5,38 +5,13 @@
 	"title": "Hero de inicio",
 	"category": "uca-secciones",
 	"icon": "cover-image",
-	"description": "Hero editorial de la home: titular XL con destacados, entradilla, dos botones, diagrama del ecosistema, próxima actividad (dinámica) y ticker de cifras.",
+	"description": "Hero de la home: H1, texto de apoyo y foto cuadrada (proporción 70/30 a favor del texto) sobre la cuadrícula de marca.",
 	"textdomain": "ucaemprende",
 	"attributes": {
-		"eyebrow": { "type": "string", "default": "UCA Emprende · Fundación UCA", "control": "text", "label": "Antetítulo" },
-		"title": { "type": "string", "default": "*Ideas*\nque se convierten\nen ==empresas==.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja subrayado== para destacar; cada línea es un salto." },
-		"lead": { "type": "string", "default": "Desde 1981, la Universidad de Cádiz acompaña a quienes quieren emprender. Formación, mentorías, coworking en <strong>El Olivillo</strong> y una red de más de <strong>450 emprendedores y emprendedoras</strong> que empezaron como tú.", "control": "richtext", "label": "Entradilla" },
-		"primaryLabel": { "type": "string", "default": "Ver próximas actividades", "control": "text", "label": "Botón principal · texto", "panel": "Botones" },
-		"primaryUrl": { "type": "string", "default": "/actividades/", "control": "url", "label": "Botón principal · enlace", "panel": "Botones" },
-		"secondaryLabel": { "type": "string", "default": "Conoce El Olivillo", "control": "text", "label": "Botón secundario · texto", "panel": "Botones" },
-		"secondaryUrl": { "type": "string", "default": "/coworking/", "control": "url", "label": "Botón secundario · enlace", "panel": "Botones" },
-		"showDiagram": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar diagrama del ecosistema", "panel": "Ecosistema", "help": "Se oculta siempre en móvil." },
-		"pillars": { "type": "array", "default": [ "CONVOCATORIAS", "FORMACIÓN", "FINANCIACIÓN", "COWORKING", "RED ALUMNI", "MENTORÍA" ], "control": "list", "label": "Pilares (una línea por pilar, empezando arriba en sentido horario)", "panel": "Ecosistema", "showIf": { "showDiagram": true } },
-		"showToday": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar la próxima actividad", "panel": "Próxima actividad", "help": "Se rellena sola con la actividad publicada más próxima." },
-		"todayLabel": { "type": "string", "default": "Próxima actividad", "control": "text", "label": "Etiqueta", "panel": "Próxima actividad", "showIf": { "showToday": true } },
-		"todayCta": { "type": "string", "default": "Inscribirme →", "control": "text", "label": "Texto del enlace", "panel": "Próxima actividad", "showIf": { "showToday": true } },
-		"stats": {
-			"type": "array",
-			"default": [
-				{ "value": "45", "suffix": "años", "label": "acompañando al emprendimiento UCA" },
-				{ "value": "450", "suffix": "+", "label": "emprendedores y emprendedoras formados" },
-				{ "value": "28", "suffix": "", "label": "startups activas en cartera" },
-				{ "value": "6,2", "suffix": "M€", "label": "financiación captada por proyectos UCA" }
-			],
-			"control": "repeater",
-			"label": "Cifras",
-			"panel": "Cifras",
-			"item": {
-				"value": { "type": "string", "control": "text", "label": "Cifra" },
-				"suffix": { "type": "string", "control": "text", "label": "Sufijo (naranja)" },
-				"label": { "type": "string", "control": "text", "label": "Etiqueta" }
-			}
-		},
+		"title": { "type": "string", "default": "UCAEmprende: apoyo al ==emprendimiento== en la Universidad de Cádiz", "control": "textarea", "label": "Título (H1)", "help": "*cursiva* y ==naranja subrayado== para destacar; cada línea es un salto." },
+		"lead": { "type": "string", "default": "Ofrecemos asesoramiento, actividades y espacios para ayudar a explorar una idea, desarrollar un proyecto o poner en marcha una iniciativa emprendedora. Nuestros servicios están dirigidos a egresados, estudiantes y personal de la Universidad de Cádiz.", "control": "richtext", "label": "Texto de apoyo" },
+		"showImage": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar foto", "panel": "Foto" },
+		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "" }, "control": "media", "label": "Foto (cuadrada)", "panel": "Foto", "showIf": { "showImage": true }, "help": "Se recorta en cuadrado. Sin foto se muestra un fondo decorativo con el color de marca." },
 		"align": { "type": "string", "default": "full" }
 	},
 	"supports": { "html": false, "align": [ "full" ] },

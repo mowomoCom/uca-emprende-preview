@@ -12,9 +12,8 @@
 		"formId": { "type": "string", "default": "" },
 		"cards": { "type": "array", "default": [
 			{ "type": "address", "icon": "mapPin", "label": "Dónde estamos", "value": "", "sub": "" },
-			{ "type": "email", "icon": "send", "label": "Escríbenos", "value": "", "sub": "Respondemos en menos de 48 h" },
-			{ "type": "phone", "icon": "users", "label": "Llámanos", "value": "", "sub": "Lunes a viernes, 9:00 a 14:00" },
-			{ "type": "custom", "icon": "clock", "label": "Horario de El Olivillo", "value": "9:00 a 21:00", "sub": "De lunes a viernes" }
+			{ "type": "email", "icon": "send", "label": "Escríbenos", "value": "", "sub": "" },
+			{ "type": "phone", "icon": "phone", "label": "Llámanos", "value": "", "sub": "" }
 		], "control": "repeater", "label": "Tarjetas de contacto", "help": "En las tarjetas de tipo dirección, email o teléfono, deja el valor vacío para usar el de Ajustes → UCA Emprende.", "item": {
 			"label": { "type": "string", "control": "text", "label": "Antetítulo" },
 			"type": { "type": "string", "control": "select", "label": "Tipo", "options": [ { "value": "address", "label": "Dirección" }, { "value": "email", "label": "Email (enlace mailto)" }, { "value": "phone", "label": "Teléfono (enlace tel)" }, { "value": "custom", "label": "Texto libre" } ] },

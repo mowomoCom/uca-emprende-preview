@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $mwm_a     = $attributes;
 $mwm_plans = array_filter( (array) ( $mwm_a['plans'] ?? array() ), 'is_array' );
-$mwm_class = 'mwm-pricing-plans mwm-section alignfull' . ( 'alt' === ( $mwm_a['background'] ?? 'white' ) ? ' is-bg-alt' : '' );
+$mwm_class = 'mwm-pricing-plans mwm-section alignfull' . ( 'alt' === ( $mwm_a['background'] ?? 'white' ) ? ' is-bg-alt' : '' ) . ( 1 === count( $mwm_plans ) ? ' is-single' : '' );
 
 $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => $mwm_class ) );
 ?>

@@ -136,8 +136,12 @@ $mwm_h_tag   = '' === trim( (string) $mwm_title ) ? 'h2' : 'h3';
 
 		<?php if ( $mwm_items ) : ?>
 			<ul class="mwm-feature-grid__grid" style="--mwm-fg-cols:<?php echo (int) $mwm_cols; ?>" role="list">
-				<?php foreach ( $mwm_items as $mwm_it ) : ?>
-					<li class="mwm-feature-grid__item">
+				<?php
+				foreach ( $mwm_items as $mwm_it ) :
+					// Con enlace: el título enlaza y el enlace se estira a toda la tarjeta (::after).
+					$mwm_href = ( ! $mwm_is_includes && '' !== trim( (string) ( $mwm_it['url'] ?? '' ) ) ) ? mwm_uca_url( $mwm_it['url'] ) : '';
+					?>
+					<li class="mwm-feature-grid__item<?php echo $mwm_href ? ' has-link' : ''; ?>">
 						<div class="mwm-feature-grid__top">
 							<?php if ( ! empty( $mwm_it['icon'] ) ) : ?>
 								<span class="mwm-feature-grid__icon" aria-hidden="true"><?php echo mwm_uca_icon( (string) $mwm_it['icon'], $mwm_icon_size, 1.75 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
@@ -147,7 +151,7 @@ $mwm_h_tag   = '' === trim( (string) $mwm_title ) ? 'h2' : 'h3';
 							<?php endif; ?>
 						</div>
 						<?php if ( ! empty( $mwm_it['title'] ) ) : ?>
-							<<?php echo $mwm_h_tag; // phpcs:ignore ?> class="mwm-feature-grid__item-title"><?php echo esc_html( $mwm_it['title'] ); ?></<?php echo $mwm_h_tag; // phpcs:ignore ?>>
+							<<?php echo $mwm_h_tag; // phpcs:ignore ?> class="mwm-feature-grid__item-title"><?php if ( $mwm_href ) : ?><a class="mwm-feature-grid__link" href="<?php echo esc_url( $mwm_href ); ?>"><?php echo esc_html( $mwm_it['title'] ); ?></a><?php else : ?><?php echo esc_html( $mwm_it['title'] ); ?><?php endif; ?></<?php echo $mwm_h_tag; // phpcs:ignore ?>>
 						<?php endif; ?>
 						<?php if ( ! empty( $mwm_it['desc'] ) ) : ?>
 							<p class="mwm-feature-grid__desc"><?php echo esc_html( $mwm_it['desc'] ); ?></p>

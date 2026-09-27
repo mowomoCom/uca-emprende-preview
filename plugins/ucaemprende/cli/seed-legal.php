@@ -1,7 +1,13 @@
 <?php
 /**
- * Textos legales orientativos (LegalPages.jsx). Deben validarlos los servicios jurídicos de la UCA.
+ * Textos legales ORIENTATIVOS de emprende.uca.es. Deben validarlos los servicios jurídicos de la UCA.
+ * - Aviso legal: basado en el aviso institucional de la UCA (https://www.uca.es/aviso-legal/), adaptado.
+ * - Política de cookies: estructura de https://www.uca.es/cookies/ con las cookies previstas del portal
+ *   (tabla provisional, pendiente del inventario final de cookies).
+ * La Política de privacidad y la Declaración de accesibilidad son enlaces institucionales de uca.es.
+ *
  * Devuelve [ slug => [ title, lead, content (marcado de bloques core) ] ].
+ * Cada sección: [ título, párrafos (string|array; HTML sencillo), filas de tabla (opcional, 1.ª = cabecera), lista (opcional) ].
  *
  * @package MwmUcaEmprende
  */
@@ -10,78 +16,162 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$mwm_titular   = 'Fundación Universidad de Cádiz (Cátedra de Emprendedores)';
-$mwm_direccion = 'Calle del Olivillo, 2 · 11002 Cádiz';
-$mwm_email     = 'emprende@uca.es';
+$mwm_titular   = 'Universidad de Cádiz, a través de UCAEmprende (Servicio de Apoyo al Emprendimiento de la Universidad de Cádiz)';
+$mwm_sede      = 'Centro Cultural Reina Sofía, Paseo Carlos III, n.º 9, 11003 Cádiz';
+$mwm_direccion = trim( mwm_uca_setting( 'direccion' ) . ', ' . mwm_uca_setting( 'cp_ciudad' ), ', ' );
+$mwm_email     = (string) mwm_uca_setting( 'email' );
+$mwm_mail_link = '<a href="mailto:' . esc_attr( antispambot( $mwm_email ) ) . '">' . esc_html( antispambot( $mwm_email ) ) . '</a>';
+$mwm_privacy   = '<a href="https://www.uca.es/politica-de-privacidad/">Política de privacidad de la Universidad de Cádiz</a>';
+$mwm_cookies   = '<a href="' . esc_url( home_url( '/politica-de-cookies/' ) ) . '">Política de cookies</a>';
+$mwm_updated   = wp_date( 'j \d\e F \d\e Y' );
+$mwm_pending   = '<em>[Texto orientativo pendiente de validación por la Universidad de Cádiz.]</em>';
 
 $mwm_docs = array(
-	'aviso-legal'   => array(
+	'aviso-legal'         => array(
 		'Aviso legal',
-		'Condiciones generales de uso del sitio web de UCA Emprende.',
+		'Condiciones de uso del sitio web emprende.uca.es de UCAEmprende, Universidad de Cádiz.',
 		array(
-			array( '1. Titular del sitio', "En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que el titular de este sitio web es $mwm_titular, con domicilio en $mwm_direccion y dirección de contacto $mwm_email." ),
-			array( '2. Objeto', 'El presente aviso regula el acceso y uso del sitio web de UCA Emprende, cuya finalidad es difundir las actividades, programas y servicios de apoyo al emprendimiento de la comunidad universitaria.' ),
-			array( '3. Condiciones de uso', 'La persona usuaria se compromete a hacer un uso adecuado de los contenidos y a no emplearlos para actividades ilícitas o contrarias a la buena fe. El titular podrá retirar o suspender el acceso a los contenidos que incumplan la normativa vigente.' ),
-			array( '4. Propiedad intelectual e industrial', 'Los contenidos, marcas, logotipos y diseños del sitio son titularidad de la Universidad de Cádiz o de terceros que han autorizado su uso. Queda prohibida su reproducción, distribución o transformación sin autorización expresa.' ),
-			array( '5. Responsabilidad', 'El titular no se responsabiliza de los daños derivados del uso del sitio ni de la indisponibilidad temporal por causas técnicas. La información publicada puede actualizarse o modificarse sin previo aviso.' ),
-			array( '6. Enlaces a terceros', 'El sitio puede incluir enlaces a páginas externas. El titular no asume responsabilidad sobre los contenidos ni las políticas de privacidad de dichos sitios.' ),
-			array( '7. Legislación aplicable', 'Este aviso legal se rige por la legislación española. Para la resolución de cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a derecho.' ),
-		),
-	),
-	'privacidad'    => array(
-		'Política de privacidad',
-		'Cómo tratamos tus datos personales cuando usas este sitio o te pones en contacto con nosotros.',
-		array(
-			array( '1. Responsable del tratamiento', "El responsable del tratamiento de tus datos es $mwm_titular, con domicilio en $mwm_direccion. Puedes contactar en $mwm_email para cualquier cuestión relacionada con tus datos." ),
-			array( '2. Qué datos recogemos', 'Recogemos los datos que nos facilitas voluntariamente a través de los formularios (nombre, correo electrónico y el contenido de tu mensaje) y los datos técnicos de navegación estrictamente necesarios para el funcionamiento del sitio.' ),
-			array( '3. Con qué finalidad', 'Utilizamos tus datos para atender tus consultas, gestionar tu participación en actividades y programas y, si lo autorizas, enviarte el boletín con convocatorias y novedades.' ),
-			array( '4. Legitimación', 'La base jurídica es tu consentimiento, el interés legítimo en atender tus solicitudes y, en su caso, el cumplimiento de obligaciones legales aplicables a la Universidad de Cádiz.' ),
-			array( '5. Conservación', 'Conservamos tus datos mientras exista una relación con la persona interesada y, posteriormente, durante los plazos legalmente exigibles. Cuando dejen de ser necesarios, se suprimen de forma segura.' ),
-			array( '6. Tus derechos', 'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a la dirección de contacto. También puedes reclamar ante la Agencia Española de Protección de Datos.' ),
-		),
-	),
-	'cookies'       => array(
-		'Política de cookies',
-		'Qué cookies utiliza este sitio y cómo puedes gestionarlas.',
-		array(
-			array( '1. Qué son las cookies', 'Una cookie es un pequeño archivo que se almacena en tu dispositivo al visitar un sitio web. Sirven para recordar tus preferencias y para obtener información estadística sobre el uso del sitio.' ),
 			array(
-				'2. Cookies que utilizamos',
-				'Este sitio utiliza únicamente las cookies necesarias para su funcionamiento y, en su caso, cookies de medición anónima. No se utilizan cookies publicitarias ni de perfilado.',
+				'1. Titular del sitio web',
 				array(
-					array( 'Cookie', 'Tipo', 'Finalidad', 'Duración' ),
-					array( 'Sesión técnica', 'Necesaria', 'Funcionamiento básico del sitio', 'Sesión' ),
-					array( 'Preferencias', 'Necesaria', 'Recordar ajustes de la interfaz', '1 año' ),
-					array( 'Analítica anónima', 'Analítica', 'Medir el uso agregado del sitio', '2 años' ),
+					"En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que el sitio web emprende.uca.es es titularidad de la $mwm_titular.",
+					"Sede institucional de la Universidad de Cádiz: $mwm_sede. Datos de contacto de UCAEmprende: $mwm_direccion · $mwm_mail_link.",
+					$mwm_pending,
 				),
 			),
-			array( '3. Cómo gestionarlas', 'Puedes permitir, bloquear o eliminar las cookies desde la configuración de tu navegador. Ten en cuenta que desactivar las cookies necesarias puede afectar al funcionamiento del sitio.' ),
-			array( '4. Consentimiento', 'Al continuar navegando, y salvo para las cookies estrictamente necesarias, se solicitará tu consentimiento previo. Podrás retirarlo en cualquier momento desde esta página.' ),
+			array(
+				'2. Objeto',
+				'Este sitio web tiene como finalidad difundir los servicios de apoyo al emprendimiento de la Universidad de Cádiz —asesoramiento, actividades, espacios para emprender y proyectos apoyados— y facilitar la relación de estudiantes, egresados y personal de la UCA con UCAEmprende. El acceso al sitio implica la aceptación de estas condiciones de uso.',
+			),
+			array(
+				'3. Condiciones de uso',
+				array(
+					'La Universidad de Cádiz se reserva el derecho a modificar, en cualquier momento y sin previo aviso, la presentación, la configuración y los contenidos de este sitio web, así como las presentes condiciones.',
+					'La persona usuaria se compromete a hacer un uso adecuado de los contenidos y servicios del sitio, de conformidad con la ley, la buena fe y el orden público, y a no emplearlos para actividades ilícitas o que puedan dañar los sistemas de la Universidad o de terceros.',
+				),
+			),
+			array(
+				'4. Propiedad intelectual e industrial',
+				'Los contenidos del sitio (textos, imágenes, logotipos, marcas y diseño) son titularidad de la Universidad de Cádiz o de terceros que han autorizado su uso. Se autoriza su consulta y descarga para uso personal y no comercial, siempre que se cite la fuente y se respeten los derechos de propiedad intelectual e industrial. Cualquier otro uso requiere autorización previa.',
+			),
+			array(
+				'5. Responsabilidad',
+				array(
+					'La información de este sitio tiene carácter general e informativo y no es necesariamente exhaustiva ni está siempre actualizada; las convocatorias, actividades y plazos se rigen por sus bases o documentos oficiales. La Universidad de Cádiz no se responsabiliza de los daños derivados del uso de la información del sitio ni de su indisponibilidad temporal por causas técnicas.',
+				),
+			),
+			array(
+				'6. Enlaces a sitios de terceros',
+				'Este sitio puede incluir enlaces a páginas externas. La Universidad de Cádiz no controla ni asume responsabilidad sobre los contenidos, servicios o políticas de privacidad de dichos sitios.',
+			),
+			array(
+				'7. Protección de datos y cookies',
+				"El tratamiento de los datos personales que se recogen a través de este sitio se rige por la $mwm_privacy. La información sobre las cookies que utiliza este sitio está disponible en la $mwm_cookies.",
+			),
+			array(
+				'8. Legislación aplicable',
+				'Estas condiciones se rigen por la legislación española. Para la resolución de cualquier controversia, las partes se someterán a los juzgados y tribunales que correspondan conforme a derecho.',
+			),
 		),
 	),
-	'accesibilidad' => array(
-		'Declaración de accesibilidad',
-		'Nuestro compromiso para que este sitio sea usable por el mayor número de personas.',
+	'politica-de-cookies' => array(
+		'Política de cookies',
+		'Qué cookies utiliza emprende.uca.es y cómo puedes gestionarlas.',
 		array(
-			array( '1. Compromiso', 'UCA Emprende y la Universidad de Cádiz se comprometen a hacer accesible su sitio web de conformidad con el Real Decreto 1112/2018 sobre accesibilidad de los sitios web y aplicaciones del sector público.' ),
-			array( '2. Nivel de conformidad', 'Este sitio pretende ser conforme con el nivel AA de las Pautas de Accesibilidad para el Contenido Web (WCAG 2.1) y la norma UNE-EN 301549. El estado de conformidad se revisará periódicamente.' ),
-			array( '3. Estado actual', 'El sitio se encuentra en fase de revisión de accesibilidad. Se irán corrigiendo los aspectos detectados para alcanzar la plena conformidad.' ),
-			array( '4. Contacto y reclamaciones', "Si detectas barreras de accesibilidad, puedes comunicárnoslo en $mwm_email. Atenderemos tu comunicación y, si procede, aplicaremos las medidas necesarias en un plazo razonable." ),
+			array(
+				'1. Qué son las cookies',
+				'Una cookie es un pequeño fichero que se descarga en tu dispositivo al acceder a determinadas páginas web. Las cookies permiten, entre otras cosas, que el sitio funcione correctamente, recordar tus preferencias u obtener información estadística sobre su uso.',
+			),
+			array(
+				'2. Tipos de cookies',
+				'Según su finalidad, las cookies pueden ser:',
+				array(),
+				array(
+					'<strong>Técnicas o necesarias:</strong> permiten la navegación y el uso de las funciones básicas del sitio, como recordar tu elección sobre las cookies o mantener la sesión de las personas registradas. No requieren consentimiento.',
+					'<strong>De personalización o preferencias:</strong> recuerdan opciones de la interfaz, como el idioma o la configuración del navegador.',
+					'<strong>De análisis o medición:</strong> permiten conocer, de forma agregada, cómo se usa el sitio para mejorarlo. Solo se instalan si las aceptas.',
+				),
+			),
+			array(
+				'3. Cookies que utiliza este sitio',
+				array(
+					'La siguiente tabla recoge las cookies previstas en emprende.uca.es. Según quién las gestiona, son cookies propias (del dominio emprende.uca.es).',
+					'Inventario obtenido recorriendo el portal (visitante anónimo, suscripción al boletín, aceptación y rechazo de cookies y acceso al área de gestión). Hoy el portal no utiliza cookies analíticas ni de terceros: si se incorporan, se pedirá tu consentimiento previo y se añadirán a esta tabla.',
+				),
+				array(
+					array( 'Cookie', 'Tipo', 'Finalidad', 'Duración' ),
+					array( 'mwm_uca_consent', 'Técnica (propia)', 'Guardar tu elección sobre el uso de cookies para no volver a preguntarte', '6 meses' ),
+					array( 'newsletter-*', 'Técnica (propia, plugin del boletín)', 'Reconocer a la persona suscrita para gestionar su suscripción. Solo se instala al suscribirse', '30 días' ),
+					array( 'wordpress_test_cookie', 'Técnica (propia)', 'Comprobar que el navegador acepta cookies. Solo en el acceso al área de gestión', 'Sesión' ),
+					array( 'wordpress_*, wordpress_sec_*, wordpress_logged_in_*', 'Técnica (propia)', 'Autenticación y sesión iniciada. Solo para el personal que gestiona el sitio', 'Sesión o 14 días («Recuérdame»)' ),
+					array( 'wp-settings-*, wp-settings-time-*', 'Técnica de preferencias (propia)', 'Recordar la configuración del área de gestión. Solo para el personal que gestiona el sitio', '1 año' ),
+				),
+			),
+			array(
+				'4. Cómo gestionar las cookies',
+				array(
+					'Puedes aceptar, rechazar o configurar las cookies no necesarias en cualquier momento desde el panel de preferencias:',
+					'<button type="button" class="mwm-btn mwm-btn--outline mwm-btn--md" data-mwm-cookies-open>Personalizar cookies</button>',
+					'También puedes permitir, bloquear o eliminar las cookies instaladas en tu dispositivo desde la configuración de tu navegador. Ten en cuenta que, si bloqueas las cookies técnicas, es posible que algunas funciones del sitio no estén disponibles.',
+				),
+			),
+			array(
+				'5. Más información',
+				"Para cualquier cuestión sobre esta política puedes escribir a $mwm_mail_link. El tratamiento de datos personales se rige por la $mwm_privacy.",
+			),
+			array(
+				'6. Actualización de esta política',
+				array(
+					"La Universidad de Cádiz puede modificar esta política para adaptarla a cambios normativos o a las cookies que utilice el sitio en cada momento. Última actualización: $mwm_updated.",
+					$mwm_pending,
+				),
+			),
 		),
 	),
 );
 
-$mwm_out = array();
+$mwm_out  = array();
+$mwm_kses = static function ( string $html ): string {
+	return wp_kses(
+		$html,
+		array(
+			'a'      => array( 'href' => true ),
+			'strong' => array(),
+			'em'     => array(),
+			'button' => array(
+				'type'                  => true,
+				'class'                 => true,
+				'data-mwm-cookies-open' => true,
+			),
+		)
+	);
+};
+
 foreach ( $mwm_docs as $mwm_slug => $mwm_doc ) {
 	$mwm_html = '';
 	foreach ( $mwm_doc[2] as $mwm_sec ) {
 		$mwm_id    = sanitize_title( preg_replace( '/^\d+\.\s*/', '', $mwm_sec[0] ) );
 		$mwm_html .= '<!-- wp:heading {"anchor":"' . $mwm_id . '"} -->' . "\n" . '<h2 class="wp-block-heading" id="' . $mwm_id . '">' . esc_html( $mwm_sec[0] ) . "</h2>\n<!-- /wp:heading -->\n\n";
-		$mwm_html .= "<!-- wp:paragraph -->\n<p>" . esc_html( $mwm_sec[1] ) . "</p>\n<!-- /wp:paragraph -->\n\n";
+		foreach ( (array) $mwm_sec[1] as $mwm_par ) {
+			if ( false !== strpos( $mwm_par, '<button' ) ) {
+				// El botón (acción, no enlace) va en un bloque HTML para que el editor no lo altere.
+				$mwm_html .= "<!-- wp:html -->\n<p>" . $mwm_kses( $mwm_par ) . "</p>\n<!-- /wp:html -->\n\n";
+				continue;
+			}
+			$mwm_html .= "<!-- wp:paragraph -->\n<p>" . $mwm_kses( $mwm_par ) . "</p>\n<!-- /wp:paragraph -->\n\n";
+		}
+		if ( ! empty( $mwm_sec[3] ) ) {
+			$mwm_html .= "<!-- wp:list -->\n<ul class=\"wp-block-list\">";
+			foreach ( $mwm_sec[3] as $mwm_li ) {
+				$mwm_html .= "<!-- wp:list-item -->\n<li>" . $mwm_kses( $mwm_li ) . "</li>\n<!-- /wp:list-item -->";
+			}
+			$mwm_html .= "</ul>\n<!-- /wp:list -->\n\n";
+		}
 		if ( ! empty( $mwm_sec[2] ) ) {
 			$mwm_rows  = $mwm_sec[2];
 			$mwm_head  = array_shift( $mwm_rows );
-			$mwm_table = '<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr>';
+			// Bloque HTML: la tabla hace scroll horizontal en móvil y debe poder enfocarse con teclado (axe: scrollable-region-focusable).
+			$mwm_table = '<figure class="wp-block-table" tabindex="0" role="region" aria-label="' . esc_attr( $mwm_sec[0] ) . '"><table class="has-fixed-layout"><thead><tr>';
 			foreach ( $mwm_head as $mwm_cell ) {
 				$mwm_table .= '<th>' . esc_html( $mwm_cell ) . '</th>';
 			}
@@ -94,7 +184,7 @@ foreach ( $mwm_docs as $mwm_slug => $mwm_doc ) {
 				$mwm_table .= '</tr>';
 			}
 			$mwm_table .= '</tbody></table></figure>';
-			$mwm_html  .= "<!-- wp:table {\"hasFixedLayout\":true} -->\n" . $mwm_table . "\n<!-- /wp:table -->\n\n";
+			$mwm_html  .= "<!-- wp:html -->\n" . $mwm_table . "\n<!-- /wp:html -->\n\n";
 		}
 	}
 	$mwm_out[ $mwm_slug ] = array(

@@ -37,6 +37,8 @@ class Plugin {
 		( new Post_Types() )->init();
 		( new Settings() )->init();
 		( new Front() )->init();
+		( new Newsletter_Band() )->init();
+		( new Cookies() )->init();
 	}
 
 	/**

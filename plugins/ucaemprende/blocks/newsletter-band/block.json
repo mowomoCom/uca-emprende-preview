@@ -5,19 +5,25 @@
 	"title": "Banda de boletín",
 	"category": "uca-secciones",
 	"icon": "email-alt",
-	"description": "Banda azul con textura de puntos: antetítulo, título, texto y formulario de suscripción (Contact Form 7; si no hay, el de Ajustes → UCA Emprende).",
+	"description": "Banda azul con textura de puntos: antetítulo, título, texto y formulario propio de suscripción que envía al plugin Newsletter (casilla de protección de datos obligatoria).",
 	"textdomain": "ucaemprende",
 	"keywords": [ "boletín", "newsletter", "suscripción", "email" ],
 	"attributes": {
-		"eyebrow": { "type": "string", "default": "Boletín UCA Emprende", "control": "text", "label": "Antetítulo" },
-		"title": { "type": "string", "default": "Una vez al mes, lo ==esencial==.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
-		"text": { "type": "string", "default": "Convocatorias con deadline, nuevas actividades en El Olivillo, casos de éxito y oportunidades de financiación. Sin spam y con un botón de baja que sí funciona.", "control": "textarea", "label": "Texto" },
-		"formLabel": { "type": "string", "default": "Tu email", "control": "text", "label": "Etiqueta del campo", "panel": "Formulario de respaldo" },
-		"buttonLabel": { "type": "string", "default": "Suscribirme", "control": "text", "label": "Texto del botón", "help": "Solo en el formulario de ejemplo (sin Contact Form 7).", "panel": "Formulario de respaldo" },
-		"formId": { "type": "string", "default": "" },
+		"eyebrow": { "type": "string", "default": "Mantente al día", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Recibe las próximas actividades de UCAEmprende", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"text": { "type": "string", "default": "Más de 5.000 personas ya reciben nuestra programación.", "control": "textarea", "label": "Texto" },
+		"formLabel": { "type": "string", "default": "Correo electrónico", "control": "text", "label": "Etiqueta del campo", "panel": "Formulario" },
+		"placeholder": { "type": "string", "default": "nombre@correo.es", "control": "text", "label": "Texto de ejemplo del campo", "panel": "Formulario" },
+		"buttonLabel": { "type": "string", "default": "Quiero recibir las actividades", "control": "text", "label": "Texto del botón", "panel": "Formulario" },
+		"consentText": { "type": "string", "default": "He leído y acepto la información sobre protección de datos del boletín electrónico de UCAEmprende.", "control": "textarea", "label": "Texto de la casilla obligatoria", "panel": "Protección de datos" },
+		"privacyLinkText": { "type": "string", "default": "Información sobre protección de datos del boletín electrónico", "control": "text", "label": "Texto del enlace", "panel": "Protección de datos" },
+		"privacyUrl": { "type": "string", "default": "/consentimiento-informado-boletin-electronico/", "control": "url", "label": "Destino del enlace", "panel": "Protección de datos" },
+		"successMessage": { "type": "string", "default": "¡Listo! Ya estás suscrito al boletín. Recibirás las próximas actividades de UCAEmprende en tu correo.", "control": "textarea", "label": "Mensaje de confirmación", "help": "Se muestra tras una suscripción correcta.", "panel": "Mensajes" },
+		"anchor": { "type": "string", "default": "newsletter" },
 		"align": { "type": "string", "default": "full" }
 	},
 	"supports": { "html": false, "align": [ "full" ], "anchor": true },
 	"render": "file:./render.php",
-	"style": "file:./style.css"
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
 }

@@ -5,7 +5,7 @@
 	"title": "Ficha de actividad · inscripción",
 	"category": "uca-single",
 	"icon": "tickets-alt",
-	"description": "Tarjeta de inscripción: precio, ficha de fecha/horario/lugar/modalidad, barra de plazas, botón «Inscribirme» (URL de inscripción o /contacto/), «Compartir» y nota. Lee los datos de la actividad actual. mwm/single-layout la pinta en su columna lateral.",
+	"description": "Tarjeta de inscripción: precio, ficha de fecha/horario/lugar/modalidad, barra de plazas, botón «Inscribirme» (URL de inscripción o /contacto/; si la inscripción está cerrada, completa o es de entrada libre, el estado como texto no clicable), «Compartir» y nota. Lee los datos de la actividad actual. mwm/single-layout la pinta en su columna lateral.",
 	"textdomain": "ucaemprende",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {

@@ -1,25 +1,61 @@
 <?php
 /**
- * Banda de boletín (StoriesAndNewsletter.jsx → NewsletterBand).
+ * Banda de boletín (StoriesAndNewsletter.jsx → NewsletterBand) con formulario propio
+ * conectado al plugin Newsletter (ver includes/class-newsletter.php).
+ *
+ * Sin JavaScript: POST a /?na=s (el plugin redirige de vuelta con ?mwm_nl=ok|email|privacy…).
+ * Con JavaScript (view.js): POST a /?na=ajaxsub y mensaje en la región aria-live.
  *
  * @package MwmUcaEmprende
  *
  * @var array $attributes
  */
 
+use MwmUcaEmprende\Newsletter_Band;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$mwm_form_id = ! empty( $attributes['formId'] ) ? $attributes['formId'] : mwm_uca_setting( 'newsletter_form' );
-$mwm_cf7     = mwm_uca_cf7( $mwm_form_id, 'mwm-form mwm-form--inverse mwm-newsletter-band__form', __( 'Suscripción al boletín', 'ucaemprende' ) );
-if ( '' === $mwm_cf7 && ! empty( $attributes['formId'] ) ) {
-	// ID del bloque inexistente: se usa el boletín global de Ajustes.
-	$mwm_cf7 = mwm_uca_cf7( mwm_uca_setting( 'newsletter_form' ), 'mwm-form mwm-form--inverse mwm-newsletter-band__form', __( 'Suscripción al boletín', 'ucaemprende' ) );
+$mwm_is_preview = mwm_uca_is_editor_preview();
+$mwm_available  = Newsletter_Band::is_available();
+$mwm_uid        = wp_unique_id( 'mwm-nl-' );
+$mwm_messages   = Newsletter_Band::messages();
+$mwm_texts      = Newsletter_Band::plugin_texts();
+$mwm_success    = (string) ( $attributes['successMessage'] ?? '' );
+$mwm_label      = (string) ( $attributes['formLabel'] ?? '' );
+$mwm_consent    = (string) ( $attributes['consentText'] ?? '' );
+$mwm_link_text  = (string) ( $attributes['privacyLinkText'] ?? '' );
+$mwm_link_url   = (string) ( $attributes['privacyUrl'] ?? '' );
+
+// Vuelta del flujo sin JavaScript (?mwm_nl=ok|email|privacy|spam).
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$mwm_state = ( ! $mwm_is_preview && isset( $_GET[ Newsletter_Band::QUERY_VAR ] ) ) ? sanitize_key( wp_unslash( $_GET[ Newsletter_Band::QUERY_VAR ] ) ) : '';
+$mwm_error = in_array( $mwm_state, array( 'email', 'privacy' ), true ) ? $mwm_state : '';
+$mwm_note  = '';
+$mwm_note_type = '';
+if ( 'ok' === $mwm_state ) {
+	$mwm_note      = $mwm_success;
+	$mwm_note_type = 'success';
+} elseif ( 'spam' === $mwm_state ) {
+	$mwm_note      = $mwm_messages['spam'];
+	$mwm_note_type = 'error';
 }
-$mwm_label   = (string) ( $attributes['formLabel'] ?? '' );
-$mwm_uid     = wp_unique_id( 'mwm-nl-' );
-$mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-newsletter-band mwm-section is-bg-brand alignfull' ) );
+
+$mwm_extra = array( 'class' => 'mwm-newsletter-band mwm-section is-bg-brand alignfull' );
+if ( empty( $attributes['anchor'] ) ) {
+	$mwm_extra['id'] = 'newsletter';
+}
+$mwm_wrapper = get_block_wrapper_attributes( $mwm_extra );
+
+$mwm_return = is_singular() ? (string) get_permalink() : home_url( "/" );
+$mwm_config = array(
+	'ajaxUrl'  => home_url( '/?na=ajaxsub' ),
+	'success'  => $mwm_success,
+	'exists'   => $mwm_texts['exists'],
+	'pending'  => $mwm_texts['pending'],
+	'messages' => $mwm_messages,
+);
 ?>
 <section <?php echo $mwm_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mwm-container">
@@ -29,7 +65,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-newsletter-b
 					<p class="mwm-eyebrow"><?php echo esc_html( $attributes['eyebrow'] ); ?></p>
 				<?php endif; ?>
 				<?php if ( ! empty( $attributes['title'] ) ) : ?>
-					<h2 class="mwm-newsletter-band__title"><?php echo mwm_uca_title( (string) $attributes['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
+					<h2 class="mwm-newsletter-band__title" id="<?php echo esc_attr( $mwm_uid ); ?>-title"><?php echo mwm_uca_title( (string) $attributes['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
 				<?php endif; ?>
 				<?php if ( ! empty( $attributes['text'] ) ) : ?>
 					<p class="mwm-newsletter-band__lead"><?php echo esc_html( $attributes['text'] ); ?></p>
@@ -37,34 +73,84 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-newsletter-b
 			</div>
 
 			<div class="mwm-newsletter-band__action">
-				<?php if ( $mwm_cf7 ) : ?>
-					<?php if ( '' !== $mwm_label ) : ?>
-						<p class="mwm-newsletter-band__label" aria-hidden="true"><?php echo esc_html( $mwm_label ); ?></p>
-					<?php endif; ?>
-					<?php echo $mwm_cf7; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<?php elseif ( ! mwm_uca_is_editor_preview() ) : ?>
+				<?php if ( ! $mwm_available && ! $mwm_is_preview ) : ?>
 					<?php echo mwm_uca_form_unavailable( 'is-inverse' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
-					<form class="mwm-form mwm-form--inverse mwm-newsletter-band__form" action="#" method="post" onsubmit="return false;">
-						<label class="mwm-newsletter-band__label" for="<?php echo esc_attr( $mwm_uid ); ?>"><?php echo esc_html( $mwm_label ? $mwm_label : __( 'Tu email', 'ucaemprende' ) ); ?></label>
-						<div class="mwm-form__inline">
-							<input type="email" id="<?php echo esc_attr( $mwm_uid ); ?>" name="email" required autocomplete="email" placeholder="tu.nombre@uca.es">
-							<button type="submit" class="mwm-btn mwm-btn--primary mwm-btn--lg"><?php echo esc_html( (string) ( $attributes['buttonLabel'] ?? 'Suscribirme' ) ); ?></button>
+					<form
+						class="mwm-form mwm-form--inverse mwm-newsletter-band__form"
+						action="<?php echo esc_url( home_url( '/?na=s' ) ); ?>"
+						method="post"
+						novalidate
+						<?php if ( ! empty( $attributes['title'] ) ) : ?>
+							aria-labelledby="<?php echo esc_attr( $mwm_uid ); ?>-title"
+						<?php else : ?>
+							aria-label="<?php esc_attr_e( 'Suscripción al boletín', 'ucaemprende' ); ?>"
+						<?php endif; ?>
+						<?php if ( $mwm_is_preview ) : ?>
+							onsubmit="return false;"
+						<?php else : ?>
+							data-mwm-newsletter="<?php echo esc_attr( wp_json_encode( $mwm_config ) ); ?>"
+						<?php endif; ?>
+					>
+						<input type="hidden" name="nfid" value="<?php echo esc_attr( Newsletter_Band::FORM_ID ); ?>">
+						<input type="hidden" name="nr" value="mwm-newsletter-band">
+						<?php if ( '' !== Newsletter_Band::language() ) : ?>
+							<input type="hidden" name="nlang" value="<?php echo esc_attr( Newsletter_Band::language() ); ?>">
+						<?php endif; ?>
+						<input type="hidden" name="mwm_nl_return" value="<?php echo esc_url( $mwm_return ); ?>">
+						<div class="mwm-newsletter-band__hp" aria-hidden="true">
+							<label for="<?php echo esc_attr( $mwm_uid ); ?>-hp"><?php esc_html_e( 'No rellenes este campo', 'ucaemprende' ); ?></label>
+							<input type="text" id="<?php echo esc_attr( $mwm_uid ); ?>-hp" name="<?php echo esc_attr( Newsletter_Band::HONEYPOT ); ?>" value="" tabindex="-1" autocomplete="off">
 						</div>
-						<p class="mwm-form__legal">
-							<label>
-								<input type="checkbox" name="privacidad" required>
-								<span>
-									<?php
-									printf(
-										/* translators: %s: enlace a la política de privacidad */
-										esc_html__( 'He leído la %s y acepto el tratamiento de mis datos.', 'ucaemprende' ),
-										'<a href="' . esc_url( mwm_uca_page_url( 'privacidad' ) ) . '">' . esc_html__( 'política de privacidad', 'ucaemprende' ) . '</a>'
-									);
-									?>
-								</span>
-							</label>
-						</p>
+
+						<div class="mwm-newsletter-band__field">
+							<label class="mwm-newsletter-band__label" for="<?php echo esc_attr( $mwm_uid ); ?>-email"><?php echo esc_html( $mwm_label ? $mwm_label : __( 'Correo electrónico', 'ucaemprende' ) ); ?></label>
+							<div class="mwm-form__inline mwm-newsletter-band__inline">
+								<input
+									type="email"
+									id="<?php echo esc_attr( $mwm_uid ); ?>-email"
+									name="ne"
+									required
+									aria-required="true"
+									autocomplete="email"
+									inputmode="email"
+									spellcheck="false"
+									<?php if ( ! empty( $attributes['placeholder'] ) ) : ?>
+										placeholder="<?php echo esc_attr( $attributes['placeholder'] ); ?>"
+									<?php endif; ?>
+									<?php if ( 'email' === $mwm_error ) : ?>
+										aria-invalid="true" aria-describedby="<?php echo esc_attr( $mwm_uid ); ?>-email-error"
+									<?php endif; ?>
+								>
+								<button type="submit" class="mwm-btn mwm-btn--primary mwm-btn--lg mwm-newsletter-band__submit">
+									<span class="mwm-newsletter-band__submit-label"><?php echo esc_html( (string) ( $attributes['buttonLabel'] ?? '' ) ); ?></span>
+								</button>
+							</div>
+							<p class="mwm-newsletter-band__error" id="<?php echo esc_attr( $mwm_uid ); ?>-email-error" data-mwm-nl-error="email" <?php echo 'email' === $mwm_error ? '' : 'hidden'; ?>><?php echo 'email' === $mwm_error ? esc_html( $mwm_messages['email'] ) : ''; ?></p>
+						</div>
+
+						<div class="mwm-form__legal mwm-newsletter-band__consent">
+							<input
+								type="checkbox"
+								id="<?php echo esc_attr( $mwm_uid ); ?>-ny"
+								name="ny"
+								value="1"
+								required
+								aria-required="true"
+								<?php if ( 'privacy' === $mwm_error ) : ?>
+									aria-invalid="true" aria-describedby="<?php echo esc_attr( $mwm_uid ); ?>-ny-error"
+								<?php endif; ?>
+							>
+							<div class="mwm-newsletter-band__consent-text">
+								<label for="<?php echo esc_attr( $mwm_uid ); ?>-ny"><?php echo esc_html( $mwm_consent ); ?></label>
+								<?php if ( '' !== $mwm_link_text ) : ?>
+									<a href="<?php echo esc_url( mwm_uca_url( $mwm_link_url ) ); ?>"><?php echo esc_html( $mwm_link_text ); ?></a>
+								<?php endif; ?>
+							</div>
+						</div>
+						<p class="mwm-newsletter-band__error" id="<?php echo esc_attr( $mwm_uid ); ?>-ny-error" data-mwm-nl-error="privacy" <?php echo 'privacy' === $mwm_error ? '' : 'hidden'; ?>><?php echo 'privacy' === $mwm_error ? esc_html( $mwm_messages['privacy'] ) : ''; ?></p>
+
+						<div class="mwm-newsletter-band__status<?php echo $mwm_note_type ? ' is-' . esc_attr( $mwm_note_type ) : ''; ?>" role="status" aria-live="polite" aria-atomic="true" data-mwm-nl-status tabindex="-1"><?php echo esc_html( $mwm_note ); ?></div>
 					</form>
 				<?php endif; ?>
 			</div>

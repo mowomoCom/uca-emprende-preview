@@ -170,14 +170,15 @@
 					'<div class="mwm-activities-explorer__meta">' +
 						( a.category ? '<span class="mwm-badge">' + esc( a.category ) + '</span>' : '' ) +
 						( a.featured ? '<span class="mwm-badge mwm-badge--ribbon">' + esc( L.featured ) + '</span>' : '' ) +
+						( a.statusLabel ? '<span class="mwm-badge mwm-activities-explorer__status is-' + esc( a.status ) + '"><span class="mwm-sr-only">' + esc( L.statusPrefix || '' ) + ' </span>' + esc( a.statusLabel ) + '</span>' : '' ) +
 						( place ? '<span class="mwm-activities-explorer__place">' + icon( 'mapPin', 13 ) + ' ' + esc( place ) + '</span>' : '' ) +
 					'</div>' +
 					'<h3 class="mwm-activities-explorer__title"><a class="mwm-activities-explorer__link" href="' + esc( a.url ) + '">' + esc( a.title ) + '</a></h3>' +
 					( a.desc ? '<p class="mwm-activities-explorer__desc">' + esc( a.desc ) + '</p>' : '' ) +
 				'</div>' +
 				'<div class="mwm-activities-explorer__side">' +
-					( a.seats ? '<span class="mwm-activities-explorer__seats">' + esc( a.seats ) + '</span>' : '' ) +
-					'<span class="mwm-activities-explorer__cta" aria-hidden="true">' + esc( L.cta ) + ' ' + icon( 'arrowRight', 15 ) + '</span>' +
+					( a.seats && a.seats !== a.statusLabel ? '<span class="mwm-activities-explorer__seats">' + esc( a.seats ) + '</span>' : '' ) +
+					'<span class="mwm-activities-explorer__cta" aria-hidden="true">' + esc( ( L.ctaInfo && a.status && 'abierta' !== a.status ) ? L.ctaInfo : L.cta ) + ' ' + icon( 'arrowRight', 15 ) + '</span>' +
 				'</div>' +
 			'</article>';
 		}

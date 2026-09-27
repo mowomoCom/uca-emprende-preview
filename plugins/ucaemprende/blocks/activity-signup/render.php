@@ -39,8 +39,16 @@ if ( '' !== $mwm_a['location'] ) {
 if ( '' !== $mwm_a['modality'] ) {
 	$mwm_rows[] = array( 'users', __( 'Modalidad', 'ucaemprende' ), $mwm_a['modality'] );
 }
-// Sin cupo: el texto de plazas ("Entrada libre") va como una fila más.
-if ( $mwm_a['seats_total'] <= 0 && '' !== $mwm_a['seats'] ) {
+$mwm_status     = (string) ( $mwm_a['status'] ?? 'abierta' );
+$mwm_state_icon = array(
+	'sin-inscripcion' => 'check',
+	'completa'        => 'users',
+	'cerrada'         => 'lock',
+);
+$mwm_state_icon = $mwm_state_icon[ $mwm_status ] ?? 'lock';
+
+// Sin cupo: el texto de plazas ("Entrada libre") va como una fila más (salvo que repita el estado).
+if ( $mwm_a['seats_total'] <= 0 && '' !== $mwm_a['seats'] && ( 'abierta' === $mwm_status || $mwm_a['seats'] !== $mwm_a['status_label'] ) ) {
 	$mwm_rows[] = array( 'users', __( 'Plazas', 'ucaemprende' ), $mwm_a['seats'] );
 }
 
@@ -97,7 +105,15 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activity-sig
 		</div>
 	<?php endif; ?>
 
-	<?php echo mwm_uca_button( (string) $attributes['ctaLabel'], $mwm_cta_url, 'primary', 'lg', array( 'iconRight' => 'arrowRight', 'class' => 'mwm-btn--block' ) ); // phpcs:ignore ?>
+	<?php if ( 'abierta' === $mwm_status ) : ?>
+		<?php echo mwm_uca_button( (string) $attributes['ctaLabel'], $mwm_cta_url, 'primary', 'lg', array( 'iconRight' => 'arrowRight', 'class' => 'mwm-btn--block' ) ); // phpcs:ignore ?>
+	<?php else : ?>
+		<?php // Sin inscripción posible: estado como texto, no clicable. ?>
+		<p class="mwm-activity-signup__state is-<?php echo esc_attr( $mwm_status ); ?>">
+			<?php echo mwm_uca_icon( $mwm_state_icon, 18 ); // phpcs:ignore ?>
+			<span><?php echo esc_html( $mwm_a['status_label'] ); ?></span>
+		</p>
+	<?php endif; ?>
 
 	<?php if ( ! empty( $attributes['showShare'] ) && ! empty( $attributes['shareLabel'] ) ) : ?>
 		<button type="button" class="mwm-activity-signup__share" data-mwm-activity-signup-share data-url="<?php echo esc_url( get_permalink( $mwm_id ) ); ?>" data-title="<?php echo esc_attr( $mwm_a['title'] ); ?>" data-copied="<?php echo esc_attr( $attributes['copiedLabel'] ); ?>">
@@ -106,7 +122,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activity-sig
 		</button>
 	<?php endif; ?>
 
-	<?php if ( '' !== $mwm_note ) : ?>
+	<?php if ( '' !== $mwm_note && 'abierta' === $mwm_status ) : ?>
 		<p class="mwm-activity-signup__note"><?php echo esc_html( $mwm_note ); ?></p>
 	<?php endif; ?>
 </div>

@@ -111,10 +111,22 @@
 .mwm-pricing-plans__card.is-primary .mwm-pricing-plans__desc { color: rgba(255, 255, 255, 0.85); }
 .mwm-pricing-plans__card.is-primary .mwm-pricing-plans__features .mwm-icon { color: var(--mwm-accent); }
 
+/* Una sola tarjeta (p. ej. «Acceso sin coste»): cabecera y tarjeta en paralelo */
+.mwm-pricing-plans.is-single .mwm-container {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+	gap: 64px;
+	align-items: center;
+}
+.mwm-pricing-plans.is-single .mwm-pricing-plans__head { margin-bottom: 0; }
+.mwm-pricing-plans.is-single .mwm-pricing-plans__grid { grid-template-columns: minmax(0, 1fr); }
+
 /* 5. Responsive */
 @media (max-width: 1080px) {
 	.mwm-pricing-plans__grid { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+	.mwm-pricing-plans.is-single .mwm-container { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 40px; }
 }
 @media (max-width: 760px) {
 	.mwm-pricing-plans__grid { grid-template-columns: 1fr; }
+	.mwm-pricing-plans.is-single .mwm-container { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }

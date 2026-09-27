@@ -33,7 +33,10 @@ if ( ! function_exists( 'mwm_uca_activities_explorer_row' ) ) {
 	 * @param array  $a   mwm_uca_activity().
 	 * @param string $cta Texto del enlace.
 	 */
-	function mwm_uca_activities_explorer_row( array $a, string $cta ): string {
+	function mwm_uca_activities_explorer_row( array $a, string $cta, string $cta_info = '' ): string {
+		if ( '' !== $cta_info && 'abierta' !== ( $a['status'] ?? 'abierta' ) ) {
+			$cta = $cta_info;
+		}
 		$place = implode( ' · ', array_filter( array( $a['location'], $a['duration'] ) ) );
 		ob_start();
 		?>
@@ -52,6 +55,9 @@ if ( ! function_exists( 'mwm_uca_activities_explorer_row' ) ) {
 					<?php if ( $a['featured'] ) : ?>
 						<span class="mwm-badge mwm-badge--ribbon"><?php esc_html_e( '★ Destacada', 'ucaemprende' ); ?></span>
 					<?php endif; ?>
+					<?php if ( ! empty( $a['status_label'] ) ) : ?>
+						<span class="mwm-badge mwm-activities-explorer__status is-<?php echo esc_attr( $a['status'] ); ?>"><span class="mwm-sr-only"><?php esc_html_e( 'Estado de inscripción:', 'ucaemprende' ); ?> </span><?php echo esc_html( $a['status_label'] ); ?></span>
+					<?php endif; ?>
 					<?php if ( '' !== $place ) : ?>
 						<span class="mwm-activities-explorer__place"><?php echo mwm_uca_icon( 'mapPin', 13 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo esc_html( $place ); ?></span>
 					<?php endif; ?>
@@ -62,7 +68,7 @@ if ( ! function_exists( 'mwm_uca_activities_explorer_row' ) ) {
 				<?php endif; ?>
 			</div>
 			<div class="mwm-activities-explorer__side">
-				<?php if ( '' !== $a['seats'] ) : ?>
+				<?php if ( '' !== $a['seats'] && $a['seats'] !== ( $a['status_label'] ?? '' ) ) : ?>
 					<span class="mwm-activities-explorer__seats"><?php echo esc_html( $a['seats'] ); ?></span>
 				<?php endif; ?>
 				<span class="mwm-activities-explorer__cta" aria-hidden="true"><?php echo esc_html( $cta ); ?> <?php echo mwm_uca_icon( 'arrowRight', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
@@ -108,13 +114,28 @@ $mwm_icon_names = array( 'mapPin', 'arrowRight', 'x', 'calendar', 'chevronDown',
 $mwm_icons      = array_intersect_key( mwm_uca_icon_paths(), array_flip( $mwm_icon_names ) );
 
 $mwm_data = array(
-	'activities' => array_values( array_map( array( '\MwmUcaEmprende\Rest', 'public_activity' ), $mwm_acts ) ),
+	// JSON público + estado de inscripción (Rest::public_activity() no lo incluye).
+	'activities' => array_values(
+		array_map(
+			function ( $a ) {
+				return array_merge(
+					\MwmUcaEmprende\Rest::public_activity( $a ),
+					array(
+						'status'      => (string) ( $a['status'] ?? '' ),
+						'statusLabel' => (string) ( $a['status_label'] ?? '' ),
+					)
+				);
+			},
+			$mwm_acts
+		)
+	),
 	'icons'      => $mwm_icons,
 	'view'       => $mwm_view,
 	'step'       => max( 1, (int) ( $attributes['monthsStep'] ?? 2 ) ),
 	'labels'     => array(
 		'allDates'     => (string) ( $attributes['allDatesLabel'] ?? '' ),
 		'cta'          => $mwm_cta,
+		'ctaInfo'      => (string) ( $attributes['ctaInfoLabel'] ?? '' ),
 		'loadMore'     => (string) ( $attributes['loadMoreLabel'] ?? '' ),
 		'emptyTitle'   => (string) ( $attributes['emptyTitle'] ?? '' ),
 		'emptyText'    => (string) ( $attributes['emptyText'] ?? '' ),
@@ -122,6 +143,7 @@ $mwm_data = array(
 		'noneText'     => (string) ( $attributes['noneText'] ?? '' ),
 		'clearFilters' => __( 'Limpiar filtros', 'ucaemprende' ),
 		'featured'     => __( '★ Destacada', 'ucaemprende' ),
+		'statusPrefix' => __( 'Estado de inscripción:', 'ucaemprende' ),
 	),
 );
 
@@ -191,7 +213,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activities-e
 					<div class="mwm-activities-explorer__rows">
 						<?php
 						foreach ( $mwm_list as $mwm_a ) {
-							echo mwm_uca_activities_explorer_row( $mwm_a, $mwm_cta ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							echo mwm_uca_activities_explorer_row( $mwm_a, $mwm_cta, (string) ( $attributes['ctaInfoLabel'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						}
 						?>
 					</div>

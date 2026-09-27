@@ -1,6 +1,7 @@
 <?php
 /**
- * Tarjeta promocional partida (ServicesAndOlivillo.jsx → OlivilloHero).
+ * Tarjeta promocional partida (ServicesAndOlivillo.jsx → OlivilloHero): Coworking UCA – El Olivillo.
+ * Un único CTA; la cifra sobre la foto solo se pinta si se activa «Mostrar cifra».
  *
  * @package MwmUcaEmprende
  *
@@ -18,29 +19,33 @@ if ( empty( $mwm_image['alt'] ) ) {
 $mwm_img = mwm_uca_image(
 	$mwm_image,
 	'large',
-	array( 'class' => 'mwm-promo-card__img' ),
+	array(
+		'class' => 'mwm-promo-card__img',
+		'sizes' => '(max-width: 760px) 100vw, 640px',
+	),
 	mwm_uca_theme_asset( 'img/defaults/olivillo.jpg' )
 );
 
 $mwm_location = (string) ( $attributes['location'] ?? '' );
-$mwm_figure   = (string) ( $attributes['figure'] ?? '' );
+$mwm_show_fig = ! empty( $attributes['showFigure'] );
+$mwm_figure   = $mwm_show_fig ? (string) ( $attributes['figure'] ?? '' ) : '';
 $mwm_suffix   = (string) ( $attributes['figureSuffix'] ?? '' );
-$mwm_flabel   = (string) ( $attributes['figureLabel'] ?? '' );
+$mwm_flabel   = $mwm_show_fig ? (string) ( $attributes['figureLabel'] ?? '' ) : '';
 $mwm_eyebrow  = (string) ( $attributes['eyebrow'] ?? '' );
-$mwm_title    = (string) ( $attributes['title'] ?? '' );
+// El guion de «Coworking UCA – El Olivillo» no debe quedarse solo al principio de línea.
+$mwm_title    = preg_replace( '/ ([–—-]) /u', "\u{00A0}$1 ", (string) ( $attributes['title'] ?? '' ) );
 $mwm_text     = (string) ( $attributes['text'] ?? '' );
-$mwm_facts    = array_filter(
-	(array) ( $attributes['facts'] ?? array() ),
-	function ( $f ) {
-		return is_array( $f ) && ( '' !== (string) ( $f['label'] ?? '' ) || '' !== (string) ( $f['value'] ?? '' ) );
+$mwm_features = array_filter(
+	(array) ( $attributes['features'] ?? array() ),
+	static function ( $f ) {
+		return is_array( $f ) && '' !== trim( (string) ( $f['text'] ?? '' ) );
 	}
 );
-$mwm_buttons  = mwm_uca_button( (string) ( $attributes['primaryLabel'] ?? '' ), mwm_uca_url( $attributes['primaryUrl'] ?? '' ), 'secondary', 'lg' )
-	. mwm_uca_button( (string) ( $attributes['secondaryLabel'] ?? '' ), mwm_uca_url( $attributes['secondaryUrl'] ?? '' ), 'ghost', 'md', array( 'iconRight' => 'arrowRight' ) );
+$mwm_button   = mwm_uca_button( (string) ( $attributes['buttonLabel'] ?? '' ), mwm_uca_url( $attributes['buttonUrl'] ?? '' ), 'secondary', 'lg', array( 'iconRight' => 'arrowRight' ) );
 
-$mwm_classes = 'mwm-promo-card mwm-section alignfull';
-$mwm_classes .= 'white' === ( $attributes['background'] ?? 'alt' ) ? '' : ' is-bg-alt';
-$mwm_classes .= empty( $attributes['padTop'] ) ? ' is-pad-top-0' : '';
+$mwm_classes  = 'mwm-promo-card mwm-section alignfull';
+$mwm_classes .= 'alt' === ( $attributes['background'] ?? 'white' ) ? ' is-bg-alt' : '';
+$mwm_classes .= ( isset( $attributes['padTop'] ) && ! $attributes['padTop'] ) ? ' is-pad-top-0' : '';
 $mwm_classes .= ! empty( $attributes['reverse'] ) ? ' is-reverse' : '';
 
 $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => $mwm_classes ) );
@@ -48,7 +53,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => $mwm_classes ) );
 <section <?php echo $mwm_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mwm-container">
 		<div class="mwm-promo-card__card">
-			<div class="mwm-promo-card__media">
+			<div class="mwm-promo-card__media<?php echo ( '' !== $mwm_figure || '' !== $mwm_flabel ) ? ' has-figure' : ''; ?>">
 				<?php echo $mwm_img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<span class="mwm-promo-card__shade" aria-hidden="true"></span>
 
@@ -79,19 +84,19 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => $mwm_classes ) );
 					<p class="mwm-promo-card__text"><?php echo mwm_uca_kses( $mwm_text ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 				<?php endif; ?>
 
-				<?php if ( $mwm_facts ) : ?>
-					<dl class="mwm-promo-card__facts">
-						<?php foreach ( $mwm_facts as $mwm_fact ) : ?>
-							<div class="mwm-promo-card__fact">
-								<dt><?php echo esc_html( (string) ( $mwm_fact['label'] ?? '' ) ); ?></dt>
-								<dd><?php echo esc_html( (string) ( $mwm_fact['value'] ?? '' ) ); ?></dd>
-							</div>
+				<?php if ( $mwm_features ) : ?>
+					<ul class="mwm-promo-card__features" role="list">
+						<?php foreach ( $mwm_features as $mwm_feature ) : ?>
+							<li class="mwm-promo-card__feature">
+								<span class="mwm-promo-card__feature-icon" aria-hidden="true"><?php echo mwm_uca_icon( (string) ( $mwm_feature['icon'] ?? 'check' ), 16, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+								<span><?php echo esc_html( (string) $mwm_feature['text'] ); ?></span>
+							</li>
 						<?php endforeach; ?>
-					</dl>
+					</ul>
 				<?php endif; ?>
 
-				<?php if ( '' !== $mwm_buttons ) : ?>
-					<div class="mwm-btn-group"><?php echo $mwm_buttons; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+				<?php if ( '' !== $mwm_button ) : ?>
+					<div class="mwm-promo-card__cta"><?php echo $mwm_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<?php endif; ?>
 			</div>
 		</div>

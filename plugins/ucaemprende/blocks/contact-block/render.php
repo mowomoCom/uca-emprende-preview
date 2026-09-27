@@ -102,7 +102,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => $mwm_class ) );
 							printf(
 								/* translators: %s: enlace a la política de privacidad */
 								esc_html__( 'He leído la %s y acepto el tratamiento de mis datos.', 'ucaemprende' ),
-								'<a href="' . esc_url( mwm_uca_page_url( 'privacidad' ) ) . '">' . esc_html__( 'política de privacidad', 'ucaemprende' ) . '</a>'
+								'<a href="https://www.uca.es/politica-de-privacidad/">' . esc_html__( 'política de privacidad', 'ucaemprende' ) . '</a>'
 							);
 							?></span></label></p>
 						<p><button type="submit" class="mwm-btn mwm-btn--primary mwm-btn--lg"><span><?php esc_html_e( 'Enviar mensaje', 'ucaemprende' ); ?></span><?php echo mwm_uca_icon( 'send', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></p>

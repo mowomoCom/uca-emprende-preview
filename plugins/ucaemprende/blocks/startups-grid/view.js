@@ -1,5 +1,5 @@
 /**
- * Startups: filtro por sector en cliente (los enlaces ?sector= funcionan sin JS).
+ * Proyectos apoyados: filtro por sector en cliente (los enlaces ?sector= funcionan sin JS).
  */
 ( function () {
 	document.querySelectorAll( '[data-mwm-startups]' ).forEach( function ( root ) {
@@ -27,7 +27,7 @@
 				}
 			} );
 			if ( count ) {
-				count.textContent = 1 === visible ? '1 startup' : visible + ' startups';
+				count.textContent = 1 === visible ? '1 proyecto' : visible + ' proyectos';
 			}
 			if ( empty ) {
 				empty.hidden = visible > 0;

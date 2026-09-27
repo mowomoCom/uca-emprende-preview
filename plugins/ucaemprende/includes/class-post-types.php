@@ -66,6 +66,7 @@ class Post_Types {
 					'labels'             => $this->labels( 'Convocatoria', 'Convocatorias', 'f' ),
 					'menu_icon'          => 'dashicons-megaphone',
 					'publicly_queryable' => false,
+					'exclude_from_search' => true,
 					'has_archive'        => false,
 					'rewrite'            => false,
 					// 'editor' activa el editor de bloques (y con él el panel de datos); el contenido no se usa: plantilla vacía bloqueada.
@@ -81,9 +82,10 @@ class Post_Types {
 			array_merge(
 				$common,
 				array(
-					'labels'             => $this->labels( 'Startup', 'Startups', 'f' ),
+					'labels'             => $this->labels( 'Proyecto apoyado', 'Proyectos apoyados', 'm' ),
 					'menu_icon'          => 'dashicons-lightbulb',
 					'publicly_queryable' => false,
+					'exclude_from_search' => true,
 					'has_archive'        => false,
 					'rewrite'            => false,
 					'supports'           => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),

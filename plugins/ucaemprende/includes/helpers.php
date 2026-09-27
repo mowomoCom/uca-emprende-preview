@@ -377,6 +377,10 @@ function mwm_uca_activity( $post ): array {
 		'image_id'    => $thumb_id ? (int) $thumb_id : 0,
 		'image'       => $thumb_id ? (string) wp_get_attachment_image_url( $thumb_id, 'medium_large' ) : '',
 		'signup_url'  => (string) mwm_uca_meta( $id, 'inscripcion_url' ),
+		'status'      => $status = mwm_uca_activity_status( $id, $total, $taken ),
+		'status_label' => mwm_uca_activity_status_label( $status ),
+		'available'   => in_array( $status, array( 'abierta', 'sin-inscripcion' ), true ),
+		'pinned'      => (bool) mwm_uca_meta( $id, 'destacar_home' ),
 	);
 }
 
@@ -545,4 +549,56 @@ function mwm_uca_context_post( string $post_type, $block = null, string $meta_ke
 		$first = get_posts( $args );
 	}
 	return $first ? (int) $first[0] : 0;
+}
+
+/**
+ * Indicadores de impacto (Ajustes → UCA Emprende → Impacto): única fuente para todas las cifras.
+ *
+ * @return array{items: array<int, array{value: string, label: string}>, note: string}
+ */
+function mwm_uca_impact(): array {
+	$items = array();
+	foreach ( array( 1, 2, 3 ) as $i ) {
+		$value = trim( (string) mwm_uca_setting( 'impacto_' . $i . '_valor' ) );
+		$label = trim( (string) mwm_uca_setting( 'impacto_' . $i . '_texto' ) );
+		if ( '' !== $value || '' !== $label ) {
+			$items[] = array(
+				'value' => $value,
+				'label' => $label,
+			);
+		}
+	}
+	return array(
+		'items' => $items,
+		'note'  => (string) mwm_uca_setting( 'impacto_nota' ),
+	);
+}
+
+/**
+ * Estado de inscripción de una actividad: el del metacampo, o «completa» si el cupo está lleno.
+ *
+ * @return string abierta | sin-inscripcion | completa | cerrada
+ */
+function mwm_uca_activity_status( int $id, int $total = 0, int $taken = 0 ): string {
+	$status = (string) mwm_uca_meta( $id, 'inscripcion_estado' );
+	if ( ! in_array( $status, array( 'abierta', 'sin-inscripcion', 'completa', 'cerrada' ), true ) ) {
+		$status = 'abierta';
+	}
+	if ( 'abierta' === $status && $total > 0 && $taken >= $total ) {
+		$status = 'completa';
+	}
+	return $status;
+}
+
+/**
+ * Texto visible del estado de inscripción.
+ */
+function mwm_uca_activity_status_label( string $status ): string {
+	$labels = array(
+		'abierta'         => __( 'Inscripción abierta', 'ucaemprende' ),
+		'sin-inscripcion' => __( 'Entrada libre', 'ucaemprende' ),
+		'completa'        => __( 'Plazas completas', 'ucaemprende' ),
+		'cerrada'         => __( 'Inscripción cerrada', 'ucaemprende' ),
+	);
+	return $labels[ $status ] ?? $labels['abierta'];
 }

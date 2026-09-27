@@ -114,6 +114,26 @@
 .mwm-stories__founder { font-weight: 700; color: var(--mwm-text-body); }
 .mwm-stories__foot .mwm-stories__year { margin-top: 2px; }
 
+/* Formato «proyecto apoyado»: título de apoyo + descripción */
+.mwm-stories__body { display: flex; flex-direction: column; gap: 10px; }
+.mwm-stories__subtitle {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--mwm-primary);
+}
+.is-accent .mwm-stories__subtitle { color: var(--mwm-dark); }
+.mwm-stories__desc {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--mwm-text-body);
+}
+.mwm-stories__card.is-project { border-top: 4px solid var(--mwm-primary); }
+.mwm-stories__card.is-project.is-accent { border-top-color: var(--mwm-accent); }
+.mwm-stories__avatar.has-logo { background: #fff; border: 1px solid var(--mwm-border-subtle); }
+
 /* 4. Hover / focus */
 .mwm-stories__card:hover,
 .mwm-stories__card:focus-within { transform: translateY(-4px); box-shadow: var(--mwm-shadow-lg); }

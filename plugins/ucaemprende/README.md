@@ -108,13 +108,19 @@ JS plano sin dependencias, en IIFE, que busca `[data-mwm-{slug}]`. Accesible (ar
 - WP-CLI de Local (script `wp` del scratchpad de la sesión, o el shell de Local): `wp eval 'echo render_block( parse_blocks( "<!-- wp:mwm/{slug} /-->" )[0] );'`
 - Captura: `node shot.js <url> <out.png> [ancho]` (playwright-core en el scratchpad).
 
-## Inventario de bloques (41)
+## Inventario de bloques (44)
 
 | Categoría | Bloques |
 |---|---|
 | Cabecera y pie | `site-header`, `site-footer` |
-| Secciones | `hero-home`, `hero-interior` (simple/buscador/legal), `hero-split`, `section-header`, `stats`, `feature-grid` (joined/cards/plain/includes), `text-media`, `promo-card`, `cta-band` (azul/oscuro/alt/oscuro-imagen), `pricing-plans`, `gallery-grid`, `milestones`, `team-grid`, `contact-block`, `location-card`, `faq`, `newsletter-band`, `legal-doc` |
-| Listados | `activities-upcoming`, `activities-explorer`, `calls-open`, `programs-list`, `stories`, `startups-grid`, `blog-featured`, `blog-grid`, `related` |
+| Secciones | `hero-home`, `advice-band`, `hero-interior` (simple/buscador/legal), `hero-split`, `section-header`, `stats`, `feature-grid` (joined/cards/plain/includes), `text-media`, `promo-card`, `cta-band` (azul/oscuro/alt/oscuro-imagen), `pricing-plans`, `gallery-grid`, `milestones`, `team-grid`, `contact-block`, `location-card`, `faq`, `newsletter-band`, `legal-doc` |
+| Listados | `activities-upcoming`, `activities-explorer`, `calls-open`, `programs-list`, `stories`, `startups-grid`, `impact`, `news-latest`, `blog-featured`, `blog-grid`, `related` |
 | Fichas | `activity-hero`, `activity-signup`, `program-hero`, `program-sidebar`, `single-layout`, `body-section`, `check-list`, `time-list`, `person-card`, `pill-list`, `article-header`, `post-tags-share` |
 
 Páginas de ejemplo: `wp mwm-uca seed all` (composición en `cli/seed-pages-data.php`).
+
+## Integraciones
+
+- **Boletín**: plugin Newsletter (thenewsletterplugin). El bloque `mwm/newsletter-band` pinta un formulario propio que envía a `/?na=s` (sin JS) o `/?na=ajaxsub` (JS), con `nfid=mwm-uca`; `includes/class-newsletter.php` valida en servidor el email, la casilla de privacidad (`ny`) y un campo trampa.
+- **Cookies**: banner propio (`includes/class-cookies.php`, `assets/cookies.js`). Cookie `mwm_uca_consent`; cualquier `[data-mwm-cookies-open]` reabre el panel; scripts no necesarios vía filtro `mwm_uca_consent_scripts`.
+- **Impacto**: las cifras se editan solo en Ajustes → UCA Emprende → Impacto (`mwm_uca_impact()`).

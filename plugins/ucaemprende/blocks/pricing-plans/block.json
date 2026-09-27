@@ -2,20 +2,19 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "mwm/pricing-plans",
-	"title": "Tarifas / planes",
+	"title": "Condiciones de acceso / planes",
 	"category": "uca-secciones",
 	"icon": "money-alt",
-	"description": "Cabecera + tarjetas de planes con precio, descripción, lista de ventajas, distintivo «El más elegido» y botón (Coworking → Tarifas).",
+	"description": "Cabecera + tarjetas de condiciones (precio, descripción, lista de ventajas, distintivo opcional y botón). Con una sola tarjeta, cabecera y tarjeta van en paralelo (Coworking → «Acceso sin coste»).",
 	"textdomain": "ucaemprende",
+	"keywords": [ "tarifas", "precio", "acceso", "coste", "coworking" ],
 	"attributes": {
-		"eyebrow": { "type": "string", "default": "Tarifas", "control": "text", "label": "Antetítulo" },
-		"title": { "type": "string", "default": "Elige cómo quieres trabajar.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
-		"lead": { "type": "string", "default": "Todas las modalidades incluyen wifi, zonas comunes, café y acceso a la agenda de actividades. Sin permanencia.", "control": "richtext", "label": "Entradilla" },
-		"featuredLabel": { "type": "string", "default": "El más elegido", "control": "text", "label": "Texto del distintivo de plan destacado" },
+		"eyebrow": { "type": "string", "default": "Acceso", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Acceso ==sin coste==.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "El coworking UCA – El Olivillo no tiene coste para las ideas y proyectos vinculados a la Universidad de Cádiz. Solicita tu espacio y el equipo de UCAEmprende te informará de la disponibilidad.", "control": "richtext", "label": "Entradilla" },
+		"featuredLabel": { "type": "string", "default": "", "control": "text", "label": "Texto del distintivo de plan destacado" },
 		"plans": { "type": "array", "default": [
-			{ "name": "Puesto flex", "price": "45 €", "period": "/ mes", "desc": "Acceso a puesto libre en horario de mañana o tarde. Ideal para quien alterna con la universidad.", "features": [ "Puesto no asignado", "Wifi y taquilla de día", "Zonas comunes y café" ], "featured": false, "tone": "muted", "ctaLabel": "Reservar plaza", "ctaUrl": "/contacto/" },
-			{ "name": "Puesto fijo", "price": "85 €", "period": "/ mes", "desc": "Tu mesa reservada de lunes a viernes, con almacenamiento propio y prioridad en salas.", "features": [ "Puesto asignado 24/7", "Taquilla personal", "4 h de sala al mes", "Mentoring semanal" ], "featured": true, "tone": "primary", "ctaLabel": "Reservar plaza", "ctaUrl": "/contacto/" },
-			{ "name": "Equipo", "price": "A medida", "period": "", "desc": "Espacio para equipos de 3 a 6 personas del programa UCA Emprende. Consúltanos disponibilidad.", "features": [ "Zona reservada", "Salas incluidas", "Acompañamiento del programa" ], "featured": false, "tone": "muted", "ctaLabel": "Consultar", "ctaUrl": "/contacto/" }
+			{ "name": "Coworking UCA – El Olivillo", "price": "0 €", "period": "de coste", "desc": "Espacio de trabajo y comunidad en el Centro de Transferencia Empresarial El Olivillo.", "features": [ "16 puestos de uso flexible", "Salas y zonas de encuentro", "Acompañamiento del equipo UCAEmprende" ], "featured": false, "tone": "primary", "ctaLabel": "Solicitar un espacio", "ctaUrl": "/solicitud-espacios/" }
 		], "control": "repeater", "label": "Planes", "item": {
 			"name": { "type": "string", "control": "text", "label": "Nombre" },
 			"price": { "type": "string", "control": "text", "label": "Precio" },

@@ -12,9 +12,9 @@
 		"title": { "type": "string", "default": "Antes de escribir, quizá esto ayude.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
 		"text": { "type": "string", "default": "Y si no encuentras lo que buscas, escríbenos sin problema: para eso está el formulario.", "control": "richtext", "label": "Texto" },
 		"items": { "type": "array", "default": [
-			{ "q": "¿Tengo que ser estudiante de la UCA para participar?", "a": "La mayoría de programas están abiertos a estudiantes, egresados, personal y alumni de la Universidad de Cádiz. Algunas actividades son abiertas a todo el público." },
-			{ "q": "¿Los programas y el asesoramiento tienen coste?", "a": "El asesoramiento y la gran mayoría de actividades son gratuitos para la comunidad UCA. El coworking tiene tarifas reducidas desde 45 € al mes." },
-			{ "q": "¿Cómo pido la primera cita de asesoramiento?", "a": "Rellena el formulario indicando que quieres una primera cita, o escríbenos a emprende@uca.es. Te contestamos con varias franjas disponibles." }
+			{ "q": "¿Tengo que ser estudiante de la UCA para participar?", "a": "Nuestros servicios están dirigidos a estudiantes, egresados y personal de la Universidad de Cádiz. Algunas actividades están abiertas a todo el público: lo indicamos en cada una." },
+			{ "q": "¿Los programas y el asesoramiento tienen coste?", "a": "El asesoramiento es gratuito y el acceso al coworking El Olivillo no tiene coste. En cada actividad indicamos sus condiciones de participación." },
+			{ "q": "¿Cómo pido la primera cita de asesoramiento?", "a": "Rellena el formulario de «Pide cita» en la página de Asesoramiento o escríbenos a ucaemprende@uca.es y te propondremos una cita." }
 		], "control": "repeater", "label": "Preguntas", "item": {
 			"q": { "type": "string", "control": "text", "label": "Pregunta" },
 			"a": { "type": "string", "control": "richtext", "label": "Respuesta" }

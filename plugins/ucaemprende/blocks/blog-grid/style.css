@@ -69,8 +69,20 @@
 }
 .mwm-blog-card__media img,
 .mwm-blog-card__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mwm-blog-card.is-square .mwm-blog-card__media { aspect-ratio: 1 / 1; }
 .mwm-blog-card__body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .mwm-blog-card__cat { align-self: flex-start; }
+/* Etiqueta de tipo (búsqueda): Actividad · fecha, Programa, Página */
+.mwm-blog-card__type { align-self: flex-start; }
+/* Sin imagen destacada: fondo claro de marca con la cuadrícula de los heros (no un bloque oscuro) */
+.mwm-blog-card__media.is-empty {
+	background-color: var(--mwm-brand-tint);
+	background-image:
+		linear-gradient(to right, rgba(0, 88, 119, 0.08) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(0, 88, 119, 0.08) 1px, transparent 1px);
+	background-size: 32px 32px;
+}
+.mwm-blog-card.is-type-actividad .mwm-blog-card__media.is-empty { background-color: var(--mwm-accent-tint); }
 .mwm-blog-card__title {
 	font-size: 20px;
 	line-height: 1.3;

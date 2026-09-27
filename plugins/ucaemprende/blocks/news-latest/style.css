@@ -1,0 +1,33 @@
+/* ========== NOTICIAS Y OPORTUNIDADES (tarjeta en blocks/blog-grid/style.css) ========== */
+
+/* 1. Wrapper */
+.mwm-news-latest { font-family: var(--mwm-font); }
+
+/* 2. Rejilla */
+.mwm-news-latest__grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+.mwm-news-latest__grid > li { margin: 0; display: flex; }
+.mwm-news-latest__grid > li > .mwm-blog-card { flex: 1; }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-news-latest__grid { gap: 16px; }
+	.mwm-news-latest .mwm-blog-card__body { padding: 20px; }
+	.mwm-news-latest .mwm-blog-card__title { font-size: 18px; }
+}
+
+@media (max-width: 760px) {
+	.mwm-news-latest__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+	/* En móvil, tarjeta horizontal: miniatura cuadrada a la izquierda */
+	.mwm-news-latest .mwm-blog-card { flex-direction: row; align-items: flex-start; }
+	.mwm-news-latest .mwm-blog-card__media { flex: 0 0 104px; width: 104px; margin: 16px 0 16px 16px; border-radius: var(--mwm-radius-md); }
+	.mwm-news-latest .mwm-blog-card__body { padding: 16px; gap: 6px; min-width: 0; }
+	.mwm-news-latest .mwm-blog-card__title { font-size: 17px; }
+	.mwm-news-latest .mwm-blog-card__foot { padding-top: 4px; }
+}

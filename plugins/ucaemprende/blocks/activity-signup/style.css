@@ -55,6 +55,26 @@
 
 /* Acciones */
 .mwm-activity-signup .mwm-btn--block { width: 100%; }
+/* Estado sin inscripción posible (texto, no clicable) */
+.mwm-activity-signup__state {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 14px 20px;
+	border-radius: var(--mwm-radius-md);
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: center;
+	background: var(--mwm-bg-muted);
+	color: var(--mwm-text-secondary);
+	cursor: default;
+}
+.mwm-activity-signup__state.is-sin-inscripcion { background: var(--mwm-brand-tint); color: var(--mwm-primary); }
 .mwm-activity-signup__share {
 	width: 100%;
 	margin-top: 10px;

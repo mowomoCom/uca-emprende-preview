@@ -37,6 +37,7 @@
 	background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.65) 100%);
 	pointer-events: none;
 }
+.mwm-promo-card__media:not(.has-figure) .mwm-promo-card__shade { display: none; }
 .mwm-promo-card__pill {
 	position: absolute;
 	top: 32px;
@@ -108,34 +109,42 @@
 .mwm-promo-card__text b { color: var(--mwm-text); }
 .mwm-promo-card__text a { color: var(--mwm-primary); }
 
-.mwm-promo-card__facts {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 16px;
-	margin: 12px 0 20px;
+/* Atributos: chips con icono */
+.mwm-promo-card__features {
+	list-style: none;
+	margin: 4px 0 8px;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
 }
-.mwm-promo-card__fact {
-	padding: 14px 18px;
+.mwm-promo-card__feature {
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 16px 8px 8px;
+	border-radius: var(--mwm-radius-full);
 	background: var(--mwm-bg-alt);
-	border-radius: var(--mwm-radius-md);
 	border: 1px solid var(--mwm-border-subtle);
-}
-.mwm-promo-card__fact dt {
-	font-size: 11px;
+	font-size: 15px;
 	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--mwm-text-secondary);
-	line-height: 1.5;
-}
-.mwm-promo-card__fact dd {
-	margin: 4px 0 0;
-	font-size: 17px;
-	font-weight: 900;
+	line-height: 1.3;
 	color: var(--mwm-text);
-	letter-spacing: -0.01em;
-	line-height: 1.5;
 }
+.mwm-promo-card__feature-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: var(--mwm-radius-full);
+	background: var(--mwm-brand-tint);
+	color: var(--mwm-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+.mwm-promo-card__feature:first-child .mwm-promo-card__feature-icon { background: var(--mwm-accent-tint); color: var(--mwm-accent); }
+.mwm-promo-card__cta { margin-top: 8px; }
 
 /* 5. Responsive */
 @media (max-width: 1080px) {

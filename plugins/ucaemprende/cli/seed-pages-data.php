@@ -15,53 +15,94 @@ $b = 'mwm_uca_seed_block';
 $mwm_items = static function ( array $rows ): array {
 	return array_map(
 		static function ( $r ) {
-			return array( 'icon' => $r[0], 'title' => $r[1], 'desc' => $r[2], 'number' => $r[3] ?? '' );
+			$item = array( 'icon' => $r[0], 'title' => $r[1], 'desc' => $r[2], 'number' => $r[3] ?? '' );
+			if ( ! empty( $r[4] ) ) {
+				$item['url'] = $r[4]; // Tarjeta enlazada (feature-grid).
+			}
+			return $item;
 		},
 		$rows
 	);
 };
 
+// Datos de contacto de Ajustes → UCA Emprende (para las bandas que los muestran como texto).
+$mwm_contact_address = trim( mwm_uca_setting( 'direccion' ) . ' · ' . mwm_uca_setting( 'cp_ciudad' ), ' ·' );
+$mwm_contact_line    = trim( mwm_uca_setting( 'email' ) . ' · ' . mwm_uca_setting( 'telefono' ), ' ·' );
+
 return array(
 	'inicio'      => array(
 		'title'   => 'Inicio',
-		'content' => $b( 'hero-home' ) . $b( 'activities-upcoming' ) . $b( 'promo-card' ) . $b( 'stories' ),
+		'content' => $b( 'hero-home' ) . $b( 'activities-upcoming' ) . $b( 'newsletter-band', array( 'anchor' => 'newsletter' ) ) . $b( 'advice-band' ) . $b( 'promo-card' ) . $b( 'impact' ) . $b( 'news-latest' ),
 	),
-	'sobre'       => array(
-		'title'   => 'Sobre UCA Emprende',
+	'ucaemprende' => array(
+		'title'   => 'UCAEmprende',
 		'content' => $b(
 			'hero-interior',
 			array(
 				'eyebrow' => 'Quiénes somos',
-				'title'   => 'Cuatro décadas poniendo el emprendimiento en el ==centro== de la UCA.',
-				'lead'    => 'Somos la Cátedra de Emprendedores de la Fundación Universidad de Cádiz. Desde 1981 acompañamos a estudiantes, docentes y alumni que quieren convertir una idea en una empresa real.',
+				'title'   => 'Apoyo al emprendimiento en la ==Universidad de Cádiz==.',
+				'lead'    => 'UCAEmprende es el Servicio de Apoyo al Emprendimiento de la Universidad de Cádiz. Desde 2009 acompañamos a estudiantes, egresados y personal de la UCA que quieren explorar una idea, desarrollar un proyecto o poner en marcha una iniciativa emprendedora.',
+				'ctaLabel'  => 'Pide cita',
+				'ctaUrl'    => '/asesoramiento/#pide-cita',
+				'cta2Label' => 'Qué hacemos',
+				'cta2Url'   => '/apoyo/',
 			)
-		) . $b( 'text-media' ) . $b(
+		) . $b(
+			'text-media',
+			array(
+				'eyebrow'   => 'Qué hacemos',
+				'title'     => 'Asesoramiento, actividades y espacios para emprender.',
+				'body'      => 'Ofrecemos <strong>asesoramiento personalizado</strong> para explorar una idea o dar el siguiente paso con un proyecto, un programa de <strong>actividades</strong> para aprender y conectar con otras personas emprendedoras, y <strong>espacios de trabajo</strong> en el Centro de Transferencia Empresarial El Olivillo, en Cádiz.<br><br>Nuestros servicios están dirigidos a estudiantes, egresados y personal de la Universidad de Cádiz.',
+				'imageAlt'  => 'Personas trabajando en un proyecto emprendedor',
+				'showStats' => false,
+			)
+		) . $b( 'impact', array( 'background' => 'white' ) ) . $b(
 			'feature-grid',
 			array(
 				'variant'     => 'plain',
 				'columns'     => 4,
 				'showNumbers' => false,
+				'background'  => 'alt',
 				'eyebrow'     => 'Cómo trabajamos',
-				'title'       => 'Cuatro principios que no negociamos.',
+				'title'       => 'Un acompañamiento cercano y adaptado a cada proyecto.',
 				'items'       => $mwm_items(
 					array(
-						array( 'users', 'Cercanía', 'Acompañamos de tú a tú, sin burocracia. La primera cita siempre es un café, no un formulario.' ),
-						array( 'target', 'Rigor', 'Método antes que humo. Validar, medir y decidir con datos, no con corazonadas.' ),
-						array( 'home', 'Comunidad', 'Nadie emprende solo. La red alumni y El Olivillo son el motor de todo lo que hacemos.' ),
-						array( 'sparkles', 'Impacto', 'Proyectos que crean empleo y transforman el tejido productivo de la bahía de Cádiz.' ),
+						array( 'users', 'Cercanía', 'Atención personalizada, adaptada al momento en que se encuentra cada idea o proyecto.' ),
+						array( 'target', 'Método', 'Herramientas para validar ideas, ordenar prioridades y tomar decisiones con información.' ),
+						array( 'home', 'Comunidad', 'Actividades y espacios para conectar con otras personas emprendedoras de la UCA.' ),
+						array( 'sparkles', 'Impacto', 'Del conocimiento universitario a proyectos e iniciativas con recorrido real.' ),
 					)
 				),
 			)
-		) . $b( 'milestones' ) . $b( 'team-grid' ) . $b(
+		) . $b(
+			'feature-grid',
+			array(
+				'variant'     => 'cards',
+				'columns'     => 3,
+				'showNumbers' => false,
+				'eyebrow'     => 'Conoce UCAEmprende',
+				'title'       => 'Todo sobre el servicio.',
+				'items'       => $mwm_items(
+					array(
+						array( 'lightbulb', 'Qué hacemos', 'Servicios de apoyo al emprendimiento de la Universidad de Cádiz.', '', '/apoyo/' ),
+						array( 'users', 'Equipo', 'Las personas que forman UCAEmprende y cómo contactar con ellas.', '', '/equipo/' ),
+						array( 'trendingUp', 'Proyectos apoyados', 'Iniciativas vinculadas a UCAEmprende y alojadas en El Olivillo.', '', '/alojados-uca-emprende/' ),
+						array( 'book', 'Impacto y memorias', 'Memorias de actividad y datos de impacto del servicio.', '', '/memoria-actividades-ucaemprende/' ),
+						array( 'globe', 'Noticias', 'Novedades, convocatorias y oportunidades para emprender.', '', '/blog/' ),
+						array( 'mail', 'Contacto', 'Dónde estamos y cómo hablar con el equipo.', '', '/contacto/' ),
+					)
+				),
+			)
+		) . $b(
 			'cta-band',
 			array(
 				'variant'   => 'oscuro',
 				'title'     => '¿Tienes una idea? Hablemos.',
-				'text'      => 'La primera cita es gratuita y sin compromiso. Te ayudamos a decidir el siguiente paso.',
-				'cta1Label' => 'Contactar',
-				'cta1Url'   => '/contacto/',
-				'cta2Label' => 'Ver programas',
-				'cta2Url'   => '/programas/',
+				'text'      => 'Pide cita con el equipo de UCAEmprende y te ayudamos a decidir el siguiente paso.',
+				'cta1Label' => 'Pide cita',
+				'cta1Url'   => '/asesoramiento/#pide-cita',
+				'cta2Label' => 'Contacto',
+				'cta2Url'   => '/contacto/',
 			)
 		),
 	),
@@ -92,19 +133,49 @@ return array(
 			)
 		),
 	),
-	'coworking'   => array(
-		'title'   => 'Coworking El Olivillo',
-		'content' => $b( 'hero-split', array( 'breadcrumbLabel' => 'Coworking' ) ) . $b(
-			'stats',
+	'olivillo'    => array(
+		'title'   => 'Coworking UCA – El Olivillo',
+		// Retirado por indicación del cliente: tarifas 85/45 €, «80+ emprendedores», «mentoring semanal»,
+		// «Reservar visita», cifra de 600 m² (no verificada), horario y dirección antiguos.
+		'content' => $b(
+			'hero-split',
 			array(
-				'items' => array(
-					array( 'value' => '600', 'suffix' => 'm²', 'label' => 'de espacio de trabajo' ),
-					array( 'value' => '80', 'suffix' => '+', 'label' => 'emprendedores en la comunidad' ),
-					array( 'value' => '2', 'suffix' => '', 'label' => 'salas de reuniones reservables' ),
-					array( 'value' => '45', 'suffix' => '€', 'label' => 'cuota flexible al mes' ),
+				'breadcrumbLabel' => 'Coworking UCA – El Olivillo',
+				'eyebrow'         => 'Espacios para emprender',
+				'title'           => 'Coworking UCA – ==El Olivillo==',
+				'lead'            => 'Un espacio de trabajo y comunidad en el centro de Cádiz para impulsar ideas y proyectos vinculados a la Universidad de Cádiz. Dispone de puestos de trabajo de uso flexible, salas y zonas de encuentro, con el acompañamiento del equipo UCAEmprende.',
+				'cta1Label'       => 'Solicitar un espacio',
+				'cta1Url'         => '/solicitud-espacios/',
+				'cta2Label'       => 'Pide cita',
+				'cta2Url'         => '/asesoramiento/#pide-cita',
+				'imageAlt'        => 'Coworking UCA – El Olivillo',
+				'showStat'        => false,
+				'statValue'       => '',
+				'statSuffix'      => '',
+				'statLabel'       => '',
+			)
+		) . $b(
+			'pricing-plans',
+			array(
+				'eyebrow'       => 'Acceso',
+				'title'         => 'Acceso ==sin coste==.',
+				'lead'          => 'El uso del coworking tiene un coste de <strong>0 €</strong> para las ideas y proyectos vinculados a la Universidad de Cádiz. Solicita tu espacio y el equipo de UCAEmprende te informará de la disponibilidad.',
+				'featuredLabel' => '',
+				'plans'         => array(
+					array(
+						'name'     => 'Coworking UCA – El Olivillo',
+						'price'    => '0 €',
+						'period'   => 'de coste',
+						'desc'     => 'Espacio de trabajo y comunidad en el Centro de Transferencia Empresarial El Olivillo.',
+						'features' => array( '16 puestos de uso flexible', 'Salas y zonas de encuentro', 'Acompañamiento del equipo UCAEmprende' ),
+						'featured' => false,
+						'tone'     => 'primary',
+						'ctaLabel' => 'Solicitar un espacio',
+						'ctaUrl'   => '/solicitud-espacios/',
+					),
 				),
 			)
-		) . $b( 'pricing-plans' ) . $b(
+		) . $b(
 			'feature-grid',
 			array(
 				'variant'     => 'cards',
@@ -112,35 +183,49 @@ return array(
 				'showNumbers' => false,
 				'background'  => 'alt',
 				'eyebrow'     => 'Qué encontrarás',
-				'title'       => 'Todo lo que necesitas para arrancar.',
+				'title'       => 'Un lugar para avanzar con tu proyecto.',
 				'items'       => $mwm_items(
 					array(
-						array( 'briefcase', 'Puestos fijos y flex', 'Mesas amplias con monitor opcional y sillas ergonómicas.' ),
-						array( 'users', 'Dos salas de reuniones', 'Reservables desde la comunidad, con pantalla y videollamada.' ),
-						array( 'lightbulb', 'Zona maker', 'Espacio de prototipado para dar forma a tus primeras ideas.' ),
-						array( 'award', 'Mentoring semanal', 'Sesiones con mentores especializados por sector.' ),
-						array( 'sparkles', 'Eventos y networking', 'Agenda propia de talleres, demo days y encuentros.' ),
-						array( 'mapPin', 'Casco histórico', 'A dos minutos de la playa de la Caleta, en el centro de Cádiz.' ),
+						array( 'briefcase', 'Puestos de uso flexible', '16 puestos de trabajo para desarrollar tu idea o tu proyecto.' ),
+						array( 'users', 'Salas y zonas de encuentro', 'Espacios para reunirte, trabajar en equipo y compartir con otras personas emprendedoras.' ),
+						array( 'lightbulb', 'Acompañamiento UCAEmprende', 'El equipo de UCAEmprende te orienta y te acerca al asesoramiento del servicio.', '', '/asesoramiento/' ),
+						array( 'calendar', 'Actividades', 'Cursos, talleres y encuentros para aprender y conectar.', '', '/actividades/' ),
+						array( 'trendingUp', 'Iniciativas alojadas', 'Conoce los proyectos que trabajan hoy en El Olivillo.', '', '/alojados-uca-emprende/' ),
+						array( 'mapPin', 'En el centro de Cádiz', 'Centro de Transferencia Empresarial El Olivillo · Avenida Duque de Nájera, 14.' ),
 					)
 				),
 			)
-		) . $b( 'gallery-grid' ) . $b(
+		) . $b(
+			'gallery-grid',
+			array(
+				'eyebrow' => 'El espacio',
+				'title'   => 'Un vistazo a El Olivillo',
+				'items'   => array(
+					array( 'image' => null, 'alt' => 'Puestos de trabajo del coworking El Olivillo', 'span' => '4x1', 'fallback' => 'img/defaults/olivillo.jpg' ),
+					array( 'image' => null, 'alt' => 'Centro de Transferencia Empresarial El Olivillo, en Cádiz', 'span' => '2x1', 'fallback' => 'img/defaults/olivillo-fachada.jpg' ),
+					array( 'image' => null, 'alt' => 'Reunión de trabajo en una sala de El Olivillo', 'span' => '2x1', 'fallback' => 'img/defaults/mentores.jpg' ),
+				),
+			)
+		) . $b(
 			'cta-band',
 			array(
 				'variant'     => 'oscuro-imagen',
-				'eyebrow'     => 'Ven a conocerlo',
-				'title'       => 'Pásate por El Olivillo.',
-				'text'        => 'Reserva una visita guiada y te enseñamos el espacio, las salas y cómo funciona la comunidad. Sin compromiso.',
-				'rows'        => array(
-					array( 'icon' => 'mapPin', 'label' => '', 'value' => 'Calle del Olivillo, 2 · 11002 Cádiz' ),
-					array( 'icon' => 'clock', 'label' => '', 'value' => 'Lunes a viernes · 9:00 a 21:00' ),
-					array( 'icon' => 'send', 'label' => '', 'value' => 'emprende@uca.es · 956 015 898' ),
+				'eyebrow'     => 'Espacios para emprender',
+				'title'       => '¿Quieres trabajar en El Olivillo?',
+				'text'        => 'Cuéntanos tu proyecto y solicita un puesto en el coworking. Te informaremos de la disponibilidad y de cómo funciona el espacio.',
+				'rows'        => array_values(
+					array_filter(
+						array(
+							'' !== $mwm_contact_address ? array( 'icon' => 'mapPin', 'label' => '', 'value' => $mwm_contact_address ) : null,
+							'' !== $mwm_contact_line ? array( 'icon' => 'send', 'label' => '', 'value' => $mwm_contact_line ) : null,
+						)
+					)
 				),
-				'cta1Label'   => 'Reservar visita',
-				'cta1Url'     => '/contacto/',
+				'cta1Label'   => 'Solicitar un espacio',
+				'cta1Url'     => '/solicitud-espacios/',
 				'cta1Variant' => 'primary',
-				'cta2Label'   => 'Ver actividades',
-				'cta2Url'     => '/actividades/',
+				'cta2Label'   => 'Ver otros espacios',
+				'cta2Url'     => '/espacios-para-emprender/',
 				'cta2Variant' => 'white',
 			)
 		),
@@ -150,35 +235,35 @@ return array(
 		'content' => $b( 'hero-interior' ) . $b( 'feature-grid', array( 'spacing' => 'flush' ) ) . $b( 'programs-list' ) . $b( 'cta-band' ),
 	),
 	'blog'        => array(
-		'title'   => 'Blog',
+		'title'   => 'Noticias',
 		'content' => $b(
 			'hero-interior',
 			array(
-				'eyebrow' => 'Blog UCA Emprende',
-				'title'   => 'Ideas, guías y ==aprendizajes==.',
-				'lead'    => 'Todo lo que aprendemos acompañando a emprendedores, en artículos cortos y prácticos. Sin postureo.',
+				'eyebrow' => 'Noticias UCAEmprende',
+				'title'   => 'Noticias y ==oportunidades==.',
+				'lead'    => 'Conoce las últimas novedades, convocatorias, programas y oportunidades relacionadas con el emprendimiento en la Universidad de Cádiz.',
 			)
-		) . $b( 'blog-featured' ) . $b( 'blog-grid' ) . $b( 'newsletter-band' ),
+		) . $b( 'blog-featured', array( 'linkLabel' => 'Leer noticia' ) ) . $b( 'blog-grid' ) . $b( 'newsletter-band' ),
 	),
-	'startups'    => array(
-		'title'   => 'Startups',
+	'alojados-uca-emprende' => array(
+		'title'   => 'Proyectos apoyados',
 		'content' => $b(
 			'hero-interior',
 			array(
-				'eyebrow' => 'Casos de éxito',
-				'title'   => 'Empezaron *como tú*.',
-				'lead'    => 'Startups que nacieron en las aulas de la UCA, crecieron en El Olivillo y hoy compiten en su mercado. Todas siguen en la red alumni.',
+				'eyebrow' => 'Proyectos apoyados · Iniciativas alojadas',
+				'title'   => 'Del conocimiento a ==soluciones reales==.',
+				'lead'    => 'Conoce algunas de las iniciativas vinculadas a UCAEmprende que transforman el conocimiento, la experiencia y la tecnología en soluciones reales. Muchas de ellas trabajan hoy en el coworking UCA – El Olivillo.',
 			)
-		) . $b( 'startups-grid', array( 'eyebrow' => '', 'title' => '', 'lead' => '' ) ) . $b(
+		) . $b( 'startups-grid', array( 'eyebrow' => '', 'title' => '', 'lead' => '', 'allLabel' => 'Todos', 'emptyText' => 'Todavía no hay proyectos en este sector.' ) ) . $b(
 			'cta-band',
 			array(
 				'variant'   => 'azul',
-				'title'     => '¿Serás la próxima historia?',
-				'text'      => 'Cuéntanos tu idea en una primera cita gratuita y te orientamos hacia el programa que encaja contigo.',
-				'cta1Label' => 'Pedir cita',
-				'cta1Url'   => '/contacto/',
-				'cta2Label' => 'Ver programas',
-				'cta2Url'   => '/programas/',
+				'title'     => '¿Tienes un proyecto?',
+				'text'      => 'Pide cita con el equipo de UCAEmprende o solicita un espacio en el coworking UCA – El Olivillo.',
+				'cta1Label' => 'Pide cita',
+				'cta1Url'   => '/asesoramiento/#pide-cita',
+				'cta2Label' => 'Solicitar un espacio',
+				'cta2Url'   => '/solicitud-espacios/',
 			)
 		),
 	),
@@ -193,4 +278,96 @@ return array(
 			)
 		) . $b( 'contact-block' ) . $b( 'location-card' ) . $b( 'faq' ),
 	),
+	'asesoramiento'           => array(
+		'title'   => 'Asesoramiento',
+		'content' => $b(
+			'hero-interior',
+			array(
+				'eyebrow'   => 'Asesoramiento UCAEmprende',
+				'title'     => 'Te ayudamos a avanzar con tu ==proyecto==.',
+				'lead'      => '¿Tienes una idea, estás desarrollando un proyecto o necesitas orientación para dar el siguiente paso? El equipo de UCAEmprende ofrece asesoramiento personalizado a estudiantes, egresados y personal de la Universidad de Cádiz.',
+				'ctaLabel'  => 'Pide cita',
+				'ctaUrl'    => '#pide-cita',
+			)
+		) . $b(
+			'advice-band',
+			array(
+				'eyebrow'     => 'Cómo trabajamos',
+				'title'       => 'Un acompañamiento personalizado, paso a paso.',
+				'text'        => 'Da igual en qué punto esté tu idea: pide cita, cuéntanos tu proyecto y te orientamos sobre el siguiente paso, las actividades que te pueden ayudar y los recursos de la Universidad de Cádiz a tu alcance.',
+				'buttonLabel' => '',
+			)
+		) . $b(
+			'contact-block',
+			array(
+				'anchor'    => 'pide-cita',
+				'formTitle' => 'Pide cita',
+				'formId'    => (string) get_option( 'mwm_uca_pide_cita_form', '' ),
+				'padTop'    => true,
+				// Sin horarios ni plazos de respuesta hasta que el cliente los confirme.
+				'cards'     => array(
+					array( 'type' => 'address', 'icon' => 'mapPin', 'label' => 'Dónde estamos', 'value' => '', 'sub' => '' ),
+					array( 'type' => 'email', 'icon' => 'mail', 'label' => 'Escríbenos', 'value' => '', 'sub' => '' ),
+					array( 'type' => 'phone', 'icon' => 'phone', 'label' => 'Llámanos', 'value' => '', 'sub' => '' ),
+				),
+			)
+		),
+	),
+	'espacios-para-emprender' => array(
+		'title'   => 'Espacios para emprender',
+		'content' => $b(
+			'hero-interior',
+			array(
+				'eyebrow' => 'Espacios para emprender',
+				'title'   => 'Un lugar para trabajar tu ==proyecto==.',
+				'lead'    => 'Coworking, despachos de incubación y comunidad en el Centro de Transferencia Empresarial El Olivillo, en el centro de Cádiz, para ideas y proyectos vinculados a la Universidad de Cádiz.',
+				'ctaLabel'  => 'Solicitar un espacio',
+				'ctaUrl'    => '/solicitud-espacios/',
+			)
+		) . $b(
+			'feature-grid',
+			array(
+				'variant'     => 'cards',
+				'columns'     => 2,
+				'showNumbers' => false,
+				'spacing'     => 'flush',
+				'items'       => array(
+					array( 'icon' => 'users', 'title' => 'Coworking UCA — El Olivillo', 'desc' => '16 puestos de trabajo de uso flexible, salas y zonas de encuentro, con un coste de 0 €.', 'url' => '/olivillo/' ),
+					array( 'icon' => 'briefcase', 'title' => 'Incubación de empresas', 'desc' => 'Despachos en el edificio El Olivillo para iniciativas empresariales vinculadas a la Universidad de Cádiz.', 'url' => '/despachos-de-incubacion-de-empresas-en-el-edificio-el-olivillo/' ),
+					array( 'icon' => 'send', 'title' => 'Solicitar un espacio', 'desc' => 'Cuéntanos tu proyecto y solicita un puesto en el coworking o un despacho.', 'url' => '/solicitud-espacios/' ),
+					array( 'icon' => 'lightbulb', 'title' => 'Iniciativas alojadas', 'desc' => 'Conoce los proyectos que trabajan hoy en El Olivillo.', 'url' => '/alojados-uca-emprende/' ),
+				),
+			)
+		) . $b(
+			'cta-band',
+			array(
+				'variant'     => 'alt',
+				'eyebrow'     => 'Asesoramiento UCAEmprende',
+				'title'       => '¿No sabes qué espacio encaja con tu proyecto?',
+				'text'        => 'Pide cita con el equipo de UCAEmprende y te orientamos.',
+				'cta1Label'   => 'Pide cita',
+				'cta1Url'     => '/asesoramiento/#pide-cita',
+				'cta1Variant' => 'primary',
+				'cta2Label'   => 'Contacto',
+				'cta2Url'     => '/contacto/',
+				'cta2Variant' => 'outline',
+			)
+		),
+	),
+) + array_map(
+	// Páginas que ya existen en producción: aquí solo evitan 404 en local (el seed no las toca si existen).
+	static function ( $title ) use ( $b ) {
+		return array(
+			'title'   => $title,
+			'content' => $b( 'hero-interior', array( 'eyebrow' => 'UCAEmprende', 'title' => $title, 'lead' => 'Contenido pendiente de migrar desde la web actual de UCAEmprende.' ) ),
+		);
+	},
+	array(
+		'apoyo'                                                          => 'Qué hacemos',
+		'equipo'                                                         => 'Equipo',
+		'memoria-actividades-ucaemprende'                                => 'Impacto y memorias',
+		'despachos-de-incubacion-de-empresas-en-el-edificio-el-olivillo' => 'Incubación de empresas',
+		'solicitud-espacios'                                             => 'Solicitar un espacio',
+		'consentimiento-informado-boletin-electronico'                   => 'Información sobre protección de datos del boletín electrónico',
+	)
 );

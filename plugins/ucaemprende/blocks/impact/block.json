@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/impact",
+	"title": "Impacto y proyectos apoyados",
+	"category": "uca-dinamicos",
+	"icon": "chart-bar",
+	"description": "Impacto UCAEmprende: tres indicadores (se editan en Ajustes → UCA Emprende → Impacto) con su nota, texto destacado y tres proyectos apoyados (los marcados «Mostrar en la home» en Proyectos apoyados).",
+	"keywords": [ "impacto", "cifras", "proyectos", "casos de éxito" ],
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Impacto UCAEmprende", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Impulsamos ideas y proyectos desde 2009", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "El impacto de UCAEmprende se construye a través de las personas que participan en nuestras actividades, reciben asesoramiento y desarrollan sus proyectos con el apoyo de la Universidad de Cádiz.", "control": "textarea", "label": "Texto de apoyo", "help": "Las tres cifras y su nota no se editan aquí: están en Ajustes → UCA Emprende → Impacto, para cambiarlas en un solo sitio." },
+		"projectsTitle": { "type": "string", "default": "Del conocimiento a soluciones reales", "control": "text", "label": "Texto destacado", "panel": "Proyectos apoyados" },
+		"projectsText": { "type": "string", "default": "Conoce algunas de las iniciativas vinculadas a UCAEmprende que transforman el conocimiento, la experiencia y la tecnología en soluciones reales.", "control": "textarea", "label": "Texto de apoyo", "panel": "Proyectos apoyados", "help": "Se muestran 3 proyectos: los marcados «Mostrar en la home» (menú Proyectos apoyados) o, si no hay, los más recientes." },
+		"buttonLabel": { "type": "string", "default": "Conoce más proyectos apoyados", "control": "text", "label": "Botón · texto", "panel": "Proyectos apoyados" },
+		"buttonUrl": { "type": "string", "default": "/alojados-uca-emprende/", "control": "url", "label": "Botón · enlace", "panel": "Proyectos apoyados" },
+		"background": { "type": "string", "default": "alt", "control": "select", "label": "Fondo", "options": [ { "value": "alt", "label": "Gris claro" }, { "value": "white", "label": "Blanco" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": [ "mwm-stories-style", "file:./style.css" ]
+}

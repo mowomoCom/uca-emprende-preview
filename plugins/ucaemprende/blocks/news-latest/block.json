@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/news-latest",
+	"title": "Noticias y oportunidades",
+	"category": "uca-dinamicos",
+	"icon": "megaphone",
+	"description": "Las últimas noticias del blog (imagen cuadrada y título enlazado) con botón a todas las noticias.",
+	"keywords": [ "noticias", "blog", "actualidad", "oportunidades" ],
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "", "control": "text", "label": "Antetítulo", "help": "Opcional." },
+		"title": { "type": "string", "default": "Noticias y oportunidades", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"lead": { "type": "string", "default": "Conoce las últimas novedades, convocatorias, programas y oportunidades relacionadas con el emprendimiento en la Universidad de Cádiz.", "control": "textarea", "label": "Texto de apoyo" },
+		"buttonLabel": { "type": "string", "default": "Ver todas las noticias", "control": "text", "label": "Botón · texto" },
+		"buttonUrl": { "type": "string", "default": "/blog/", "control": "url", "label": "Botón · enlace" },
+		"count": { "type": "string", "default": "3", "control": "select", "label": "Número de noticias", "options": [ { "value": "3", "label": "3" }, { "value": "6", "label": "6" } ], "panel": "Listado", "help": "Las más recientes." },
+		"category": { "type": "string", "default": "", "control": "text", "label": "Solo de la categoría (slug)", "help": "Vacío = todas las categorías.", "panel": "Listado" },
+		"showExcerpt": { "type": "boolean", "default": false, "control": "toggle", "label": "Mostrar entradilla", "panel": "Listado" },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": [ "mwm-blog-grid-style", "file:./style.css" ]
+}

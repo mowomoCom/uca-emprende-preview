@@ -11,7 +11,7 @@
 		"label": { "type": "string", "default": "Coworking El Olivillo", "control": "text", "label": "Antetítulo de la tarjeta" },
 		"address": { "type": "string", "default": "", "control": "text", "label": "Dirección", "help": "Vacío = dirección de Ajustes → UCA Emprende." },
 		"sub": { "type": "string", "default": "11002 Cádiz · Casco histórico", "control": "text", "label": "Texto bajo la dirección" },
-		"showHours": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar horario" },
+		"showHours": { "type": "boolean", "default": false, "control": "toggle", "label": "Mostrar horario" },
 		"hours": { "type": "string", "default": "", "control": "text", "label": "Horario", "help": "Vacío = horario de Ajustes → UCA Emprende.", "showIf": { "showHours": true } },
 		"showLink": { "type": "boolean", "default": true, "control": "toggle", "label": "Mostrar enlace «Cómo llegar»" },
 		"linkLabel": { "type": "string", "default": "Cómo llegar", "control": "text", "label": "Texto del enlace", "showIf": { "showLink": true } },

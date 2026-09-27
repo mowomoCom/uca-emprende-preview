@@ -59,6 +59,20 @@ class Meta_Schema {
 					'plazas_total'     => array( 'type' => 'integer', 'control' => 'number', 'label' => __( 'Plazas totales (0 = sin límite)', 'ucaemprende' ) ),
 					'plazas_ocupadas'  => array( 'type' => 'integer', 'control' => 'number', 'label' => __( 'Plazas ocupadas', 'ucaemprende' ) ),
 					'plazas_texto'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Texto de plazas si no hay cupo (p. ej. Entrada libre)', 'ucaemprende' ) ),
+					'inscripcion_estado' => array(
+						'type'    => 'string',
+						'control' => 'select',
+						'label'   => __( 'Estado de inscripción', 'ucaemprende' ),
+						'help'    => __( 'Cerrada o completa: la actividad no aparece en la home. Con plazas totales y todas ocupadas se considera completa automáticamente.', 'ucaemprende' ),
+						'default' => 'abierta',
+						'options' => array(
+							array( 'value' => 'abierta', 'label' => 'Inscripción abierta' ),
+							array( 'value' => 'sin-inscripcion', 'label' => 'Entrada libre (sin inscripción)' ),
+							array( 'value' => 'completa', 'label' => 'Plazas completas' ),
+							array( 'value' => 'cerrada', 'label' => 'Inscripción cerrada' ),
+						),
+					),
+					'destacar_home'    => array( 'type' => 'boolean', 'control' => 'toggle', 'label' => __( 'Fijar en la home (aparece siempre entre las próximas)', 'ucaemprende' ) ),
 					'destacada'        => array( 'type' => 'boolean', 'control' => 'toggle', 'label' => __( 'Actividad destacada', 'ucaemprende' ) ),
 					'inscripcion_url'  => array( 'type' => 'string', 'control' => 'url', 'label' => __( 'URL de inscripción', 'ucaemprende' ) ),
 					'inscripcion_nota' => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Nota bajo el botón', 'ucaemprende' ), 'default' => 'Recibirás la confirmación y el acceso por correo electrónico.' ),
@@ -153,8 +167,11 @@ class Meta_Schema {
 				),
 			),
 			'startup'      => array(
-				'panel'  => __( 'Datos de la startup', 'ucaemprende' ),
+				'panel'  => __( 'Datos del proyecto', 'ucaemprende' ),
 				'fields' => array(
+					'subtitulo'      => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Título de apoyo (p. ej. Ingeniería y fabricación digital)', 'ucaemprende' ) ),
+					'descripcion'    => array( 'type' => 'string', 'control' => 'textarea', 'label' => __( 'Descripción', 'ucaemprende' ) ),
+					'destacado_home' => array( 'type' => 'boolean', 'control' => 'toggle', 'label' => __( 'Mostrar en la home (bloque Impacto)', 'ucaemprende' ) ),
 					'subsector'      => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Subsector (se muestra tras el sector: «HealthTech · Rendimiento»)', 'ucaemprende' ) ),
 					'fundadores'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Fundadores', 'ucaemprende' ) ),
 					'generacion'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Generación (p. ej. Generación 2023)', 'ucaemprende' ) ),

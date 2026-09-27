@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mwm/advice-band",
+	"title": "Asesoramiento (banda)",
+	"category": "uca-secciones",
+	"icon": "groups",
+	"description": "Banda a ancho completo con fondo azul claro: antetítulo, título, texto y botón «Pide cita», con tres pasos con icono o, si se elige, una foto.",
+	"keywords": [ "asesoramiento", "pide cita", "pasos" ],
+	"textdomain": "ucaemprende",
+	"attributes": {
+		"eyebrow": { "type": "string", "default": "Asesoramiento UCAEmprende", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Te ayudamos a avanzar con tu proyecto", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"text": { "type": "string", "default": "¿Tienes una idea, estás desarrollando un proyecto o necesitas orientación para dar el siguiente paso? El equipo de UCAEmprende ofrece asesoramiento personalizado a estudiantes, egresados y personal de la Universidad de Cádiz.", "control": "richtext", "label": "Texto" },
+		"buttonLabel": { "type": "string", "default": "Pide cita", "control": "text", "label": "Botón · texto", "help": "Vacío = sin botón.", "panel": "Botón" },
+		"buttonUrl": { "type": "string", "default": "/asesoramiento/#pide-cita", "control": "url", "label": "Botón · enlace", "panel": "Botón" },
+		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "" }, "control": "media", "label": "Foto (opcional)", "help": "Si eliges una foto, sustituye a los pasos. Escribe un texto alternativo que describa la escena.", "panel": "Foto o pasos" },
+		"steps": {
+			"type": "array",
+			"default": [
+				{ "icon": "lightbulb", "title": "Cuéntanos tu idea", "text": "Pide cita y cuéntanos en qué punto estás, sin importar lo avanzado que esté el proyecto." },
+				{ "icon": "users", "title": "Te orientamos", "text": "Analizamos contigo las necesidades del proyecto y los recursos que tienes a tu alcance." },
+				{ "icon": "trendingUp", "title": "Das el siguiente paso", "text": "Sales con un plan de acción claro y el acompañamiento del equipo UCAEmprende." }
+			],
+			"control": "repeater",
+			"label": "Pasos",
+			"panel": "Foto o pasos",
+			"item": {
+				"icon": { "type": "string", "control": "select", "label": "Icono", "options": [{"value":"lightbulb","label":"Bombilla"},{"value":"graduationCap","label":"Birrete"},{"value":"target","label":"Diana"},{"value":"euro","label":"Euro"},{"value":"award","label":"Medalla"},{"value":"sparkles","label":"Destellos"},{"value":"users","label":"Personas"},{"value":"home","label":"Casa"},{"value":"briefcase","label":"Maletín"},{"value":"book","label":"Libro"},{"value":"calendar","label":"Calendario"},{"value":"clock","label":"Reloj"},{"value":"mapPin","label":"Ubicación"},{"value":"play","label":"Play"},{"value":"star","label":"Estrella"},{"value":"send","label":"Enviar"},{"value":"phone","label":"Teléfono"},{"value":"mail","label":"Email"},{"value":"wifi","label":"Wifi"},{"value":"coffee","label":"Café"},{"value":"monitor","label":"Pantalla"},{"value":"lock","label":"Candado"},{"value":"heart","label":"Corazón"},{"value":"globe","label":"Mundo"},{"value":"trendingUp","label":"Crecimiento"},{"value":"check","label":"Check"}] },
+				"title": { "type": "string", "control": "text", "label": "Título" },
+				"text": { "type": "string", "control": "textarea", "label": "Descripción" }
+			}
+		},
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
+	"render": "file:./render.php",
+	"style": "file:./style.css"
+}

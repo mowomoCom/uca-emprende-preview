@@ -28,9 +28,9 @@
 		"rows": {
 			"type": "array",
 			"default": [
-				{ "icon": "mapPin", "label": "Dirección", "value": "Calle del Olivillo, 2 · 11002 Cádiz" },
+				{ "icon": "mapPin", "label": "Dirección", "value": "Avenida Duque de Nájera, 14 · 11002 Cádiz" },
 				{ "icon": "clock", "label": "Horario", "value": "Lunes a viernes · 9:00 a 21:00" },
-				{ "icon": "send", "label": "Contacto", "value": "emprende@uca.es · 956 015 898" }
+				{ "icon": "send", "label": "Contacto", "value": "ucaemprende@uca.es · 956 015 379" }
 			],
 			"control": "repeater",
 			"label": "Filas de datos",

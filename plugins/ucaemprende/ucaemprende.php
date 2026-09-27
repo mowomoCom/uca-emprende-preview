@@ -32,6 +32,8 @@ require_once MWM_UCA_PLUGIN_DIR . 'includes/class-queries.php';
 require_once MWM_UCA_PLUGIN_DIR . 'includes/class-rest.php';
 require_once MWM_UCA_PLUGIN_DIR . 'includes/class-settings.php';
 require_once MWM_UCA_PLUGIN_DIR . 'includes/class-front.php';
+require_once MWM_UCA_PLUGIN_DIR . 'includes/class-newsletter.php';
+require_once MWM_UCA_PLUGIN_DIR . 'includes/class-cookies.php';
 require_once MWM_UCA_PLUGIN_DIR . 'includes/class-plugin.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {

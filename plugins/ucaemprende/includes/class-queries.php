@@ -71,6 +71,47 @@ class Queries {
 	}
 
 	/**
+	 * Actividades de la home: solo las que admiten participación (inscripción abierta o entrada libre),
+	 * primero las fijadas («Fijar en la home») y después por fecha más próxima.
+	 *
+	 * @param int $count Número de tarjetas.
+	 */
+	public static function home_activities( int $count = 6 ): array {
+		$list = array_values(
+			array_filter(
+				self::upcoming_activities( 60 ),
+				static function ( $a ) {
+					return ! empty( $a['available'] );
+				}
+			)
+		);
+		// Orden estable: fijadas primero, manteniendo el orden por fecha dentro de cada grupo.
+		$pinned = array_values( array_filter( $list, static function ( $a ) { return ! empty( $a['pinned'] ); } ) );
+		$rest   = array_values( array_filter( $list, static function ( $a ) { return empty( $a['pinned'] ); } ) );
+		return array_slice( array_merge( $pinned, $rest ), 0, max( 1, $count ) );
+	}
+
+	/**
+	 * Proyectos apoyados para la home: los marcados «Mostrar en la home»; si no hay, los más recientes.
+	 *
+	 * @param int $count Número de proyectos.
+	 */
+	public static function home_projects( int $count = 3 ): array {
+		$featured = self::startups(
+			$count,
+			'menu_order',
+			array(),
+			array(
+				array(
+					'key'   => 'destacado_home',
+					'value' => '1',
+				),
+			)
+		);
+		return $featured ? $featured : self::startups( $count, 'date' );
+	}
+
+	/**
 	 * La actividad más próxima (TodayCard del hero).
 	 */
 	public static function next_activity(): array {
@@ -129,10 +170,10 @@ class Queries {
 	}
 
 	/**
-	 * Startups para "Casos de éxito". Se devuelven todas (hasta $pool) para barajar en cliente,
-	 * así la caché de página no congela siempre las mismas tres.
+	 * Proyectos apoyados (CPT startup). En «Casos de éxito» se devuelven todos (hasta $pool) para barajar
+	 * en cliente, así la caché de página no congela siempre los mismos.
 	 */
-	public static function startups( int $pool = 30, string $orderby = 'rand', array $tax_query = array() ): array {
+	public static function startups( int $pool = 30, string $orderby = 'rand', array $tax_query = array(), array $meta_query = array() ): array {
 		$posts = get_posts(
 			array(
 				'post_type'      => 'startup',
@@ -142,6 +183,7 @@ class Queries {
 				'orderby'        => $orderby,
 				'order'          => 'date' === $orderby ? 'DESC' : 'ASC',
 				'tax_query'      => $tax_query,
+				'meta_query'     => $meta_query,
 			)
 		);
 		$out = array();
@@ -149,7 +191,10 @@ class Queries {
 			$terms = get_the_terms( $p->ID, 'sector' );
 			$thumb = get_post_thumbnail_id( $p->ID );
 			$out[] = array(
+				'id'           => $p->ID,
 				'company'      => get_the_title( $p ),
+				'subtitle'     => (string) mwm_uca_meta( $p->ID, 'subtitulo' ),
+				'description'  => (string) mwm_uca_meta( $p->ID, 'descripcion' ),
 				'sector'       => implode( ' · ', array_filter( array( ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '', (string) mwm_uca_meta( $p->ID, 'subsector' ) ) ) ),
 				'sector_name'  => ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '',
 				'sector_slug'  => ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->slug : '',

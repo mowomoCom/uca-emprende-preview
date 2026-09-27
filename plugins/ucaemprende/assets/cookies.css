@@ -1,0 +1,167 @@
+/* ========== CONSENTIMIENTO DE COOKIES (includes/class-cookies.php) ========== */
+
+.mwm-cookies { font-family: var(--mwm-font); color: var(--mwm-text-body); }
+.mwm-cookies [hidden] { display: none !important; }
+
+.mwm-cookies__title {
+	margin: 0 0 6px;
+	font-size: 18px;
+	line-height: 1.3;
+	font-weight: 900;
+	color: var(--mwm-text);
+	letter-spacing: normal;
+}
+.mwm-cookies__desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--mwm-text-body); }
+.mwm-cookies__desc a { color: var(--mwm-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.mwm-cookies__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mwm-cookies .mwm-btn { white-space: nowrap; }
+.mwm-cookies a:focus-visible,
+.mwm-cookies button:focus-visible,
+.mwm-cookies input:focus-visible {
+	outline: 2px solid var(--mwm-primary);
+	outline-offset: 2px;
+	box-shadow: var(--mwm-shadow-focus);
+}
+
+/* 1. Banner (no modal, abajo) */
+.mwm-cookies__banner {
+	position: fixed;
+	z-index: 9990;
+	left: 50%;
+	bottom: 16px;
+	transform: translateX(-50%);
+	width: min(1080px, calc(100% - 32px));
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	padding: 20px 24px;
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-lg);
+	box-shadow: var(--mwm-shadow-xl);
+	animation: mwm-cookies-in var(--mwm-dur-slow) var(--mwm-ease-out);
+}
+.mwm-cookies__banner-text { flex: 1; min-width: 0; }
+.mwm-cookies__banner .mwm-cookies__actions { flex-shrink: 0; }
+
+/* 2. Panel de preferencias (diálogo modal) */
+.mwm-cookies__overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9995;
+	background: rgba(26, 36, 40, 0.55);
+}
+.mwm-cookies__dialog {
+	position: fixed;
+	z-index: 9996;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: min(560px, calc(100% - 32px));
+	max-height: calc(100vh - 32px);
+	max-height: calc(100dvh - 32px);
+	overflow-y: auto;
+	box-sizing: border-box;
+	padding: 28px;
+	background: #fff;
+	border-radius: var(--mwm-radius-xl);
+	box-shadow: var(--mwm-shadow-xl);
+	outline: none;
+	animation: mwm-cookies-fade var(--mwm-dur-slow) var(--mwm-ease-out);
+}
+.mwm-cookies__dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.mwm-cookies__dialog .mwm-cookies__title { font-size: 22px; margin-bottom: 8px; }
+.mwm-cookies__close {
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin: -8px -8px 0 0;
+	padding: 0;
+	border: none;
+	border-radius: var(--mwm-radius-full);
+	background: transparent;
+	color: var(--mwm-text);
+	cursor: pointer;
+}
+.mwm-cookies__close:hover { background: var(--mwm-bg-muted); }
+
+.mwm-cookies__cats { list-style: none; margin: 20px 0 24px; padding: 0; display: grid; gap: 12px; }
+.mwm-cookies__cat {
+	margin: 0;
+	padding: 16px;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-md);
+	background: var(--mwm-bg-alt);
+}
+.mwm-cookies__cat-head { display: flex; align-items: center; gap: 12px; }
+.mwm-cookies__cat-label { flex: 1; font-size: 16px; font-weight: 700; color: var(--mwm-text); cursor: pointer; }
+.mwm-cookies__always { font-size: 13px; font-weight: 700; color: var(--mwm-success); }
+.mwm-cookies__cat-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--mwm-text-body); }
+
+/* Interruptor (checkbox role="switch") */
+.mwm-cookies__switch {
+	appearance: none;
+	-webkit-appearance: none;
+	flex-shrink: 0;
+	position: relative;
+	width: 44px;
+	height: 24px;
+	margin: 0;
+	border-radius: var(--mwm-radius-full);
+	background: var(--mwm-neutral);
+	cursor: pointer;
+	transition: background var(--mwm-dur) var(--mwm-ease-out);
+}
+.mwm-cookies__switch::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+	transition: transform var(--mwm-dur) var(--mwm-ease-out);
+}
+.mwm-cookies__switch:checked { background: var(--mwm-primary); }
+.mwm-cookies__switch:checked::before { transform: translateX(20px); }
+.mwm-cookies__switch:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.mwm-cookies__dialog .mwm-cookies__actions { justify-content: flex-end; }
+
+html.mwm-cookies-open { overflow: hidden; }
+html.mwm-cookies-open .mwm-cookies__banner { visibility: hidden; }
+
+@keyframes mwm-cookies-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes mwm-cookies-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.mwm-cookies__banner,
+	.mwm-cookies__dialog { animation: none; }
+	.mwm-cookies__switch,
+	.mwm-cookies__switch::before { transition: none; }
+}
+
+/* 5. Responsive */
+@media (max-width: 760px) {
+	.mwm-cookies__banner {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 14px;
+		bottom: 8px;
+		width: calc(100% - 16px);
+		padding: 16px;
+		max-height: calc(100dvh - 16px);
+		overflow-y: auto;
+	}
+	.mwm-cookies__actions { display: grid; grid-template-columns: 1fr 1fr; }
+	.mwm-cookies__banner [data-mwm-cookies-settings] { grid-column: 1 / -1; grid-row: 2; }
+	.mwm-cookies .mwm-btn { white-space: normal; }
+	.mwm-cookies__dialog { padding: 20px; }
+	.mwm-cookies__dialog .mwm-cookies__actions { grid-template-columns: 1fr; }
+}

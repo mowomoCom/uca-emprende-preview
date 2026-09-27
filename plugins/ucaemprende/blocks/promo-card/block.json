@@ -5,42 +5,41 @@
 	"title": "Tarjeta promocional con imagen",
 	"category": "uca-secciones",
 	"icon": "align-pull-left",
-	"description": "Tarjeta partida imagen + texto: foto con ubicación y cifra superpuestas, antetítulo, título, texto, rejilla de datos clave y dos botones.",
+	"description": "Tarjeta partida imagen + texto (Coworking UCA – El Olivillo): foto con píldora de ubicación y cifra opcional, antetítulo, título, texto, lista de atributos con icono y un botón.",
 	"textdomain": "ucaemprende",
 	"attributes": {
-		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "Edificio El Olivillo, coworking UCA Emprende, casco histórico de Cádiz" }, "control": "media", "label": "Imagen", "panel": "Imagen", "help": "Vacío = foto de El Olivillo de la maqueta." },
-		"location": { "type": "string", "default": "Casco histórico · Cádiz", "control": "text", "label": "Píldora de ubicación", "panel": "Imagen" },
-		"figure": { "type": "string", "default": "600", "control": "text", "label": "Cifra", "panel": "Imagen" },
-		"figureSuffix": { "type": "string", "default": "m²", "control": "text", "label": "Sufijo de la cifra (naranja)", "panel": "Imagen" },
-		"figureLabel": { "type": "string", "default": "De espacio para tu proyecto", "control": "text", "label": "Etiqueta de la cifra", "panel": "Imagen" },
-		"eyebrow": { "type": "string", "default": "Coworking El Olivillo", "control": "text", "label": "Antetítulo" },
-		"title": { "type": "string", "default": "Un antiguo cine convertido en laboratorio de ideas.", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
-		"text": { "type": "string", "default": "En la calle del Olivillo, a dos minutos de la playa de la Caleta. 600 m² con puestos de trabajo, dos salas de reuniones, zona maker y café. Una comunidad activa de <strong>80+ emprendedores UCA</strong> trabajando cada día.", "control": "richtext", "label": "Texto" },
-		"facts": {
+		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "Edificio El Olivillo, coworking UCA Emprende, casco histórico de Cádiz" }, "control": "media", "label": "Imagen", "panel": "Imagen", "help": "Vacío = foto provisional de El Olivillo." },
+		"location": { "type": "string", "default": "Casco histórico · Cádiz", "control": "text", "label": "Píldora de ubicación", "help": "Vacío = sin píldora.", "panel": "Imagen" },
+		"showFigure": { "type": "boolean", "default": false, "control": "toggle", "label": "Mostrar cifra sobre la foto", "help": "Solo si el dato está verificado.", "panel": "Imagen" },
+		"figure": { "type": "string", "default": "600", "control": "text", "label": "Cifra", "panel": "Imagen", "showIf": { "showFigure": true } },
+		"figureSuffix": { "type": "string", "default": "m²", "control": "text", "label": "Sufijo de la cifra (naranja)", "panel": "Imagen", "showIf": { "showFigure": true } },
+		"figureLabel": { "type": "string", "default": "De espacio para tu proyecto", "control": "text", "label": "Etiqueta de la cifra", "panel": "Imagen", "showIf": { "showFigure": true } },
+		"eyebrow": { "type": "string", "default": "Espacios para emprender", "control": "text", "label": "Antetítulo" },
+		"title": { "type": "string", "default": "Coworking UCA – El Olivillo", "control": "textarea", "label": "Título", "help": "*cursiva* y ==naranja== para destacar" },
+		"text": { "type": "string", "default": "Un espacio de trabajo y comunidad en el centro de Cádiz para impulsar ideas y proyectos vinculados a la Universidad de Cádiz. Dispone de puestos de trabajo de uso flexible, salas y zonas de encuentro, con el acompañamiento del equipo UCAEmprende.", "control": "richtext", "label": "Texto" },
+		"features": {
 			"type": "array",
 			"default": [
-				{ "label": "Puesto fijo", "value": "85 € / mes" },
-				{ "label": "Puesto flex", "value": "45 € / mes" },
-				{ "label": "Sala reuniones", "value": "Incluida" },
-				{ "label": "Mentoring semanal", "value": "Incluido" }
+				{ "icon": "euro", "text": "0 € de coste" },
+				{ "icon": "monitor", "text": "16 puestos de uso flexible" },
+				{ "icon": "users", "text": "Salas y zonas de encuentro" },
+				{ "icon": "heart", "text": "Acompañamiento UCAEmprende" }
 			],
 			"control": "repeater",
-			"label": "Datos clave",
+			"label": "Atributos",
 			"item": {
-				"label": { "type": "string", "control": "text", "label": "Clave" },
-				"value": { "type": "string", "control": "text", "label": "Valor" }
+				"icon": { "type": "string", "control": "select", "label": "Icono", "options": [{"value":"lightbulb","label":"Bombilla"},{"value":"graduationCap","label":"Birrete"},{"value":"target","label":"Diana"},{"value":"euro","label":"Euro"},{"value":"award","label":"Medalla"},{"value":"sparkles","label":"Destellos"},{"value":"users","label":"Personas"},{"value":"home","label":"Casa"},{"value":"briefcase","label":"Maletín"},{"value":"book","label":"Libro"},{"value":"calendar","label":"Calendario"},{"value":"clock","label":"Reloj"},{"value":"mapPin","label":"Ubicación"},{"value":"play","label":"Play"},{"value":"star","label":"Estrella"},{"value":"send","label":"Enviar"},{"value":"phone","label":"Teléfono"},{"value":"mail","label":"Email"},{"value":"wifi","label":"Wifi"},{"value":"coffee","label":"Café"},{"value":"monitor","label":"Pantalla"},{"value":"lock","label":"Candado"},{"value":"heart","label":"Corazón"},{"value":"globe","label":"Mundo"},{"value":"trendingUp","label":"Crecimiento"},{"value":"check","label":"Check"}] },
+				"text": { "type": "string", "control": "text", "label": "Texto" }
 			}
 		},
-		"primaryLabel": { "type": "string", "default": "Reservar visita", "control": "text", "label": "Botón principal · texto", "panel": "Botones" },
-		"primaryUrl": { "type": "string", "default": "/coworking/", "control": "url", "label": "Botón principal · enlace", "panel": "Botones" },
-		"secondaryLabel": { "type": "string", "default": "Tarifas y planos", "control": "text", "label": "Botón secundario · texto", "panel": "Botones" },
-		"secondaryUrl": { "type": "string", "default": "/coworking/", "control": "url", "label": "Botón secundario · enlace", "panel": "Botones" },
+		"buttonLabel": { "type": "string", "default": "Conocer El Olivillo", "control": "text", "label": "Botón · texto", "help": "Vacío = sin botón.", "panel": "Botón" },
+		"buttonUrl": { "type": "string", "default": "/olivillo/", "control": "url", "label": "Botón · enlace", "panel": "Botón" },
 		"reverse": { "type": "boolean", "default": false, "control": "toggle", "label": "Imagen a la derecha", "panel": "Diseño" },
-		"background": { "type": "string", "default": "alt", "control": "select", "label": "Fondo de la sección", "options": [ { "value": "alt", "label": "Gris claro" }, { "value": "white", "label": "Blanco" } ], "panel": "Diseño" },
-		"padTop": { "type": "boolean", "default": false, "control": "toggle", "label": "Espacio superior", "help": "Desactivado = pegado a la sección anterior (como en la home).", "panel": "Diseño" },
+		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo de la sección", "options": [ { "value": "alt", "label": "Gris claro" }, { "value": "white", "label": "Blanco" } ], "panel": "Diseño" },
+		"padTop": { "type": "boolean", "default": true, "control": "toggle", "label": "Espacio superior", "help": "Desactivado = pegado a la sección anterior.", "panel": "Diseño" },
 		"align": { "type": "string", "default": "full" }
 	},
-	"supports": { "html": false, "align": [ "full" ] },
+	"supports": { "html": false, "align": [ "full" ], "anchor": true },
 	"render": "file:./render.php",
 	"style": "file:./style.css"
 }

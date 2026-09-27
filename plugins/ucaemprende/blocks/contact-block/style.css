@@ -5,6 +5,9 @@
 /* 1. Wrapper */
 .mwm-contact-block { padding: 0 0 88px; }
 .mwm-contact-block.has-pad-top { padding-top: 88px; }
+/* Ancla (p. ej. #pide-cita): la caja del formulario queda justo bajo la cabecera fija. */
+.mwm-contact-block[id] { scroll-margin-top: calc(var(--mwm-adminbar, 0px) + var(--mwm-header-h, 80px) + 16px); }
+.mwm-contact-block.has-pad-top[id] { scroll-margin-top: calc(var(--mwm-adminbar, 0px) + var(--mwm-header-h, 80px) - 64px); }
 
 /* 2. Rejilla */
 .mwm-contact-block__grid {
@@ -94,5 +97,6 @@
 @media (max-width: 760px) {
 	.mwm-contact-block { padding-bottom: 64px; }
 	.mwm-contact-block.has-pad-top { padding-top: 64px; }
+	.mwm-contact-block.has-pad-top[id] { scroll-margin-top: calc(var(--mwm-adminbar, 0px) + var(--mwm-header-h, 64px) - 48px); }
 	.mwm-contact-block__grid { grid-template-columns: 1fr; }
 }

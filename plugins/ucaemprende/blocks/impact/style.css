@@ -1,0 +1,106 @@
+/* ========== IMPACTO + PROYECTOS APOYADOS (tarjeta en blocks/stories/style.css) ========== */
+
+/* 1. Wrapper */
+.mwm-impact { font-family: var(--mwm-font); }
+.mwm-impact__head { max-width: 760px; }
+.mwm-impact__title { margin-bottom: 16px; }
+
+/* 2. Indicadores */
+.mwm-impact__figures { margin-top: 48px; }
+.mwm-impact__stats {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	background: #fff;
+	border: 1px solid var(--mwm-border-subtle);
+	border-radius: var(--mwm-radius-xl);
+	box-shadow: var(--mwm-shadow-sm);
+	overflow: hidden;
+}
+.mwm-impact__stat {
+	margin: 0;
+	padding: 36px 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+.mwm-impact__stat + .mwm-impact__stat { border-left: 1px solid var(--mwm-border-subtle); }
+.mwm-impact__value {
+	font-size: 48px;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var(--mwm-primary);
+}
+.mwm-impact__label {
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--mwm-text);
+}
+.mwm-impact__note {
+	margin: 16px 0 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--mwm-text-secondary);
+}
+.mwm-impact__edit-note {
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	border-radius: var(--mwm-radius-md);
+	background: var(--mwm-accent-tint);
+	color: var(--mwm-text);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* 3. Proyectos apoyados */
+.mwm-impact__projects {
+	margin-top: 80px;
+	padding-top: 56px;
+	border-top: 1px solid var(--mwm-border);
+}
+.mwm-impact__projects-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 32px;
+	flex-wrap: wrap;
+	margin-bottom: 40px;
+}
+.mwm-impact__projects-text { max-width: 640px; }
+.mwm-impact__highlight {
+	margin: 0 0 12px;
+	font-size: var(--mwm-fs-h3);
+	font-weight: 900;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	color: var(--mwm-text);
+}
+.mwm-impact__projects-lead {
+	margin: 0;
+	font-size: var(--mwm-fs-body);
+	line-height: 1.6;
+	color: var(--mwm-text-body);
+}
+.mwm-impact__grid { align-items: stretch; }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-impact__stat { padding: 28px 24px; }
+	.mwm-impact__value { font-size: 40px; }
+}
+
+@media (max-width: 760px) {
+	.mwm-impact__figures { margin-top: 32px; }
+	.mwm-impact__stats { grid-template-columns: minmax(0, 1fr); }
+	.mwm-impact__stat { padding: 24px; }
+	.mwm-impact__stat + .mwm-impact__stat { border-left: 0; border-top: 1px solid var(--mwm-border-subtle); }
+	.mwm-impact__value { font-size: 36px; }
+	.mwm-impact__projects { margin-top: 56px; padding-top: 40px; }
+	.mwm-impact__projects-head { margin-bottom: 28px; }
+	.mwm-impact__grid { grid-template-columns: minmax(0, 1fr); }
+}

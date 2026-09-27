@@ -39,7 +39,8 @@
 				"icon": { "type": "string", "control": "select", "label": "Icono", "options": [{"value":"lightbulb","label":"Bombilla"},{"value":"graduationCap","label":"Birrete"},{"value":"target","label":"Diana"},{"value":"euro","label":"Euro"},{"value":"award","label":"Medalla"},{"value":"sparkles","label":"Destellos"},{"value":"users","label":"Personas"},{"value":"home","label":"Casa"},{"value":"briefcase","label":"Maletín"},{"value":"book","label":"Libro"},{"value":"calendar","label":"Calendario"},{"value":"clock","label":"Reloj"},{"value":"mapPin","label":"Ubicación"},{"value":"play","label":"Play"},{"value":"star","label":"Estrella"},{"value":"send","label":"Enviar"},{"value":"phone","label":"Teléfono"},{"value":"mail","label":"Email"},{"value":"wifi","label":"Wifi"},{"value":"coffee","label":"Café"},{"value":"monitor","label":"Pantalla"},{"value":"lock","label":"Candado"},{"value":"heart","label":"Corazón"},{"value":"globe","label":"Mundo"},{"value":"trendingUp","label":"Crecimiento"},{"value":"check","label":"Check"}] },
 				"number": { "type": "string", "control": "text", "label": "Número (p. ej. 01)" },
 				"title": { "type": "string", "control": "text", "label": "Título" },
-				"desc": { "type": "string", "control": "textarea", "label": "Descripción" }
+				"desc": { "type": "string", "control": "textarea", "label": "Descripción" },
+				"url": { "type": "string", "control": "url", "label": "Enlace (opcional)", "help": "Si tiene enlace, el título enlaza y toda la tarjeta es clicable." }
 			}
 		},
 		"variant": {

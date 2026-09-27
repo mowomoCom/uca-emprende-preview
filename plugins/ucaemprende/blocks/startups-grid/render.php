@@ -1,6 +1,6 @@
 <?php
 /**
- * Listado completo de startups con filtro por sector (página /startups/).
+ * Listado completo de proyectos apoyados con filtro por sector (página /alojados-uca-emprende/).
  * Filtro sin JS: ?sector=slug. view.js lo mejora filtrando en cliente sin recargar.
  *
  * @package MwmUcaEmprende
@@ -63,7 +63,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-startups-gri
 
 		<?php if ( $mwm_all ) : ?>
 			<?php $mwm_visible = $mwm_current ? count( wp_list_filter( $mwm_all, array( 'sector_slug' => $mwm_current ) ) ) : count( $mwm_all ); ?>
-			<p class="mwm-startups-grid__count" aria-live="polite" data-mwm-startups-count><?php echo esc_html( 1 === $mwm_visible ? __( '1 startup', 'ucaemprende' ) : sprintf( /* translators: %d: número de startups */ __( '%d startups', 'ucaemprende' ), $mwm_visible ) ); ?></p>
+			<p class="mwm-startups-grid__count" aria-live="polite" data-mwm-startups-count><?php echo esc_html( 1 === $mwm_visible ? __( '1 proyecto', 'ucaemprende' ) : sprintf( /* translators: %d: número de proyectos */ __( '%d proyectos', 'ucaemprende' ), $mwm_visible ) ); ?></p>
 			<div class="mwm-stories__grid mwm-startups-grid__grid">
 				<?php
 				foreach ( $mwm_all as $mwm_s ) {
@@ -80,8 +80,8 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-startups-gri
 			</div>
 		<?php else : ?>
 			<div class="mwm-empty">
-				<p class="mwm-empty__title"><?php esc_html_e( 'Pronto contaremos aquí sus historias', 'ucaemprende' ); ?></p>
-				<p><?php esc_html_e( 'Aún no hay startups publicadas.', 'ucaemprende' ); ?></p>
+				<p class="mwm-empty__title"><?php esc_html_e( 'Pronto contaremos aquí sus proyectos', 'ucaemprende' ); ?></p>
+				<p><?php esc_html_e( 'Aún no hay proyectos publicados.', 'ucaemprende' ); ?></p>
 			</div>
 		<?php endif; ?>
 	</div>

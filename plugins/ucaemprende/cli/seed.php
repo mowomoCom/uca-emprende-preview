@@ -259,6 +259,9 @@ class Mwm_Uca_Seed_Command {
 				'plazas_ocupadas' => $a[10],
 				'plazas_texto'    => $a[11],
 				'destacada'       => $a[12],
+				// Estados de inscripción de ejemplo: entrada libre, cerrada (no sale en la home) y una fijada en la home.
+				'inscripcion_estado' => in_array( $a[0], array( 'demo-day-otono-2026', 'mujeres-que-emprenden', 'financiacion-publica-startups', 'ciberseguridad-producto-digital' ), true ) ? 'sin-inscripcion' : ( 'open-office-mentores' === $a[0] ? 'cerrada' : 'abierta' ),
+				'destacar_home'      => 'bootcamp-pricing-saas' === $a[0],
 			);
 			if ( $is_main ) {
 				$meta['aprendizajes']   = array(
@@ -461,35 +464,39 @@ class Mwm_Uca_Seed_Command {
 	}
 
 	private function startups(): void {
-		$stories = array(
-			array( 'Algas del Sur', 'Biotech · Ciencias del Mar', 'Lucía Pérez, Marina Ayala, Ana Rojas', 'Generación 2023', 'Entramos con un TFG y una hoja de cálculo. Salimos con clientes en Japón y nuestra primera ronda cerrada. El Olivillo nos dio una mesa, pero lo que importó fue la red.', '340k€', 'Ronda seed', 'primary' ),
-			array( 'Mareo Lab', 'HealthTech', 'Elena Casado', 'Generación 2022', 'Los mentores del programa me obligaron a hablar con 80 clientes antes de escribir una sola línea de código. No es cómodo, pero es lo único que funciona.', '18', 'Hospitales cliente', 'accent' ),
-			array( 'Sotavento Energy', 'CleanTech · Eólica marina', 'Daniel Pardo', 'Generación 2024', 'La cátedra nos conectó con CDTI y con dos business angels el mismo trimestre. No hay aceleradora privada que te dé eso en Cádiz.', '1,2M€', 'Financiación pública', 'primary' ),
-			array( 'Bahía Robotics', 'DeepTech · Robótica submarina', 'Javier Olmedo, Rocío Vela', 'Generación 2023', 'Pasamos del laboratorio de la EPS a una planta piloto en el puerto. El premio Atrévete nos dio el empujón y la credibilidad para la primera factura grande.', 'Premio', 'Atrévete 2023', 'accent' ),
-			array( 'Salinera Viva', 'FoodTech · Economía azul', 'Marta Gil', 'Generación 2024', 'Recuperamos salinas artesanales y las convertimos en una marca premium. Andalucía Emprende nos acompañó desde el día uno con tutorización real.', 'Premio', 'Andalucía Emprende', 'primary' ),
-			array( 'Lumen Analytics', 'SaaS · IA aplicada', 'Pablo Serrano, Nuria Cano', 'Generación 2022', 'Validamos el producto con tres empresas del tejido gaditano antes de levantar capital. Cuando salimos a la ronda, ya teníamos métricas que enseñar.', '520k€', 'Ronda pre-seed', 'accent' ),
-			array( 'Costa Verde Bio', 'AgriTech · Biofertilizantes', 'Inés Delgado', 'Generación 2023', 'El acceso a los laboratorios de la UCA y a la red de mentores nos ahorró dos años de prueba y error. Hoy vendemos en tres comunidades.', 'Titania', 'Aceleración 2023', 'primary' ),
-			array( 'Náutica Atlas', 'Turismo · Plataforma náutica', 'Gonzalo Ferrer, Sara Méndez', 'Generación 2024', 'Ganamos el Explorer de Santander X y eso nos abrió la puerta a Madrid y a los primeros inversores. Empezó todo en una mesa de El Olivillo.', 'Santander X', 'Explorer 2024', 'accent' ),
-			array( 'Médula Sport', 'HealthTech · Rendimiento', 'Carlos Aguilar', 'Generación 2021', 'De un proyecto de fin de máster a trabajar con clubes de primera. La cátedra nos enseñó a vender, que es lo que de verdad no te enseñan en la carrera.', '9', 'Clubes cliente', 'primary' ),
+		// Proyectos apoyados reales facilitados por el cliente (Notas Diseño Web UCAEmprende).
+		$projects = array(
+			array( 'glucotypp', 'Glucotypp', 'HealthTech', 'Tecnología para una nutrición más personalizada', 'Herramienta digital que combina información sobre alimentación y monitorización de glucosa para facilitar el análisis de la respuesta metabólica y apoyar el trabajo de los profesionales de la nutrición.', 'primary', 1 ),
+			array( 'digitalshape-engineering', 'DigitalShape Engineering', 'Industria', 'Ingeniería y fabricación digital', 'Proyecto especializado en digitalización 3D, diseño avanzado, simulación, fabricación aditiva y otras tecnologías orientadas a mejorar productos y procesos industriales.', 'accent', 2 ),
+			array( 'surcontrol', 'Surcontrol', 'Industria', 'Automatización y digitalización industrial', 'Empresa de ingeniería que desarrolla soluciones de automatización, robótica, inteligencia artificial y transformación digital para optimizar procesos y activos industriales.', 'primary', 3 ),
 		);
-		foreach ( $stories as $s ) {
+		foreach ( $projects as $p ) {
 			$this->upsert(
 				'startup',
-				sanitize_title( $s[0] ),
-				array( 'post_title' => $s[0] ),
+				$p[0],
 				array(
-					'subsector'     => trim( explode( '·', $s[1] . '·' )[1] ),
-					'fundadores'    => $s[2],
-					'generacion'    => $s[3],
-					'cita'          => $s[4],
-					'metrica'       => $s[5],
-					'metrica_label' => $s[6],
-					'tono'          => $s[7],
+					'post_title' => $p[1],
+					'menu_order' => $p[6],
 				),
-				array( 'sector' => trim( explode( '·', $s[1] )[0] ) )
+				array(
+					'subtitulo'      => $p[3],
+					'descripcion'    => $p[4],
+					'tono'           => $p[5],
+					'destacado_home' => true,
+				),
+				array( 'sector' => $p[2] )
 			);
 		}
-		WP_CLI::log( 'Startups: ' . count( $stories ) );
+
+		// Las startups ficticias de la maqueta se retiran (solo existían en local).
+		$fake = array( 'algas-del-sur', 'mareo-lab', 'sotavento-energy', 'bahia-robotics', 'salinera-viva', 'lumen-analytics', 'costa-verde-bio', 'nautica-atlas', 'medula-sport' );
+		foreach ( $fake as $slug ) {
+			$post = get_page_by_path( $slug, OBJECT, 'startup' );
+			if ( $post ) {
+				wp_delete_post( $post->ID, true );
+			}
+		}
+		WP_CLI::log( 'Proyectos apoyados: ' . count( $projects ) );
 	}
 
 	private function posts(): void {
@@ -589,7 +596,7 @@ class Mwm_Uca_Seed_Command {
 			WP_CLI::warning( 'Contact Form 7 no está activo.' );
 			return;
 		}
-		$privacy = '<p class="mwm-form__legal">[acceptance privacidad] He leído la <a href="' . esc_url( home_url( '/privacidad/' ) ) . '">política de privacidad</a> y acepto el tratamiento de mis datos. [/acceptance]</p>';
+		$privacy = '<p class="mwm-form__legal">[acceptance privacidad] He leído la <a href="' . esc_url( 'https://www.uca.es/politica-de-privacidad/' ) . '">política de privacidad</a> y acepto el tratamiento de mis datos. [/acceptance]</p>';
 		$forms   = array(
 			'contacto' => array(
 				'title' => 'Contacto UCA Emprende',
@@ -605,11 +612,21 @@ class Mwm_Uca_Seed_Command {
 				'mail'  => "De: [nombre] <[email]>\nMotivo: [motivo]\n\n[mensaje]",
 				'subject' => 'Contacto web: [motivo]',
 			),
-			'boletin'  => array(
-				'title' => 'Boletín UCA Emprende',
-				'form'  => '<div class="mwm-form__inline"><label class="mwm-sr-only" for="nl-email">Tu email</label>[email* email id:nl-email placeholder "tu.nombre@uca.es"][submit "Suscribirme"]</div>' . "\n" . $privacy,
-				'mail'  => "Nueva suscripción al boletín: [email]",
-				'subject' => 'Nueva suscripción al boletín',
+			'pide-cita' => array(
+				'title'   => 'Pide cita · Asesoramiento UCAEmprende',
+				'form'    => '<div class="mwm-form__row">' . "\n" .
+					'<p><label>Nombre y apellidos [text* nombre autocomplete:name placeholder "Tu nombre"]</label></p>' . "\n" .
+					'<p><label>Email [email* email autocomplete:email placeholder "tu.nombre@uca.es"]</label></p>' . "\n" .
+					'</div>' . "\n" .
+					'<div class="mwm-form__row">' . "\n" .
+					'<p><label>Vinculación con la UCA [select* perfil first_as_label "Selecciona una opción" "Estudiante" "Egresado/a" "Personal de la UCA (PDI / PTGAS)" "Otra"]</label></p>' . "\n" .
+					'<p><label>¿En qué punto está tu proyecto? [select momento "Tengo una idea" "Estoy desarrollando el proyecto" "Ya he puesto en marcha la iniciativa" "Necesito orientación general"]</label></p>' . "\n" .
+					'</div>' . "\n" .
+					'<p><label>Cuéntanos brevemente tu consulta [textarea* mensaje x5 placeholder "Qué necesitas y en qué podemos ayudarte."]</label></p>' . "\n" .
+					$privacy . "\n" .
+					'<p>[submit "Pedir cita"]</p>',
+				'mail'    => "De: [nombre] <[email]>\nVinculación: [perfil]\nMomento del proyecto: [momento]\n\n[mensaje]",
+				'subject' => 'Petición de cita de asesoramiento: [nombre]',
 			),
 		);
 		$ids = array();
@@ -652,16 +669,18 @@ class Mwm_Uca_Seed_Command {
 					restore_previous_locale();
 				}
 			}
-			$messages['mail_sent_ok'] = 'boletin' === $key ? 'Suscripción recibida. Te escribimos el primer martes del mes.' : 'Mensaje enviado. Te respondemos en menos de 48 horas.';
+			$messages['mail_sent_ok'] = 'pide-cita' === $key ? 'Solicitud recibida. El equipo de UCAEmprende te escribirá para concretar la cita.' : 'Mensaje enviado. Te respondemos en menos de 48 horas.';
 			$props['messages']        = array_merge( (array) $props['messages'], $messages );
 			$form->set_properties( $props );
 			$ids[ $key ] = $form->save();
 		}
-		$settings                    = (array) get_option( \MwmUcaEmprende\Settings::OPTION, array() );
-		$settings['newsletter_form'] = (string) $ids['boletin'];
+		// El boletín ya no es un CF7 (plugin Newsletter): se retira el ajuste antiguo.
+		$settings = (array) get_option( \MwmUcaEmprende\Settings::OPTION, array() );
+		unset( $settings['newsletter_form'] );
 		update_option( \MwmUcaEmprende\Settings::OPTION, $settings );
+		update_option( 'mwm_uca_pide_cita_form', (string) $ids['pide-cita'] );
 		update_option( 'mwm_uca_contact_form', (string) $ids['contacto'] );
-		WP_CLI::log( 'Formularios CF7: contacto #' . $ids['contacto'] . ', boletín #' . $ids['boletin'] );
+		WP_CLI::log( 'Formularios CF7: contacto #' . $ids['contacto'] . ', pide cita #' . $ids['pide-cita'] );
 	}
 }
 

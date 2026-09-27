@@ -19,7 +19,7 @@
 .mwm-activities-explorer__bar-row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
 
 .mwm-activities-explorer__label {
-	color: var(--mwm-text-tertiary);
+	color: var(--mwm-text-secondary);
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.06em;
@@ -259,6 +259,11 @@
 .mwm-activities-explorer__time { font-size: 12px; font-weight: 900; letter-spacing: 0.1em; color: var(--mwm-text); margin-top: 2px; }
 .mwm-activities-explorer__info { max-width: 680px; min-width: 0; }
 .mwm-activities-explorer__meta { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; flex-wrap: wrap; }
+/* Estado de inscripción */
+.mwm-activities-explorer__status.is-abierta { background: #e7f7ee; color: var(--mwm-success); }
+.mwm-activities-explorer__status.is-sin-inscripcion { background: var(--mwm-brand-tint); color: var(--mwm-primary); }
+.mwm-activities-explorer__status.is-completa,
+.mwm-activities-explorer__status.is-cerrada { background: var(--mwm-bg-muted); color: var(--mwm-text-secondary); }
 .mwm-activities-explorer__place { font-size: 12px; color: var(--mwm-text-secondary); display: inline-flex; align-items: center; gap: 4px; }
 .mwm-activities-explorer__title { font-size: 22px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--mwm-text); margin: 0 0 6px; }
 .mwm-activities-explorer__title .mwm-activities-explorer__link { color: inherit; text-decoration: none; }

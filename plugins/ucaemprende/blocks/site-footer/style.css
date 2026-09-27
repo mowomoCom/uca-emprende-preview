@@ -1,45 +1,36 @@
-/* ========== PIE DEL SITIO (Layout.jsx → Footer) ========== */
+/* ========== PIE DEL SITIO (identidad · Servicios · UCAEmprende · Contacto + franja legal) ========== */
 footer.wp-block-template-part:has(.mwm-site-footer) { margin: 0; }
 
+/* 1. Wrapper */
 .mwm-site-footer {
 	background: var(--mwm-bg-dark);
 	color: #e6eaec;
-	padding-top: 56px;
+	padding-top: 64px;
 	font-family: var(--mwm-font);
 }
 
-/* 1. Boletín */
-.mwm-site-footer__newsletter {
-	display: grid;
-	grid-template-columns: 1fr auto;
-	gap: 40px;
-	align-items: center;
-	padding-bottom: 40px;
-	margin-bottom: 40px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.mwm-site-footer__nl-eyebrow {
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--mwm-accent);
-	margin: 0 0 8px;
-}
-.mwm-site-footer__nl-title { font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.01em; margin: 0; line-height: 1.3; }
-.mwm-site-footer__form { min-width: 320px; gap: 8px; }
-.mwm-site-footer__form input[type="email"] { font-size: 15px; padding: 12px 16px; }
-
-/* 2. Rejilla */
+/* 2. Rejilla de cuatro columnas */
 .mwm-site-footer__grid {
 	display: grid;
-	grid-template-columns: 1.4fr 1fr 1fr 1fr;
+	grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
 	gap: 48px;
 	padding-bottom: 48px;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+/* 2a. Identidad */
 .mwm-site-footer__logo { height: 56px; width: auto; display: block; margin-bottom: 20px; filter: brightness(0) invert(1); }
-.mwm-site-footer__text { font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.7); margin: 0; max-width: 260px; }
+.mwm-site-footer__title {
+	font-size: 20px;
+	font-weight: 900;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	color: #fff;
+	margin: 0 0 10px;
+}
+.mwm-site-footer__text { font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.72); margin: 0 0 10px; max-width: 300px; }
+.mwm-site-footer__text.is-strong { color: rgba(255, 255, 255, 0.9); font-weight: 700; }
+.mwm-site-footer__text:last-child { margin-bottom: 0; }
 .mwm-site-footer__social { list-style: none; display: flex; gap: 12px; margin: 20px 0 0; padding: 0; }
 .mwm-site-footer__social a {
 	width: 36px; height: 36px;
@@ -53,6 +44,7 @@ footer.wp-block-template-part:has(.mwm-site-footer) { margin: 0; }
 }
 .mwm-site-footer__social a:hover { background: var(--mwm-accent); }
 
+/* 2b. Columnas de enlaces */
 .mwm-site-footer__heading {
 	font-size: 14px;
 	font-weight: 700;
@@ -62,30 +54,68 @@ footer.wp-block-template-part:has(.mwm-site-footer) { margin: 0; }
 	margin: 0 0 16px;
 	line-height: 1.3;
 }
-.mwm-site-footer__links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
-.mwm-site-footer__links a { color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 14px; }
-.mwm-site-footer__links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.mwm-site-footer__links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, 0.72); }
+.mwm-site-footer__links a { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.mwm-site-footer__links a:hover,
+.mwm-site-footer__links a[aria-current="page"] { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
-/* 3. Barra inferior */
+/* 2c. Contacto */
+.mwm-site-footer__address {
+	font-style: normal;
+	font-size: 14px;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, 0.72);
+	margin: 0 0 12px;
+	max-width: 280px;
+}
+.mwm-site-footer__actions { margin-top: 20px; }
+.mwm-site-footer__links a.mwm-site-footer__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #fff;
+	font-weight: 700;
+}
+.mwm-site-footer__action svg { flex-shrink: 0; transition: transform var(--mwm-dur-fast); }
+.mwm-site-footer__action:hover svg { transform: translateX(3px); }
+
+/* 3. Franja legal */
 .mwm-site-footer__bottom {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	padding: 24px 0 32px;
-	font-size: 12px;
-	color: rgba(255, 255, 255, 0.5);
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.72);
 	flex-wrap: wrap;
-	gap: 12px;
+	gap: 12px 32px;
 }
-.mwm-site-footer__legal { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; flex-wrap: wrap; }
-.mwm-site-footer__legal a { color: inherit; text-decoration: none; }
-.mwm-site-footer__legal a:hover { color: #fff; }
+.mwm-site-footer__copy { margin: 0; }
+.mwm-site-footer__legal { list-style: none; display: flex; gap: 8px 24px; margin: 0; padding: 0; flex-wrap: wrap; }
+.mwm-site-footer__legal a,
+.mwm-site-footer__cookies { color: inherit; text-decoration: none; font-size: 13px; line-height: 1.5; }
+/* «Personalizar cookies»: botón con aspecto de enlace */
+.mwm-site-footer__cookies {
+	appearance: none;
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font-family: inherit;
+	cursor: pointer;
+}
+.mwm-site-footer__legal a:hover,
+.mwm-site-footer__cookies:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 5. Responsive */
+@media (max-width: 1080px) {
+	.mwm-site-footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+}
 
 @media (max-width: 760px) {
-	.mwm-site-footer__newsletter { grid-template-columns: 1fr; }
-	.mwm-site-footer__form { min-width: 0; }
-	.mwm-site-footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-	.mwm-site-footer__brand { grid-column: 1 / -1; }
-	.mwm-site-footer__bottom { justify-content: center; text-align: center; }
-	.mwm-site-footer__legal { justify-content: center; }
+	.mwm-site-footer { padding-top: 48px; }
+	.mwm-site-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 32px; }
+	.mwm-site-footer__text { max-width: none; }
+	.mwm-site-footer__bottom { flex-direction: column; align-items: flex-start; }
+	.mwm-site-footer__legal { flex-direction: column; gap: 10px; }
 }
