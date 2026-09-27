@@ -1,0 +1,15 @@
+# wp-content: solo se versiona el desarrollo propio + la maqueta de referencia
+/*
+!/.gitignore
+!/uca-emprende-preview/
+!/themes/
+!/plugins/
+
+/themes/*
+!/themes/ucaemprende/
+/plugins/*
+!/plugins/ucaemprende/
+
+.DS_Store
+node_modules/
+*.log
