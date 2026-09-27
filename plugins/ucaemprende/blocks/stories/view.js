@@ -1,7 +1,7 @@
 /**
  * Casos de éxito: baraja en el navegador el pool de startups y repinta N tarjetas,
  * para que la caché de página no muestre siempre las mismas.
- * Misma estructura que mwm_uca_stories_card() en render.php.
+ * Misma estructura que mwm_uca_stories_card() en card.php.
  */
 ( function () {
 	'use strict';

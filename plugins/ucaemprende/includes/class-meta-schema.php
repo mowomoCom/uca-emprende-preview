@@ -158,6 +158,7 @@ class Meta_Schema {
 			'startup'      => array(
 				'panel'  => __( 'Datos de la startup', 'ucaemprende' ),
 				'fields' => array(
+					'subsector'      => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Subsector (se muestra tras el sector: «HealthTech · Rendimiento»)', 'ucaemprende' ) ),
 					'fundadores'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Fundadores', 'ucaemprende' ) ),
 					'generacion'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Generación (p. ej. Generación 2023)', 'ucaemprende' ) ),
 					'cita'           => array( 'type' => 'string', 'control' => 'textarea', 'label' => __( 'Cita', 'ucaemprende' ) ),

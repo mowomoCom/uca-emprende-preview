@@ -1,0 +1,14 @@
+/* ========== STARTUPS · LISTADO COMPLETO (tarjeta en blocks/stories/style.css) ========== */
+.mwm-startups-grid { font-family: var(--mwm-font); }
+/* Tras un hero interior no hace falta el padding superior completo */
+.mwm-hero-interior + .mwm-startups-grid { padding-top: 16px; }
+.mwm-startups-grid .mwm-section-head { margin-bottom: 40px; }
+
+.mwm-startups-grid__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.mwm-startups-grid__count { font-size: 14px; color: var(--mwm-text-secondary); margin: 0 0 24px; min-height: 1.4em; }
+.mwm-startups-grid__grid > [hidden] { display: none; }
+
+@media (max-width: 760px) {
+	.mwm-startups-grid__filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--mwm-gutter)); padding-inline: var(--mwm-gutter); padding-bottom: 4px; scrollbar-width: none; }
+	.mwm-startups-grid__filters .mwm-pill { flex-shrink: 0; }
+}

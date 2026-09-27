@@ -160,6 +160,28 @@ return array(
 			)
 		) . $b( 'blog-featured' ) . $b( 'blog-grid' ) . $b( 'newsletter-band' ),
 	),
+	'startups'    => array(
+		'title'   => 'Startups',
+		'content' => $b(
+			'hero-interior',
+			array(
+				'eyebrow' => 'Casos de éxito',
+				'title'   => 'Empezaron *como tú*.',
+				'lead'    => 'Startups que nacieron en las aulas de la UCA, crecieron en El Olivillo y hoy compiten en su mercado. Todas siguen en la red alumni.',
+			)
+		) . $b( 'startups-grid', array( 'eyebrow' => '', 'title' => '', 'lead' => '' ) ) . $b(
+			'cta-band',
+			array(
+				'variant'   => 'azul',
+				'title'     => '¿Serás la próxima historia?',
+				'text'      => 'Cuéntanos tu idea en una primera cita gratuita y te orientamos hacia el programa que encaja contigo.',
+				'cta1Label' => 'Pedir cita',
+				'cta1Url'   => '/contacto/',
+				'cta2Label' => 'Ver programas',
+				'cta2Url'   => '/programas/',
+			)
+		),
+	),
 	'contacto'    => array(
 		'title'   => 'Contacto',
 		'content' => $b(

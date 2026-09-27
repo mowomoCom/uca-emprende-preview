@@ -453,6 +453,7 @@ class Mwm_Uca_Seed_Command {
 				sanitize_title( $s[0] ),
 				array( 'post_title' => $s[0] ),
 				array(
+					'subsector'     => trim( explode( '·', $s[1] . '·' )[1] ),
 					'fundadores'    => $s[2],
 					'generacion'    => $s[3],
 					'cita'          => $s[4],
@@ -460,7 +461,7 @@ class Mwm_Uca_Seed_Command {
 					'metrica_label' => $s[6],
 					'tono'          => $s[7],
 				),
-				array( 'sector' => $s[1] )
+				array( 'sector' => trim( explode( '·', $s[1] )[0] ) )
 			);
 		}
 		WP_CLI::log( 'Startups: ' . count( $stories ) );

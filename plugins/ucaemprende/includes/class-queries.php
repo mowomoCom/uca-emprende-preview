@@ -127,14 +127,16 @@ class Queries {
 	 * Startups para "Casos de éxito". Se devuelven todas (hasta $pool) para barajar en cliente,
 	 * así la caché de página no congela siempre las mismas tres.
 	 */
-	public static function startups( int $pool = 30 ): array {
+	public static function startups( int $pool = 30, string $orderby = 'rand', array $tax_query = array() ): array {
 		$posts = get_posts(
 			array(
 				'post_type'      => 'startup',
 				'post_status'    => 'publish',
 				'posts_per_page' => $pool,
 				'no_found_rows'  => true,
-				'orderby'        => 'rand',
+				'orderby'        => $orderby,
+				'order'          => 'ASC',
+				'tax_query'      => $tax_query,
 			)
 		);
 		$out = array();
@@ -143,7 +145,9 @@ class Queries {
 			$thumb = get_post_thumbnail_id( $p->ID );
 			$out[] = array(
 				'company'      => get_the_title( $p ),
-				'sector'       => ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '',
+				'sector'       => implode( ' · ', array_filter( array( ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '', (string) mwm_uca_meta( $p->ID, 'subsector' ) ) ) ),
+				'sector_name'  => ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->name : '',
+				'sector_slug'  => ( $terms && ! is_wp_error( $terms ) ) ? $terms[0]->slug : '',
 				'founder'      => (string) mwm_uca_meta( $p->ID, 'fundadores' ),
 				'year'         => (string) mwm_uca_meta( $p->ID, 'generacion' ),
 				'quote'        => (string) mwm_uca_meta( $p->ID, 'cita' ),
