@@ -9,13 +9,13 @@
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"eyebrow": { "type": "string", "default": "Nuestra historia", "control": "text", "label": "Antetítulo" },
-		"title": { "type": "string", "default": "De 1981 a hoy.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"title": { "type": "string", "default": "Nuestra trayectoria.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
 		"lead": { "type": "string", "default": "", "control": "richtext", "label": "Entradilla (opcional)" },
 		"items": { "type": "array", "default": [
-			{ "year": "1981", "title": "Nace la Cátedra", "desc": "La Universidad de Cádiz crea la Cátedra de Emprendedores para acercar la empresa al aula." },
-			{ "year": "2009", "title": "Primer Premio Atrévete", "desc": "Arranca el concurso de ideas que hoy es referente del emprendimiento universitario andaluz." },
-			{ "year": "2016", "title": "Abre El Olivillo", "desc": "Un antiguo cine del casco histórico se convierte en coworking y sede de la comunidad." },
-			{ "year": "2026", "title": "Red de 450+", "desc": "Más de 450 emprendedores formados y una cartera viva de 28 startups en activo." }
+			{ "year": "2009", "title": "Empieza el registro de actividad", "desc": "Desde noviembre de 2009 UCAEmprende contabiliza participaciones, personas acompañadas y proyectos apoyados." },
+			{ "year": "Año", "title": "Hito", "desc": "Describe aquí un hito de la trayectoria de UCAEmprende." },
+			{ "year": "Año", "title": "Hito", "desc": "Describe aquí un hito de la trayectoria de UCAEmprende." },
+			{ "year": "2025", "title": "Más de 47.000 participaciones", "desc": "2.292 personas emprendedoras acompañadas y 1.690 proyectos apoyados hasta diciembre de 2025." }
 		], "control": "repeater", "label": "Hitos", "item": {
 			"year": { "type": "string", "control": "text", "label": "Año" },
 			"title": { "type": "string", "control": "text", "label": "Título" },

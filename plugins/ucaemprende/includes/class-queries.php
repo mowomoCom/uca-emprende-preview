@@ -77,18 +77,45 @@ class Queries {
 	 * @param int $count Número de tarjetas.
 	 */
 	public static function home_activities( int $count = 6 ): array {
-		$list = array_values(
-			array_filter(
-				self::upcoming_activities( 60 ),
-				static function ( $a ) {
-					return ! empty( $a['available'] );
-				}
+		$count     = max( 1, $count );
+		$available = static function ( $a ) {
+			return ! empty( $a['available'] );
+		};
+
+		// 1. Fijadas: consulta propia, así una fijada lejana en el calendario no se queda fuera.
+		$pinned_ids = get_posts(
+			array(
+				'post_type'      => 'actividad',
+				'post_status'    => 'publish',
+				'posts_per_page' => $count,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_key'       => 'fecha',
+				'orderby'        => 'meta_value',
+				'order'          => 'ASC',
+				'meta_query'     => array(
+					array(
+						'key'     => 'fecha',
+						'value'   => current_time( 'Y-m-d' ),
+						'compare' => '>=',
+						'type'    => 'DATE',
+					),
+					array(
+						'key'   => 'destacar_home',
+						'value' => '1',
+					),
+				),
 			)
 		);
-		// Orden estable: fijadas primero, manteniendo el orden por fecha dentro de cada grupo.
-		$pinned = array_values( array_filter( $list, static function ( $a ) { return ! empty( $a['pinned'] ); } ) );
-		$rest   = array_values( array_filter( $list, static function ( $a ) { return empty( $a['pinned'] ); } ) );
-		return array_slice( array_merge( $pinned, $rest ), 0, max( 1, $count ) );
+		$pinned = array_values( array_filter( array_map( 'mwm_uca_activity', $pinned_ids ), $available ) );
+
+		// 2. El resto por fecha, sin las ya fijadas; se pide margen por si alguna no admite inscripción.
+		$rest = array();
+		if ( count( $pinned ) < $count ) {
+			$rest = self::upcoming_activities( ( $count - count( $pinned ) ) * 3 + 6, array( 'post__not_in' => $pinned_ids ? $pinned_ids : array( 0 ) ) );
+			$rest = array_values( array_filter( $rest, $available ) );
+		}
+		return array_slice( array_merge( $pinned, $rest ), 0, $count );
 	}
 
 	/**
@@ -97,9 +124,10 @@ class Queries {
 	 * @param int $count Número de proyectos.
 	 */
 	public static function home_projects( int $count = 3 ): array {
+		// Orden: «Orden» del proyecto (atributos de página) y, a igualdad, el más reciente.
 		$featured = self::startups(
 			$count,
-			'menu_order',
+			'menu_order date',
 			array(),
 			array(
 				array(
@@ -180,7 +208,7 @@ class Queries {
 				'post_status'    => 'publish',
 				'posts_per_page' => $pool,
 				'no_found_rows'  => true,
-				'orderby'        => $orderby,
+				'orderby'        => 'menu_order date' === $orderby ? array( 'menu_order' => 'ASC', 'date' => 'DESC' ) : $orderby,
 				'order'          => 'date' === $orderby ? 'DESC' : 'ASC',
 				'tax_query'      => $tax_query,
 				'meta_query'     => $meta_query,

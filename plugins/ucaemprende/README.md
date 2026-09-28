@@ -12,9 +12,12 @@ ucaemprende.php               bootstrap + constantes MWM_UCA_*
 includes/class-plugin.php     registro de bloques (glob blocks/*), categorías, assets del editor
 includes/class-meta-schema.php esquema de metacampos de los CPT (mismo formato que los attributes)
 includes/class-post-types.php CPT actividad, programa, convocatoria, startup + taxonomías + meta
-includes/class-queries.php    consultas: upcoming_activities, next_activity, calls, startups, related
-includes/class-rest.php       GET /wp-json/mwm/v1/actividades
+includes/class-queries.php    consultas: upcoming_activities, home_activities, calls, startups, home_projects, related
+includes/class-rest.php       proyección pública de actividades para el JSON del explorador (sin rutas REST)
 includes/class-settings.php   Ajustes → UCA Emprende (datos globales) → mwm_uca_setting()
+includes/class-front.php      menú activo, búsqueda (índice _mwm_search_text), SEO básico, 301 de slugs antiguos
+includes/class-newsletter.php boletín: validación de suscripciones públicas (plugin Newsletter)
+includes/class-cookies.php   banner y panel de cookies (mwm_uca_consent)
 includes/helpers.php          iconos, títulos destacados, botones, imágenes, fechas, breadcrumb…
 assets/editor.js              editor genérico (controles a partir de los attributes)
 blocks/{slug}/                block.json + render.php + style.css (+ view.js)

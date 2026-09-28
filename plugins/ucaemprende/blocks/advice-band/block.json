@@ -24,6 +24,7 @@
 			],
 			"control": "repeater",
 			"label": "Pasos",
+			"help": "No se muestran si has elegido una foto en el panel «Foto o pasos»: la foto los sustituye.",
 			"panel": "Foto o pasos",
 			"item": {
 				"icon": { "type": "string", "control": "select", "label": "Icono", "options": [{"value":"lightbulb","label":"Bombilla"},{"value":"graduationCap","label":"Birrete"},{"value":"target","label":"Diana"},{"value":"euro","label":"Euro"},{"value":"award","label":"Medalla"},{"value":"sparkles","label":"Destellos"},{"value":"users","label":"Personas"},{"value":"home","label":"Casa"},{"value":"briefcase","label":"Maletín"},{"value":"book","label":"Libro"},{"value":"calendar","label":"Calendario"},{"value":"clock","label":"Reloj"},{"value":"mapPin","label":"Ubicación"},{"value":"play","label":"Play"},{"value":"star","label":"Estrella"},{"value":"send","label":"Enviar"},{"value":"phone","label":"Teléfono"},{"value":"mail","label":"Email"},{"value":"wifi","label":"Wifi"},{"value":"coffee","label":"Café"},{"value":"monitor","label":"Pantalla"},{"value":"lock","label":"Candado"},{"value":"heart","label":"Corazón"},{"value":"globe","label":"Mundo"},{"value":"trendingUp","label":"Crecimiento"},{"value":"check","label":"Check"}] },

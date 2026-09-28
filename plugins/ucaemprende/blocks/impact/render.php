@@ -83,7 +83,6 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-impact mwm-s
 						<p class="mwm-impact__projects-lead"><?php echo esc_html( $mwm_ptext ); ?></p>
 					<?php endif; ?>
 				</div>
-				<?php echo $mwm_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 
 			<?php if ( $mwm_projects ) : ?>
@@ -99,6 +98,9 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-impact mwm-s
 					<p class="mwm-empty__title"><?php esc_html_e( 'Pronto contaremos aquí sus proyectos', 'ucaemprende' ); ?></p>
 					<p><?php esc_html_e( 'Aún no hay proyectos apoyados publicados.', 'ucaemprende' ); ?></p>
 				</div>
+			<?php endif; ?>
+			<?php if ( $mwm_button ) : ?>
+				<div class="mwm-impact__cta"><?php echo $mwm_button; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			<?php endif; ?>
 		</div>
 	</div>

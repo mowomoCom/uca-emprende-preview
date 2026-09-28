@@ -15,7 +15,7 @@
 		"buttonLabel": { "type": "string", "default": "Ver todas las noticias", "control": "text", "label": "Botón · texto" },
 		"buttonUrl": { "type": "string", "default": "/blog/", "control": "url", "label": "Botón · enlace" },
 		"count": { "type": "string", "default": "3", "control": "select", "label": "Número de noticias", "options": [ { "value": "3", "label": "3" }, { "value": "6", "label": "6" } ], "panel": "Listado", "help": "Las más recientes." },
-		"category": { "type": "string", "default": "", "control": "text", "label": "Solo de la categoría (slug)", "help": "Vacío = todas las categorías.", "panel": "Listado" },
+		"category": { "type": "string", "default": "", "control": "text", "label": "Solo de la categoría (slug)", "help": "Slug de la categoría (Entradas → Categorías), p. ej. convocatorias. Vacío = todas.", "panel": "Listado" },
 		"showExcerpt": { "type": "boolean", "default": false, "control": "toggle", "label": "Mostrar entradilla", "panel": "Listado" },
 		"background": { "type": "string", "default": "white", "control": "select", "label": "Fondo", "options": [ { "value": "white", "label": "Blanco" }, { "value": "alt", "label": "Gris claro" } ], "panel": "Diseño" },
 		"align": { "type": "string", "default": "full" }

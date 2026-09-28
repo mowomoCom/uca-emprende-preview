@@ -151,13 +151,18 @@
 						return;
 					}
 					var text = toText( payload );
+					var confirmed = ! text || ( config.confirmed && text === normalize( config.confirmed ) );
 					if ( config.exists && text === normalize( config.exists ) ) {
-						setStatus( 'info', text );
-					} else if ( config.pending && text === normalize( config.pending ) ) {
-						// Doble opt-in (o suscriptor ya existente): hay que confirmar desde el correo.
-						setStatus( 'info', text );
-					} else {
+						// El texto del plugin para «ya existe» es genérico («Suscriptor no encontrado…»): mensaje propio.
+						setStatus( 'info', messages.exists || text );
+					} else if ( confirmed ) {
+						// Alta confirmada (opt-in simple): mensaje de éxito editable del bloque.
 						setStatus( 'success', config.success || text );
+						form.reset();
+					} else {
+						// Doble opt-in u otra respuesta del plugin (puede llevar {name} ya sustituido):
+						// se muestra su texto tal cual para no anunciar un éxito que aún no lo es.
+						setStatus( 'info', text );
 						form.reset();
 					}
 					status.focus();

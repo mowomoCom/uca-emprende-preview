@@ -4,9 +4,13 @@
    (top negativo = su altura) y la barra principal queda fija. */
 header.wp-block-template-part:has(.mwm-site-header) {
 	position: sticky;
-	top: calc(var(--mwm-adminbar, 0px) - var(--mwm-topbar-h, 40px));
+	top: var(--mwm-adminbar, 0px);
 	z-index: 50;
 	margin: 0;
+}
+/* Con barra superior, esta se va con el scroll y solo queda fija la barra principal */
+header.wp-block-template-part:has(.mwm-site-header__top) {
+	top: calc(var(--mwm-adminbar, 0px) - var(--mwm-topbar-h, 40px));
 }
 
 .mwm-site-header { font-family: var(--mwm-font); }
@@ -353,3 +357,6 @@ header.wp-block-template-part:has(.mwm-site-header) {
 .mwm-search-again .wp-block-search__button:hover { background: var(--mwm-primary-hover, var(--mwm-primary)); }
 /* Sin resultados, la rejilla ya trae su propio formulario: no se duplica. */
 .mwm-search-again:has(+ .mwm-blog-grid .mwm-blog-grid__empty) { display: none; }
+
+/* Foco visible del buscador desplegable: el campo no tiene borde, se marca la fila del formulario */
+.mwm-site-header__search-form:focus-within { box-shadow: inset 0 -2px 0 var(--mwm-primary); }

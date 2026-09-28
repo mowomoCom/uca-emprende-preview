@@ -110,7 +110,7 @@
 .mwm-activities-explorer__nav-btn:disabled { color: var(--mwm-text-tertiary); cursor: default; }
 
 .mwm-activities-explorer__mini { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-.mwm-activities-explorer__mini-dow { text-align: center; font-size: 10px; font-weight: 900; color: var(--mwm-text-tertiary); padding: 2px 0; }
+.mwm-activities-explorer__mini-dow { text-align: center; font-size: 10px; font-weight: 900; color: var(--mwm-text-secondary); padding: 2px 0; }
 .mwm-activities-explorer__mini-day {
 	aspect-ratio: 1 / 1;
 	border-radius: var(--mwm-radius-sm);
@@ -327,7 +327,7 @@
 	transition: background var(--mwm-dur-fast) var(--mwm-ease-out);
 }
 .mwm-activities-explorer__cal-cell.is-blank { background: var(--mwm-bg-alt); }
-.mwm-activities-explorer__cal-day { font-size: 15px; font-weight: 700; color: var(--mwm-text-tertiary); }
+.mwm-activities-explorer__cal-day { font-size: 15px; font-weight: 700; color: var(--mwm-text-secondary); }
 .mwm-activities-explorer__cal-cell.has-acts .mwm-activities-explorer__cal-day { color: var(--mwm-primary); }
 .mwm-activities-explorer__cal-event {
 	display: block;

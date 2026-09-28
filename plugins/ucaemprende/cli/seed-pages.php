@@ -3,8 +3,8 @@
  * Seed de páginas compuestas con bloques + menús + ajustes de lectura.
  *
  * Los slugs son los de producción (emprende.uca.es): el cliente pide conservar sus URLs.
- * Las páginas que solo existen en producción se crean aquí como páginas sencillas para que ningún
- * enlace dé 404 en local; en producción ya existen y el seed (sin --update) no las toca.
+ * Las páginas que solo existen en producción se crean aquí como marcadores para que ningún enlace
+ * dé 404 en local; si ya existen, el seed no las toca nunca (ni con --update).
  *
  * @package MwmUcaEmprende
  */
@@ -31,7 +31,10 @@ function mwm_uca_seed_rename_slugs(): void {
 		'sobre'     => 'ucaemprende',
 		'cookies'   => 'politica-de-cookies',
 	);
+	// Redirecciones 301 de los slugs antiguos (las atiende Front::redirect_old_slugs).
+	$redirects = (array) get_option( 'mwm_uca_slug_redirects', array() );
 	foreach ( $map as $old => $new ) {
+		$redirects[ $old ] = $new;
 		$old_page = get_page_by_path( $old );
 		if ( $old_page && ! get_page_by_path( $new ) ) {
 			wp_update_post(
@@ -43,6 +46,7 @@ function mwm_uca_seed_rename_slugs(): void {
 			WP_CLI::log( "Slug renombrado: /$old/ → /$new/" );
 		}
 	}
+	update_option( 'mwm_uca_slug_redirects', $redirects, false );
 }
 
 /**
@@ -108,6 +112,12 @@ function mwm_uca_seed_pages( $seed ): void {
 	$ids = array();
 	$i   = 0;
 	foreach ( $pages as $slug => $p ) {
+		// Marcadores de páginas que existen en producción: solo se crean si faltan.
+		$existing = ! empty( $p['placeholder'] ) ? get_page_by_path( $slug ) : null;
+		if ( $existing ) {
+			$ids[ $slug ] = (int) $existing->ID;
+			continue;
+		}
 		$ids[ $slug ] = $seed->upsert(
 			'page',
 			$slug,
@@ -141,15 +151,16 @@ function mwm_uca_seed_pages( $seed ): void {
 		}
 	}
 
-	// Privacidad y accesibilidad pasan a enlaces institucionales de uca.es: las páginas locales, a borrador.
-	foreach ( array( 'privacidad', 'accesibilidad' ) as $slug ) {
+	// Privacidad y accesibilidad pasan a enlaces institucionales de uca.es: las páginas de ejemplo del
+	// desarrollo, a borrador. Solo en local: en staging/producción pueden ser páginas reales.
+	foreach ( 'local' === wp_get_environment_type() ? array( 'privacidad', 'accesibilidad' ) : array() as $slug ) {
 		$page = get_page_by_path( $slug );
 		if ( $page && 'publish' === $page->post_status ) {
 			wp_update_post( array( 'ID' => $page->ID, 'post_status' => 'draft' ) );
 			WP_CLI::log( "Página /$slug/ a borrador (el pie enlaza a uca.es)." );
 		}
 	}
-	if ( ! empty( $ids['politica-de-cookies'] ) ) {
+	if ( 'local' === wp_get_environment_type() && ! empty( $ids['politica-de-cookies'] ) ) {
 		update_option( 'wp_page_for_privacy_policy', 0 );
 	}
 

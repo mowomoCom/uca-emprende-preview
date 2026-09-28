@@ -112,9 +112,9 @@ return array(
 			'hero-interior',
 			array(
 				'variant'     => 'buscador',
-				'eyebrow'     => 'Agenda UCA Emprende · curso 2026/27',
+				'eyebrow'     => 'Actividades UCAEmprende',
 				'title'       => "Un *plan*\ncada semana.",
-				'lead'        => 'Talleres, webinars, programas y convocatorias para toda la comunidad UCA. Filtra por lo que te interesa y apúntate en dos clicks — todas son <strong>gratuitas</strong>.',
+				'lead'        => 'Consulta los próximos cursos, talleres y encuentros de UCAEmprende. Filtra por fecha o tipo de actividad y encuentra la que te ayude a aprender, conectar o avanzar con tu proyecto.',
 				'suggestions' => array( 'Premio Atrévete', 'El Olivillo', 'Demo Day' ),
 			)
 		) . $b( 'calls-open' ) . $b( 'activities-explorer' ) . $b(
@@ -358,8 +358,9 @@ return array(
 	// Páginas que ya existen en producción: aquí solo evitan 404 en local (el seed no las toca si existen).
 	static function ( $title ) use ( $b ) {
 		return array(
-			'title'   => $title,
-			'content' => $b( 'hero-interior', array( 'eyebrow' => 'UCAEmprende', 'title' => $title, 'lead' => 'Contenido pendiente de migrar desde la web actual de UCAEmprende.' ) ),
+			'title'       => $title,
+			'content'     => $b( 'hero-interior', array( 'eyebrow' => 'UCAEmprende', 'title' => $title, 'lead' => 'Contenido pendiente de migrar desde la web actual de UCAEmprende.' ) ),
+			'placeholder' => true, // Nunca sobrescribe una página existente (ni con --update).
 		);
 	},
 	array(

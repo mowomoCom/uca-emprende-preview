@@ -50,7 +50,7 @@
 	font-size: 13px;
 	font-weight: 900;
 	letter-spacing: 0.06em;
-	color: var(--mwm-text-tertiary);
+	color: var(--mwm-text-secondary); /* 5,3:1 (tertiary no llegaba a 4,5:1) */
 }
 .mwm-feature-grid__item-title {
 	font-size: 19px;

@@ -117,7 +117,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-site-header'
 		<div class="mwm-container mwm-site-header__inner">
 			<a class="mwm-site-header__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 				<?php echo $mwm_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span class="mwm-sr-only"><?php esc_html_e( 'UCA Emprende · Inicio', 'ucaemprende' ); ?></span>
+				<span class="mwm-sr-only"><?php esc_html_e( 'UCAEmprende · Inicio', 'ucaemprende' ); ?></span>
 			</a>
 
 			<nav class="mwm-site-header__nav" aria-label="<?php esc_attr_e( 'Principal', 'ucaemprende' ); ?>" data-mwm-nav>
@@ -145,7 +145,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-site-header'
 		<?php if ( $mwm_show_search ) : ?>
 			<div class="mwm-site-header__search" id="<?php echo esc_attr( $mwm_uid ); ?>-search" hidden>
 				<form class="mwm-container mwm-site-header__search-form" role="search" aria-label="<?php esc_attr_e( 'Buscador del sitio', 'ucaemprende' ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<label class="mwm-sr-only" for="<?php echo esc_attr( $mwm_uid ); ?>-s"><?php esc_html_e( 'Buscar en UCA Emprende', 'ucaemprende' ); ?></label>
+					<label class="mwm-sr-only" for="<?php echo esc_attr( $mwm_uid ); ?>-s"><?php esc_html_e( 'Buscar en UCAEmprende', 'ucaemprende' ); ?></label>
 					<?php echo mwm_uca_icon( 'search', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<input type="search" id="<?php echo esc_attr( $mwm_uid ); ?>-s" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Buscar actividades, programas, noticias…', 'ucaemprende' ); ?>" required>
 					<button type="submit" class="mwm-btn mwm-btn--secondary mwm-btn--sm"><?php esc_html_e( 'Buscar', 'ucaemprende' ); ?></button>
@@ -153,10 +153,10 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-site-header'
 			</div>
 		<?php endif; ?>
 
-		<nav class="mwm-site-header__mobile" id="<?php echo esc_attr( $mwm_uid ); ?>-mobile" aria-label="<?php esc_attr_e( 'Principal (móvil)', 'ucaemprende' ); ?>" hidden>
+		<nav class="mwm-site-header__mobile" id="<?php echo esc_attr( $mwm_uid ); ?>-mobile" aria-label="<?php esc_attr_e( 'Principal (móvil)', 'ucaemprende' ); ?>" data-mwm-mobile-nav>
 			<?php if ( $mwm_show_search ) : ?>
 				<form class="mwm-site-header__mobile-search" role="search" aria-label="<?php esc_attr_e( 'Buscador del sitio (menú)', 'ucaemprende' ); ?>" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<label class="mwm-sr-only" for="<?php echo esc_attr( $mwm_uid ); ?>-ms"><?php esc_html_e( 'Buscar en UCA Emprende', 'ucaemprende' ); ?></label>
+					<label class="mwm-sr-only" for="<?php echo esc_attr( $mwm_uid ); ?>-ms"><?php esc_html_e( 'Buscar en UCAEmprende', 'ucaemprende' ); ?></label>
 					<input type="search" id="<?php echo esc_attr( $mwm_uid ); ?>-ms" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Buscar actividades, noticias…', 'ucaemprende' ); ?>" required>
 					<button type="submit" class="mwm-btn mwm-btn--secondary mwm-btn--sm" aria-label="<?php esc_attr_e( 'Buscar', 'ucaemprende' ); ?>"><?php echo mwm_uca_icon( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 				</form>

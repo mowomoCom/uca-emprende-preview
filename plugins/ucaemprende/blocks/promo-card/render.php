@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $mwm_image = is_array( $attributes['image'] ?? null ) ? $attributes['image'] : array();
 if ( empty( $mwm_image['alt'] ) ) {
-	$mwm_image['alt'] = __( 'Edificio El Olivillo, coworking UCA Emprende, casco histórico de Cádiz', 'ucaemprende' );
+	$mwm_image['alt'] = __( 'Edificio El Olivillo, coworking UCAEmprende en el centro de Cádiz', 'ucaemprende' );
 }
 $mwm_img = mwm_uca_image(
 	$mwm_image,

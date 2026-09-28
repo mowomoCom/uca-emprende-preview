@@ -2,8 +2,8 @@
 /**
  * Casos de éxito (StoriesAndNewsletter.jsx → SuccessStories + StoryCard).
  *
- * SSR pinta las N primeras (Queries::startups() ya viene barajado) y view.js vuelve a barajar
- * el pool completo en el navegador para que la caché de página no congele siempre las mismas.
+ * Pinta N proyectos en orden aleatorio (Queries::startups() con orderby rand). Sin barajado en
+ * cliente: la tarjeta (card.php) tiene varios formatos y se pinta solo en el servidor.
  *
  * @package MwmUcaEmprende
  *
@@ -53,9 +53,6 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-stories mwm-
 				}
 				?>
 			</div>
-			<?php if ( count( $mwm_pool ) > $mwm_count ) : ?>
-				<script type="application/json" data-mwm-stories-pool><?php echo wp_json_encode( $mwm_pool, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ); ?></script>
-			<?php endif; ?>
 		<?php else : ?>
 			<div class="mwm-empty">
 				<p class="mwm-empty__title"><?php esc_html_e( 'Pronto contaremos aquí sus historias', 'ucaemprende' ); ?></p>

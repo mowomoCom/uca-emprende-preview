@@ -354,6 +354,7 @@ function mwm_uca_activity( $post ): array {
 	}
 
 	$thumb_id = get_post_thumbnail_id( $id );
+	$status   = mwm_uca_activity_status( $id, $total, $taken );
 
 	return array(
 		'id'          => $id,
@@ -377,7 +378,7 @@ function mwm_uca_activity( $post ): array {
 		'image_id'    => $thumb_id ? (int) $thumb_id : 0,
 		'image'       => $thumb_id ? (string) wp_get_attachment_image_url( $thumb_id, 'medium_large' ) : '',
 		'signup_url'  => (string) mwm_uca_meta( $id, 'inscripcion_url' ),
-		'status'      => $status = mwm_uca_activity_status( $id, $total, $taken ),
+		'status'      => $status,
 		'status_label' => mwm_uca_activity_status_label( $status ),
 		'available'   => in_array( $status, array( 'abierta', 'sin-inscripcion' ), true ),
 		'pinned'      => (bool) mwm_uca_meta( $id, 'destacar_home' ),
@@ -580,7 +581,13 @@ function mwm_uca_impact(): array {
  * @return string abierta | sin-inscripcion | completa | cerrada
  */
 function mwm_uca_activity_status( int $id, int $total = 0, int $taken = 0 ): string {
-	$status = (string) mwm_uca_meta( $id, 'inscripcion_estado' );
+	$raw = (string) get_post_meta( $id, 'inscripcion_estado', true );
+	if ( '' === $raw ) {
+		// Sin estado guardado (actividades migradas o antiguas): si no hay URL de inscripción ni cupo,
+		// se trata como entrada libre en lugar de anunciar una inscripción que no existe.
+		$raw = ( '' === (string) get_post_meta( $id, 'inscripcion_url', true ) && $total <= 0 ) ? 'sin-inscripcion' : 'abierta';
+	}
+	$status = $raw;
 	if ( ! in_array( $status, array( 'abierta', 'sin-inscripcion', 'completa', 'cerrada' ), true ) ) {
 		$status = 'abierta';
 	}

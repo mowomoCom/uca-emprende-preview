@@ -37,6 +37,9 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-news-latest 
 ?>
 <section <?php echo $mwm_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mwm-container">
+		<?php if ( $mwm_cat && ! get_category_by_slug( $mwm_cat ) && mwm_uca_is_editor_preview() ) : ?>
+			<p class="mwm-empty"><?php echo esc_html( sprintf( /* translators: %s: slug */ __( "No existe la categoría «%s»: se muestran las noticias de todas las categorías.", "ucaemprende" ), $mwm_cat ) ); ?></p>
+		<?php endif; ?>
 		<header class="mwm-section-head mwm-news-latest__head">
 			<div class="mwm-section-head__text">
 				<?php if ( '' !== $mwm_eyebrow ) : ?>

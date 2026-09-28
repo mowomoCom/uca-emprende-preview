@@ -70,7 +70,7 @@
 .mwm-form textarea { resize: vertical; min-height: 140px; }
 .mwm-form input:focus,
 .mwm-form select:focus,
-.mwm-form textarea:focus { border-color: var(--mwm-primary); box-shadow: var(--mwm-shadow-focus); }
+.mwm-form textarea:focus { border-color: var(--mwm-primary); box-shadow: 0 0 0 2px var(--mwm-focus-color, var(--mwm-primary)); }
 .mwm-form ::placeholder { color: var(--mwm-text-tertiary); }
 
 .mwm-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -187,3 +187,7 @@ form.mwm-form--inverse.unaccepted .wpcf7-response-output { border-color: var(--m
 	background-position: right 28px center;
 	background-size: 18px;
 }
+
+/* Botón de envío deshabilitado (CF7 lo bloquea hasta aceptar la privacidad): que se note */
+.mwm-form .wpcf7-submit:disabled,
+.mwm-form .wpcf7-submit[disabled] { opacity: 0.5; cursor: not-allowed; box-shadow: none; }

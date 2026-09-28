@@ -172,7 +172,16 @@
 					isDestructive: true,
 					style: { marginLeft: '8px' },
 					onClick: function () { onChange( null ); },
-				}, __( 'Quitar', TD ) ) : null
+				}, __( 'Quitar', TD ) ) : null,
+				// Texto alternativo editable aquí (no solo desde la biblioteca de medios). Solo imágenes.
+				media && isImage ? el( components.TextControl, {
+					label: __( 'Texto alternativo', TD ),
+					help: __( 'Describe la foto para quien no la ve. Vacío si es decorativa.', TD ),
+					value: media.alt || '',
+					onChange: function ( v ) { onChange( Object.assign( {}, media, { alt: v } ) ); },
+					__nextHasNoMarginBottom: true,
+				} ) : null,
+				help ? el( 'p', { className: 'components-base-control__help' }, help ) : null
 			);
 		}
 
@@ -478,7 +487,7 @@
 						{ key: 'mwm-cf7', title: __( 'Formulario', TD ), initialOpen: false },
 						el( components.TextControl, {
 							label: __( 'ID del formulario Contact Form 7', TD ),
-							help: __( 'ID numérico o hash de Contact Form 7. Vacío = el formulario de Ajustes; si no existe, se muestra un aviso con el email de contacto.', TD ),
+							help: __( 'ID numérico o hash de Contact Form 7. Vacío o inexistente = el formulario por defecto del sitio; si tampoco existe, se muestra un aviso con el email de contacto.', TD ),
 							value: props.attributes.formId || '',
 							onChange: function ( value ) {
 								props.setAttributes( { formId: value.replace( /[^A-Za-z0-9_-]/g, '' ) } );
@@ -570,3 +579,4 @@
 		wp.plugins.registerPlugin( 'mwm-uca-meta', { render: MetaPanel } );
 	}
 } )( window.wp );
+

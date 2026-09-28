@@ -100,6 +100,8 @@
 			} );
 			var src = placeholder.getAttribute( 'data-src' );
 			if ( src ) {
+				// Los scripts creados por JS son async por defecto: se respeta el orden salvo que pidan async.
+				script.async = placeholder.hasAttribute( 'async' );
 				script.src = src;
 			} else {
 				script.text = placeholder.text;
@@ -143,7 +145,18 @@
 	}
 
 	function hideBanner() {
+		var hadFocus = banner.contains( document.activeElement );
 		banner.hidden = true;
+		// Si el foco estaba en el banner (Aceptar/Rechazar), no se pierde en <body>: va al contenido.
+		if ( hadFocus ) {
+			var main = document.querySelector( 'main' );
+			if ( main ) {
+				if ( ! main.hasAttribute( 'tabindex' ) ) {
+					main.setAttribute( 'tabindex', '-1' );
+				}
+				main.focus( { preventScroll: true } );
+			}
+		}
 		root.classList.remove( 'has-banner' );
 	}
 
@@ -220,6 +233,13 @@
 		if ( ! target || ! document.contains( target ) || ( target.closest && target.closest( '[hidden]' ) ) ) {
 			// El botón que lo abrió ya no está (p. ej. «Configurar» del banner tras guardar).
 			target = ! banner.hidden ? banner.querySelector( '[data-mwm-cookies-settings]' ) : null;
+			// Sin banner (ya se ha elegido): el foco va al inicio del contenido, no se pierde en <body>.
+			if ( ! target ) {
+				target = document.querySelector( 'main' ) || document.getElementById( 'wp-skip-link' );
+				if ( target && ! target.hasAttribute( 'tabindex' ) ) {
+					target.setAttribute( 'tabindex', '-1' );
+				}
+			}
 		}
 		if ( target && target.focus ) {
 			target.focus();

@@ -35,7 +35,8 @@ $mwm_error = in_array( $mwm_state, array( 'email', 'privacy' ), true ) ? $mwm_st
 $mwm_note  = '';
 $mwm_note_type = '';
 if ( 'ok' === $mwm_state ) {
-	$mwm_note      = $mwm_success;
+	// Sin JS no sabemos si el plugin exige confirmar por correo (doble opt-in): mensaje neutro y veraz.
+	$mwm_note      = __( 'Hemos recibido tu suscripción. Si hace falta confirmarla, te hemos enviado un correo electrónico.', 'ucaemprende' );
 	$mwm_note_type = 'success';
 } elseif ( 'spam' === $mwm_state ) {
 	$mwm_note      = $mwm_messages['spam'];
@@ -54,11 +55,21 @@ $mwm_config = array(
 	'success'  => $mwm_success,
 	'exists'   => $mwm_texts['exists'],
 	'pending'  => $mwm_texts['pending'],
+	'confirmed' => $mwm_texts['confirmed'],
 	'messages' => $mwm_messages,
 );
 ?>
 <section <?php echo $mwm_wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="mwm-container">
+		<?php
+		// Aviso solo en el editor: la casilla obligatoria remite a una página aún sin contenido real.
+		if ( $mwm_is_preview && $mwm_link_url ) {
+			$mwm_target = get_page_by_path( trim( (string) wp_parse_url( mwm_uca_url( $mwm_link_url ), PHP_URL_PATH ), "/" ) );
+			if ( $mwm_target && false !== strpos( (string) $mwm_target->post_content, "pendiente de migrar" ) ) {
+				echo "<p class=\"mwm-empty\">" . esc_html__( "Atención: la página de información sobre protección de datos del boletín aún no tiene su contenido definitivo. Revísala antes de publicar.", "ucaemprende" ) . "</p>";
+			}
+		}
+		?>
 		<div class="mwm-newsletter-band__grid">
 			<div class="mwm-newsletter-band__text">
 				<?php if ( ! empty( $attributes['eyebrow'] ) ) : ?>

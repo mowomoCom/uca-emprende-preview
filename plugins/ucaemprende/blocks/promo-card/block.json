@@ -8,7 +8,7 @@
 	"description": "Tarjeta partida imagen + texto (Coworking UCA – El Olivillo): foto con píldora de ubicación y cifra opcional, antetítulo, título, texto, lista de atributos con icono y un botón.",
 	"textdomain": "ucaemprende",
 	"attributes": {
-		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "Edificio El Olivillo, coworking UCA Emprende, casco histórico de Cádiz" }, "control": "media", "label": "Imagen", "panel": "Imagen", "help": "Vacío = foto provisional de El Olivillo." },
+		"image": { "type": "object", "default": { "id": 0, "url": "", "alt": "Edificio El Olivillo, coworking UCAEmprende en el centro de Cádiz" }, "control": "media", "label": "Imagen", "panel": "Imagen", "help": "Vacío = foto provisional de El Olivillo." },
 		"location": { "type": "string", "default": "Casco histórico · Cádiz", "control": "text", "label": "Píldora de ubicación", "help": "Vacío = sin píldora.", "panel": "Imagen" },
 		"showFigure": { "type": "boolean", "default": false, "control": "toggle", "label": "Mostrar cifra sobre la foto", "help": "Solo si el dato está verificado.", "panel": "Imagen" },
 		"figure": { "type": "string", "default": "600", "control": "text", "label": "Cifra", "panel": "Imagen", "showIf": { "showFigure": true } },

@@ -116,6 +116,13 @@ if ( ! empty( $attributes['fromPost'] ) || ! empty( $attributes['fromArchive'] )
 	}
 	$mwm_crumbs  = $mwm_ctx['crumbs'];
 	$mwm_current = $mwm_ctx['current'];
+	// En el editor de plantillas (archivo, búsqueda) no hay consulta real: marcador explícito
+	// en lugar de mostrar el título por defecto del bloque como si fuera el definitivo.
+	if ( ! empty( $attributes['fromArchive'] ) && mwm_uca_is_editor_preview() && '' === $mwm_ctx['title'] && ( '' === trim( $mwm_title ) || mwm_uca_hero_interior_default( 'title' ) === $mwm_title ) ) {
+		$mwm_title   = __( 'Título del archivo o de la búsqueda (automático)', 'ucaemprende' );
+		$mwm_lead    = esc_html__( 'En la web se muestra el nombre de la categoría, etiqueta o los resultados de la búsqueda.', 'ucaemprende' );
+		$mwm_current = __( 'Archivo', 'ucaemprende' );
+	}
 } else {
 	$mwm_post = get_post();
 	if ( $mwm_post && 'page' === $mwm_post->post_type ) {

@@ -12,7 +12,7 @@
 		"breadcrumbLabel": { "type": "string", "default": "", "control": "text", "label": "Texto de la miga actual", "help": "Vacío = título de la página.", "showIf": { "showBreadcrumb": true } },
 		"eyebrow": { "type": "string", "default": "Coworking El Olivillo · Cádiz", "control": "text", "label": "Antetítulo" },
 		"title": { "type": "string", "default": "Un antiguo cine convertido en ==laboratorio de ideas==.", "control": "textarea", "label": "Título (H1)", "help": "*cursiva* y ==naranja== para destacar" },
-		"lead": { "type": "string", "default": "600 m² en pleno casco histórico con puestos de trabajo, dos salas de reuniones, zona maker y una comunidad activa de <strong>80+ emprendedores UCA</strong> trabajando cada día.", "control": "richtext", "label": "Entradilla" },
+		"lead": { "type": "string", "default": "Un espacio de trabajo y comunidad en el centro de Cádiz para impulsar ideas y proyectos vinculados a la Universidad de Cádiz.", "control": "richtext", "label": "Entradilla" },
 		"cta1Label": { "type": "string", "default": "Reservar visita", "control": "text", "label": "Botón 1 · texto", "panel": "Botones" },
 		"cta1Url": { "type": "string", "default": "/contacto/", "control": "url", "label": "Botón 1 · enlace", "panel": "Botones" },
 		"cta2Label": { "type": "string", "default": "Reservar sala", "control": "text", "label": "Botón 2 · texto", "panel": "Botones" },

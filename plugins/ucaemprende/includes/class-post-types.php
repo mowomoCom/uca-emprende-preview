@@ -88,7 +88,7 @@ class Post_Types {
 					'exclude_from_search' => true,
 					'has_archive'        => false,
 					'rewrite'            => false,
-					'supports'           => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
+					'supports'           => array( 'title', 'editor', 'thumbnail', 'custom-fields', 'page-attributes' ),
 					'template'           => array(),
 					'template_lock'      => 'all',
 				)

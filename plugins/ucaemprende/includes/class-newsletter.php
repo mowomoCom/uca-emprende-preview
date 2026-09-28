@@ -37,6 +37,31 @@ class Newsletter_Band {
 	public function init(): void {
 		add_action( 'newsletter_action', array( $this, 'guard' ), 1, 1 );
 		add_filter( 'newsletter_subscription', array( $this, 'filter_subscription' ), 1, 1 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'dequeue_plugin_assets' ), 100 );
+		add_action( 'admin_init', array( $this, 'remove_plugin_block' ), 100 ); // El plugin lo registra en admin_init (10).
+	}
+
+	/**
+	 * El plugin registra el bloque «tnp/minimal» (API v1, aviso de deprecación en el editor). La web usa
+	 * su propio bloque de boletín (mwm/newsletter-band), así que se retira del editor.
+	 */
+	public function remove_plugin_block(): void {
+		if ( \WP_Block_Type_Registry::get_instance()->is_registered( 'tnp/minimal' ) ) {
+			unregister_block_type( 'tnp/minimal' );
+		}
+		wp_deregister_script( 'tnp-blocks' );
+	}
+
+	/**
+	 * Nuestro formulario no usa el CSS/JS del plugin: se retiran salvo en su propia página (/newsletter/),
+	 * donde el plugin pinta confirmaciones, perfil y baja.
+	 */
+	public function dequeue_plugin_assets(): void {
+		if ( is_page( 'newsletter' ) ) {
+			return;
+		}
+		wp_dequeue_style( 'newsletter' );
+		wp_dequeue_script( 'newsletter' );
 	}
 
 	/**
@@ -64,12 +89,13 @@ class Newsletter_Band {
 	 */
 	public static function plugin_texts(): array {
 		if ( ! self::is_available() ) {
-			return array( 'exists' => '', 'pending' => '' );
+			return array( 'exists' => '', 'pending' => '', 'confirmed' => '' );
 		}
 		$module = \NewsletterSubscription::instance();
 		return array(
 			'exists'  => self::plain( (string) $module->get_text( 'error_text' ) ),
-			'pending' => self::plain( (string) $module->get_text( 'confirmation_text' ) ),
+			'pending'   => self::plain( (string) $module->get_text( 'confirmation_text' ) ),
+			'confirmed' => self::plain( (string) $module->get_text( 'confirmed_text' ) ),
 		);
 	}
 
@@ -91,6 +117,7 @@ class Newsletter_Band {
 			'failed'  => __( 'No hemos podido completar la suscripción. Si acabas de intentarlo, espera un minuto y vuelve a probar.', 'ucaemprende' ),
 			'network' => __( 'No hemos podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.', 'ucaemprende' ),
 			'sending' => __( 'Enviando tu suscripción…', 'ucaemprende' ),
+			'exists'  => __( 'Este correo ya recibe nuestras actividades. Si no te llegan, revisa la carpeta de correo no deseado o escríbenos.', 'ucaemprende' ),
 		);
 	}
 
@@ -103,21 +130,24 @@ class Newsletter_Band {
 		if ( ! in_array( $action, array( 's', 'subscribe', 'sa', 'ajaxsub' ), true ) ) {
 			return;
 		}
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- formulario público (puede estar cacheado); el plugin tampoco usa nonce.
-		$form_id = isset( $_REQUEST['nfid'] ) ? sanitize_key( wp_unslash( $_REQUEST['nfid'] ) ) : '';
-		if ( self::FORM_ID !== $form_id ) {
+		// Las personas con permisos de gestión (altas manuales, pruebas) no pasan por esta validación.
+		if ( current_user_can( 'manage_options' ) ) {
 			return;
 		}
-
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- formulario público (puede estar cacheado); el plugin tampoco usa nonce.
+		// Toda suscripción pública exige email válido y aceptación (ny), venga o no de nuestro formulario:
+		// si no, cualquiera podría dar de alta correos de terceros llamando a ?na=ajaxsub directamente.
+		$form_id  = self::req( 'nfid' );
+		$is_ours  = self::FORM_ID === sanitize_key( $form_id );
 		$is_ajax  = in_array( $action, array( 'sa', 'ajaxsub' ), true );
-		$email    = isset( $_REQUEST['ne'] ) ? trim( (string) wp_unslash( $_REQUEST['ne'] ) ) : '';
-		$accepted = ! empty( $_REQUEST['ny'] );
-		$honeypot = isset( $_REQUEST[ self::HONEYPOT ] ) ? (string) wp_unslash( $_REQUEST[ self::HONEYPOT ] ) : '';
-		$return   = isset( $_REQUEST['mwm_nl_return'] ) ? esc_url_raw( wp_unslash( $_REQUEST['mwm_nl_return'] ) ) : '';
+		$email    = trim( self::req( 'ne' ) );
+		$accepted = '' !== self::req( 'ny' );
+		$honeypot = self::req( self::HONEYPOT );
+		$return   = esc_url_raw( self::req( 'mwm_nl_return' ) );
 		// phpcs:enable
 
 		$error = '';
-		if ( '' !== $honeypot ) {
+		if ( $is_ours && '' !== $honeypot ) {
 			$error = 'spam';
 		} elseif ( ! is_email( $email ) ) {
 			$error = 'email';
@@ -154,7 +184,7 @@ class Newsletter_Band {
 			exit;
 		}
 
-		if ( ! $is_ajax ) {
+		if ( ! $is_ajax && $is_ours ) {
 			// Sin JavaScript: al confirmarse, volver al bloque con el mensaje de éxito
 			// (el plugin respeta ncu en redirect_to_confirmed()).
 			// El plugin añade sus parámetros (&nm=confirmed) al final: el ancla se pone al redirigir.
@@ -180,6 +210,17 @@ class Newsletter_Band {
 	}
 
 	/**
+	 * Lee un parámetro de la petición como cadena (vacía si falta o no es escalar).
+	 *
+	 * @param string $key Clave.
+	 */
+	private static function req( string $key ): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$value = $_REQUEST[ $key ] ?? '';
+		return is_scalar( $value ) ? (string) wp_unslash( $value ) : '';
+	}
+
+	/**
 	 * Segunda barrera: sin aceptación no se crea la suscripción de nuestro formulario.
 	 *
 	 * @param \TNP_Subscription|false $subscription Suscripción en curso.
@@ -187,7 +228,7 @@ class Newsletter_Band {
 	 */
 	public function filter_subscription( $subscription ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( is_object( $subscription ) && self::FORM_ID === ( $subscription->form_id ?? '' ) && empty( $_REQUEST['ny'] ) ) {
+		if ( is_object( $subscription ) && isset( $_REQUEST['na'] ) && ! current_user_can( 'manage_options' ) && '' === self::req( 'ny' ) ) {
 			return false;
 		}
 		return $subscription;

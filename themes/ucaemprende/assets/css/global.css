@@ -25,12 +25,28 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--mwm-font); color: var(--mwm-text); }
 .wp-site-blocks > main { margin-block-start: 0; }
 .wp-block-post-content > [class*="wp-block-mwm-"]:first-child { margin-block-start: 0; }
 
-*:focus-visible {
-	outline: 2px solid transparent; /* visible en modo alto contraste (forced-colors) */
+/* Foco visible (WCAG 2.4.7 y 1.4.11): contorno azul UCA de 2px (≥3:1 sobre blanco y fondos claros),
+   blanco sobre fondos oscuros. :where() mantiene la especificidad baja, pero los componentes con
+   box-shadow propio (.mwm-btn) no lo anulan porque el indicador es el outline. */
+:where(*):focus-visible {
+	outline: 2px solid var(--mwm-focus-color, var(--mwm-primary));
 	outline-offset: 2px;
-	box-shadow: var(--mwm-shadow-focus);
 	border-radius: var(--mwm-radius-sm);
 }
+.mwm-btn:focus-visible,
+.wpcf7-submit:focus-visible {
+	outline: 2px solid var(--mwm-focus-color, var(--mwm-primary));
+	outline-offset: 3px;
+}
+/* Fondos oscuros o azules: indicador blanco */
+.is-bg-dark,
+.is-bg-brand,
+.mwm-site-footer,
+.mwm-site-header__top,
+.mwm-newsletter-band,
+.mwm-cta-band.is-azul,
+.mwm-cta-band.is-oscuro,
+.mwm-cta-band.is-oscuro-imagen { --mwm-focus-color: #fff; }
 
 .screen-reader-text,
 .mwm-sr-only {
@@ -463,3 +479,6 @@ ul.mwm-check-list li::before {
 
 /* Imagen destacada del artículo (ArticuloPage.jsx: radio 24px + sombra lg) */
 .wp-block-post-featured-image.mwm-featured-shadow { border-radius: var(--mwm-radius-2xl); overflow: hidden; box-shadow: var(--mwm-shadow-lg); }
+
+/* Destino de foco programático (tras cerrar el banner de cookies): sin contorno alrededor de todo el contenido */
+main[tabindex="-1"]:focus { outline: none; }

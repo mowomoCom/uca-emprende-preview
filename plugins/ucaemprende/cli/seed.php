@@ -160,6 +160,8 @@ class Mwm_Uca_Seed_Command {
 				'post_type'   => $type,
 				'post_name'   => $slug,
 				'post_status' => 'publish',
+				// Autor: el primer administrador (WP-CLI no tiene usuario actual y dejaría «Sin autor»).
+				'post_author' => (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) )[0] ?? 0 ),
 			),
 			$data
 		);
@@ -369,7 +371,7 @@ class Mwm_Uca_Seed_Command {
 					'mentores'   => array( 'Elena Casado · Producto', 'Daniel Pardo · CleanTech', 'Nuria Cano · SaaS e IA', 'Gonzalo Ferrer · Fundraising' ),
 				),
 				'body'  => array(
-					'Lanzadera UCA es el programa de aceleración temprana de la Cátedra de Emprendedores. Está pensado para equipos que ya tienen un prototipo funcional y quieren validarlo en el mercado, conseguir sus primeros clientes y prepararse para levantar financiación.',
+					'Lanzadera UCA es el programa de aceleración temprana de UCAEmprende. Está pensado para equipos que ya tienen un prototipo funcional y quieren validarlo en el mercado, conseguir sus primeros clientes y prepararse para levantar financiación.',
 					'Durante 12 semanas trabajarás con una metodología lean, acompañado de un mentor asignado y con acceso a la red de inversores y alumni de la Universidad de Cádiz.',
 				),
 				'order' => 2,
@@ -383,7 +385,7 @@ class Mwm_Uca_Seed_Command {
 					'tag'   => 'Convocatoria',
 					'icono' => 'award',
 					'tono'  => 'muted',
-					'lead'  => 'El concurso de ideas de la Cátedra. 18.000 € en premios, seis meses de coworking y mentoring alumni para los ganadores.',
+					'lead'  => 'El concurso de ideas de UCAEmprende para la comunidad de la Universidad de Cádiz, con premios y acompañamiento para los proyectos ganadores.',
 					'datos' => array(
 						array( 'clave' => 'Dotación', 'valor' => '18.000 €' ),
 						array( 'clave' => 'Cierre', 'valor' => '15 dic 2026' ),
@@ -490,7 +492,7 @@ class Mwm_Uca_Seed_Command {
 
 		// Las startups ficticias de la maqueta se retiran (solo existían en local).
 		$fake = array( 'algas-del-sur', 'mareo-lab', 'sotavento-energy', 'bahia-robotics', 'salinera-viva', 'lumen-analytics', 'costa-verde-bio', 'nautica-atlas', 'medula-sport' );
-		foreach ( $fake as $slug ) {
+		foreach ( 'local' === wp_get_environment_type() ? $fake : array() as $slug ) {
 			$post = get_page_by_path( $slug, OBJECT, 'startup' );
 			if ( $post ) {
 				wp_delete_post( $post->ID, true );
@@ -547,7 +549,7 @@ class Mwm_Uca_Seed_Command {
 			array( 'validar-idea-antes-de-programar', 'Guías', '2026-09-02', 'Cómo validar tu idea antes de escribir una línea de código', 'Cuatro experimentos baratos para saber si hay mercado sin gastarte el presupuesto en desarrollo.', 'uploads/act/act-validacion.jpg', true, array( 'Validación', 'Lean startup', 'Guía' ) ),
 			array( 'algas-del-sur-del-tfg-a-japon', 'Casos de éxito', '2026-08-24', 'Algas del Sur: del TFG a exportar a Japón', 'La historia de tres investigadoras que convirtieron su tesis en una biotech con clientes internacionales.', 'uploads/act/act-mujeres.jpg', false, array() ),
 			array( 'guia-premio-atrevete', 'Convocatorias', '2026-08-18', 'Todo lo que necesitas para presentarte al Premio Atrévete', 'Fechas, requisitos y consejos para preparar una candidatura ganadora a la XXIII edición.', 'uploads/act/act-demoday.jpg', false, array() ),
-			array( 'un-dia-en-el-olivillo', 'El Olivillo', '2026-08-09', 'Un día en El Olivillo, el coworking de la UCA en Cádiz', 'Recorremos los 600 m² del antiguo cine reconvertido en laboratorio de ideas.', 'uploads/OLIVILLO_01-1-1024x683.jpg', false, array() ),
+			array( 'un-dia-en-el-olivillo', 'El Olivillo', '2026-08-09', 'Un día en El Olivillo, el coworking de la UCA en Cádiz', 'Recorremos el coworking del Centro de Transferencia Empresarial El Olivillo: puestos de uso flexible, salas y zonas de encuentro.', 'uploads/OLIVILLO_01-1-1024x683.jpg', false, array() ),
 			array( 'financiacion-publica-enisa-cdti', 'Guías', '2026-08-01', 'Financiación pública para startups: ENISA, CDTI y más', 'Un mapa práctico de las líneas de financiación no dilutiva a las que puede optar tu proyecto.', 'uploads/act/act-financiacion.jpg', false, array() ),
 			array( 'aprendizajes-pitch-clinico', 'Comunidad', '2026-07-20', 'Qué aprendimos del último Pitch clínico con inversores', 'Los errores más comunes al presentar ante business angels, contados por quienes los cometieron.', 'uploads/act/act-pitch.jpg', false, array() ),
 			array( 'pactos-de-socios', 'Guías', '2026-07-12', 'Pactos de socios: lo que nadie te cuenta al empezar', 'Cláusulas esenciales para que la relación entre fundadores no acabe en los tribunales.', 'uploads/act/act-legal.jpg', false, array() ),

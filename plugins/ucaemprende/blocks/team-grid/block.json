@@ -9,13 +9,13 @@
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"eyebrow": { "type": "string", "default": "El equipo", "control": "text", "label": "Antetítulo" },
-		"title": { "type": "string", "default": "Personas detrás de la Cátedra.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
+		"title": { "type": "string", "default": "Personas detrás de UCAEmprende.", "control": "textarea", "label": "Título (H2)", "help": "*cursiva* y ==naranja== para destacar" },
 		"note": { "type": "string", "default": "Los nombres y fotos del equipo se completarán con la información que aporte UCA Emprende.", "control": "richtext", "label": "Nota lateral" },
 		"members": { "type": "array", "default": [
-			{ "name": "Dirección de la Cátedra", "role": "Vicerrectorado de Emprendimiento", "photo": null },
-			{ "name": "Coordinación de programas", "role": "Formación y mentoring", "photo": null },
-			{ "name": "Gestión de El Olivillo", "role": "Coworking y comunidad", "photo": null },
-			{ "name": "Comunicación y alumni", "role": "Difusión y red de contactos", "photo": null }
+			{ "name": "Nombre y apellidos", "role": "Cargo o área", "photo": null },
+			{ "name": "Nombre y apellidos", "role": "Cargo o área", "photo": null },
+			{ "name": "Nombre y apellidos", "role": "Cargo o área", "photo": null },
+			{ "name": "Nombre y apellidos", "role": "Cargo o área", "photo": null }
 		], "control": "repeater", "label": "Personas", "item": {
 			"name": { "type": "string", "control": "text", "label": "Nombre" },
 			"role": { "type": "string", "control": "text", "label": "Cargo" },

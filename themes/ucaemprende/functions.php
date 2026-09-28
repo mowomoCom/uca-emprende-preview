@@ -24,8 +24,8 @@ function mwm_uca_theme_setup() {
 	register_nav_menus(
 		array(
 			'principal'     => __( 'Menú principal', 'ucaemprende' ),
-			'footer-1'      => __( 'Pie · columna 1 (Institucional)', 'ucaemprende' ),
-			'footer-2'      => __( 'Pie · columna 2 (Universidad)', 'ucaemprende' ),
+			'footer-1'      => __( 'Pie · columna Servicios', 'ucaemprende' ),
+			'footer-2'      => __( 'Pie · columna UCAEmprende', 'ucaemprende' ),
 			'footer-legal'  => __( 'Pie · enlaces legales', 'ucaemprende' ),
 		)
 	);

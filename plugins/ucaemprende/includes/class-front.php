@@ -29,13 +29,34 @@ class Front {
 	 */
 	private const SEARCH_META_KEYS = array( 'lead', 'agenda', 'aprendizajes', 'ponente_nombre', 'lugar', 'tag', 'dirigido', 'incluye', 'fases', 'mentores' );
 
+	/**
+	 * Metadato con el texto aplanado de SEARCH_META_KEYS (sin claves de arrays serializados, que daban
+	 * falsos positivos: buscar «titulo» o «etiqueta» coincidía con s:6:"titulo").
+	 */
+	const SEARCH_INDEX_KEY = '_mwm_search_text';
+
+	/** Versión del índice: si cambia, se reconstruye una vez para todo el contenido. */
+	const SEARCH_INDEX_VERSION = '1';
+
 	public function init(): void {
 		add_filter( 'wp_nav_menu_objects', array( $this, 'menu_objects' ), 10, 2 );
 		add_filter( 'nav_menu_link_attributes', array( $this, 'current_section_aria' ), 10, 2 );
 		add_action( 'pre_get_posts', array( $this, 'search_query' ) );
 		add_filter( 'posts_search', array( $this, 'search_meta' ), 10, 2 );
+		add_action( 'added_post_meta', array( $this, 'maybe_reindex' ), 10, 3 );
+		add_action( 'updated_post_meta', array( $this, 'maybe_reindex' ), 10, 3 );
+		add_action( 'deleted_post_meta', array( $this, 'maybe_reindex' ), 10, 3 );
+		add_action( 'before_delete_post', array( $this, 'mark_deleting' ) );
+		add_action( 'init', array( $this, 'maybe_build_index' ), 99 );
+		add_action( 'template_redirect', array( $this, 'redirect_old_slugs' ), 1 );
+		add_filter( 'wp_robots', array( $this, 'noindex_placeholders' ) );
+		add_action( 'template_redirect', array( $this, 'disable_author_archives' ) );
+		add_filter( 'wp_sitemaps_posts_query_args', array( $this, 'sitemap_exclude_placeholders' ), 10, 2 );
+		add_filter( 'wp_sitemaps_add_provider', array( $this, 'sitemap_without_users' ), 10, 2 );
 		add_action( 'wp_head', array( $this, 'meta_tags' ), 2 );
 		add_action( 'init', array( $this, 'disable_emojis' ) );
+		// Contact Form 7 carga sus CSS/JS en todas las páginas: se retiran donde no hay formulario.
+		add_action( 'wp_enqueue_scripts', array( $this, 'dequeue_cf7' ), 100 );
 	}
 
 	/**
@@ -234,12 +255,11 @@ class Front {
 		}
 
 		global $wpdb;
-		$keys  = "'" . implode( "','", array_map( 'esc_sql', self::SEARCH_META_KEYS ) ) . "'";
+		$key   = self::SEARCH_INDEX_KEY;
 		$parts = array();
 		foreach ( $terms as $term ) {
 			$like = '%' . $wpdb->esc_like( $term ) . '%';
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $keys son constantes escapadas.
-			$parts[] = $wpdb->prepare( "(({$wpdb->posts}.post_title LIKE %s) OR ({$wpdb->posts}.post_excerpt LIKE %s) OR ({$wpdb->posts}.post_content LIKE %s) OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} mwm_pm WHERE mwm_pm.post_id = {$wpdb->posts}.ID AND mwm_pm.meta_key IN ({$keys}) AND mwm_pm.meta_value LIKE %s))", $like, $like, $like, $like );
+			$parts[] = $wpdb->prepare( "(({$wpdb->posts}.post_title LIKE %s) OR ({$wpdb->posts}.post_excerpt LIKE %s) OR ({$wpdb->posts}.post_content LIKE %s) OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} mwm_pm WHERE mwm_pm.post_id = {$wpdb->posts}.ID AND mwm_pm.meta_key = %s AND mwm_pm.meta_value LIKE %s))", $like, $like, $like, $key, $like );
 		}
 		$out = ' AND (' . implode( ' AND ', $parts ) . ')';
 		if ( ! is_user_logged_in() ) {
@@ -266,6 +286,10 @@ class Front {
 			$id    = get_queried_object_id();
 			$desc  = (string) get_post_meta( $id, 'lead', true );
 			$desc  = '' !== $desc ? $desc : ( has_excerpt( $id ) ? get_the_excerpt( $id ) : '' );
+			if ( '' === $desc ) {
+				// Páginas compuestas con bloques: la entradilla del hero (cada página tiene la suya).
+				$desc = self::hero_lead( (string) get_post_field( 'post_content', $id ) );
+			}
 			$image = (string) get_the_post_thumbnail_url( $id, 'large' );
 			$url   = (string) get_permalink( $id );
 		} elseif ( is_category() || is_tag() || is_tax() ) {
@@ -328,5 +352,193 @@ class Front {
 		remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
 		remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
 		add_filter( 'emoji_svg_url', '__return_false' );
+	}
+	/**
+	 * Texto aplanado de los metadatos buscables de un post (solo valores, nunca claves).
+	 */
+	public static function search_text( int $post_id ): string {
+		$chunks = array();
+		$walk   = static function ( $value ) use ( &$walk, &$chunks ) {
+			if ( is_array( $value ) ) {
+				foreach ( $value as $v ) {
+					$walk( $v );
+				}
+			} elseif ( is_scalar( $value ) && '' !== trim( (string) $value ) ) {
+				$chunks[] = wp_strip_all_tags( (string) $value );
+			}
+		};
+		foreach ( self::SEARCH_META_KEYS as $key ) {
+			$walk( get_post_meta( $post_id, $key, true ) );
+		}
+		return trim( implode( ' · ', $chunks ) );
+	}
+
+	/**
+	 * Regenera el índice de un post.
+	 */
+	public static function index_post( int $post_id ): void {
+		$text = self::search_text( $post_id );
+		if ( '' === $text ) {
+			delete_post_meta( $post_id, self::SEARCH_INDEX_KEY );
+		} else {
+			update_post_meta( $post_id, self::SEARCH_INDEX_KEY, wp_slash( $text ) );
+		}
+	}
+
+	/** @var array<int,bool> Posts en proceso de borrado. */
+	private static $deleting = array();
+
+	/**
+	 * Marca el post que se va a borrar para no reindexarlo mientras WordPress elimina sus metadatos.
+	 *
+	 * @param int $post_id Post.
+	 */
+	public function mark_deleting( $post_id ): void {
+		self::$deleting[ (int) $post_id ] = true;
+	}
+
+	/**
+	 * Al cambiar un metadato buscable, se regenera el índice de ese post.
+	 *
+	 * @param int|int[] $meta_id  ID(s) del metadato.
+	 * @param int       $post_id  Post.
+	 * @param string    $meta_key Clave.
+	 */
+	public function maybe_reindex( $meta_id, $post_id, $meta_key ): void {
+		if ( isset( self::$deleting[ (int) $post_id ] ) ) {
+			return; // Se está borrando el post: no recrear el índice (quedaría huérfano).
+		}
+		if ( in_array( $meta_key, self::SEARCH_META_KEYS, true ) ) {
+			self::index_post( (int) $post_id );
+		}
+	}
+
+	/**
+	 * Construye el índice una sola vez para el contenido existente (y al cambiar de versión).
+	 */
+	public function maybe_build_index(): void {
+		if ( self::SEARCH_INDEX_VERSION === get_option( 'mwm_uca_search_index' ) ) {
+			return;
+		}
+		$ids = get_posts(
+			array(
+				'post_type'      => array( 'actividad', 'programa', 'post', 'page' ),
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+		foreach ( $ids as $id ) {
+			self::index_post( (int) $id );
+		}
+		update_option( 'mwm_uca_search_index', self::SEARCH_INDEX_VERSION, false );
+	}
+	/**
+	 * 301 de los slugs de la primera versión a los de producción (/coworking/ → /olivillo/…).
+	 * Solo actúa en 404, así que nunca pisa una página real con el slug antiguo.
+	 */
+	public function redirect_old_slugs(): void {
+		if ( ! is_404() ) {
+			return;
+		}
+		$map  = (array) get_option( 'mwm_uca_slug_redirects', array() );
+		$path = trim( (string) wp_parse_url( add_query_arg( array() ), PHP_URL_PATH ), '/' );
+		$home = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		if ( '' !== $home && 0 === strpos( $path, $home ) ) {
+			$path = trim( substr( $path, strlen( $home ) ), '/' );
+		}
+		if ( isset( $map[ $path ] ) && get_page_by_path( $map[ $path ] ) ) {
+			wp_safe_redirect( home_url( '/' . $map[ $path ] . '/' ), 301 );
+			exit;
+		}
+	}
+	/**
+	 * IDs de las páginas marcador («Contenido pendiente de migrar»): no deben indexarse hasta migrar su contenido.
+	 */
+	public static function placeholder_ids(): array {
+		static $ids = null;
+		if ( null === $ids ) {
+			global $wpdb;
+			$ids = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s", '%' . $wpdb->esc_like( 'pendiente de migrar' ) . '%' ) ) );
+		}
+		return $ids;
+	}
+
+	/**
+	 * noindex en las páginas marcador.
+	 *
+	 * @param array $robots Directivas.
+	 */
+	public function noindex_placeholders( array $robots ): array {
+		if ( is_page() && in_array( (int) get_queried_object_id(), self::placeholder_ids(), true ) ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+
+	/**
+	 * Fuera del sitemap las páginas marcador.
+	 *
+	 * @param array  $args      Argumentos de la consulta del sitemap.
+	 * @param string $post_type Tipo.
+	 */
+	public function sitemap_exclude_placeholders( array $args, string $post_type ): array {
+		if ( 'page' === $post_type && self::placeholder_ids() ) {
+			$args['post__not_in'] = array_merge( (array) ( $args['post__not_in'] ?? array() ), self::placeholder_ids() );
+		}
+		return $args;
+	}
+
+	/**
+	 * Sin sitemap de usuarios (publicaba /author/…): la web no tiene archivos de autor públicos.
+	 *
+	 * @param \WP_Sitemaps_Provider $provider Proveedor.
+	 * @param string                $name     Nombre.
+	 * @return \WP_Sitemaps_Provider|false
+	 */
+	public function sitemap_without_users( $provider, string $name ) {
+		return 'users' === $name ? false : $provider;
+	}
+	/**
+	 * Entradilla (lead) del primer bloque hero de un contenido.
+	 *
+	 * @param string $content post_content.
+	 */
+	public static function hero_lead( string $content ): string {
+		foreach ( parse_blocks( $content ) as $block ) {
+			if ( in_array( $block['blockName'] ?? '', array( 'mwm/hero-home', 'mwm/hero-interior', 'mwm/hero-split' ), true ) ) {
+				$lead = (string) ( $block['attrs']['lead'] ?? '' );
+				if ( '' === $lead ) {
+					$type = \WP_Block_Type_Registry::get_instance()->get_registered( $block['blockName'] );
+					$lead = (string) ( $type->attributes['lead']['default'] ?? '' );
+				}
+				return wp_strip_all_tags( $lead );
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Sin archivos de autor públicos (/author/…): la web no los usa y exponen nombres de usuario.
+	 */
+	public function disable_author_archives(): void {
+		if ( is_author() ) {
+			wp_safe_redirect( home_url( '/' ), 301 );
+			exit;
+		}
+	}
+	/**
+	 * Retira CSS/JS de Contact Form 7 en las vistas sin formulario (bloque contact-block o shortcode).
+	 */
+	public function dequeue_cf7(): void {
+		$post = is_singular() ? get_post() : null;
+		if ( $post && ( has_block( 'mwm/contact-block', $post ) || has_shortcode( (string) $post->post_content, 'contact-form-7' ) ) ) {
+			return;
+		}
+		foreach ( array( 'contact-form-7', 'swv' ) as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+		wp_dequeue_style( 'contact-form-7' );
 	}
 }

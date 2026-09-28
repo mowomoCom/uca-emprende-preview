@@ -10,6 +10,10 @@
 	document.querySelectorAll( '[data-mwm-header]' ).forEach( function ( header ) {
 		var burger = header.querySelector( '[data-mwm-burger]' );
 		var mobile = burger ? document.getElementById( burger.getAttribute( 'aria-controls' ) ) : null;
+		// El menú móvil sale visible del servidor (sin JS sigue habiendo navegación); con JS se pliega.
+		if ( mobile ) {
+			mobile.hidden = true;
+		}
 		var searchBtn = header.querySelector( '[data-mwm-search-toggle]' );
 		var search = searchBtn ? document.getElementById( searchBtn.getAttribute( 'aria-controls' ) ) : null;
 		var nav = header.querySelector( '[data-mwm-nav]' );
@@ -174,6 +178,38 @@
 			burger.setAttribute( 'aria-label', burger.getAttribute( open ? 'data-label-close' : 'data-label-open' ) );
 			mobile.hidden = ! open;
 			header.classList.toggle( 'is-menu-open', open );
+			if ( ! open ) {
+				// Al cerrar, los acordeones vuelven a su estado inicial (solo la sección actual abierta).
+				mobile.querySelectorAll( '[data-mwm-sub-toggle]' ).forEach( function ( b ) {
+					var li = b.parentElement;
+					setSub( b, li.classList.contains( 'current-menu-ancestor' ) || li.classList.contains( 'current-menu-parent' ) );
+				} );
+			}
+		}
+
+		// Con el menú móvil abierto, el foco no sale del par hamburguesa + panel (el contenido de
+		// detrás queda tapado): Tab en el último elemento vuelve a la hamburguesa y al revés.
+		if ( burger && mobile ) {
+			header.addEventListener( 'keydown', function ( e ) {
+				if ( 'Tab' !== e.key || 'true' !== burger.getAttribute( 'aria-expanded' ) ) {
+					return;
+				}
+				var items = Array.prototype.filter.call(
+					mobile.querySelectorAll( 'a[href], button, input, select, textarea' ),
+					function ( el ) { return ! el.disabled && el.offsetParent !== null; }
+				);
+				if ( ! items.length ) {
+					return;
+				}
+				var last = items[ items.length - 1 ];
+				if ( ! e.shiftKey && document.activeElement === last ) {
+					e.preventDefault();
+					burger.focus();
+				} else if ( e.shiftKey && document.activeElement === burger ) {
+					e.preventDefault();
+					last.focus();
+				}
+			} );
 		}
 
 		function setSearch( open ) {

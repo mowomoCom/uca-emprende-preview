@@ -80,7 +80,9 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activities-u
 						$mwm_time .= ' – ' . $mwm_a['time_end'];
 					}
 					$mwm_place  = mwm_uca_activities_upcoming_place( $mwm_a );
-					$mwm_pinned = $mwm_a['pinned'] && '' !== $mwm_pinned_label;
+					// Mismo criterio que el listado de actividades: el distintivo marca las «destacadas» (metacampo),
+					// no las fijadas en la home (fijar solo decide el orden).
+					$mwm_pinned = ! empty( $mwm_a["featured"] ) && "" !== $mwm_pinned_label;
 					$mwm_facts  = array_filter(
 						array(
 							array( 'calendar', __( 'Fecha', 'ucaemprende' ), $mwm_date ),

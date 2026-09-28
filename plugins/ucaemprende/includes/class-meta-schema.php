@@ -171,7 +171,7 @@ class Meta_Schema {
 				'fields' => array(
 					'subtitulo'      => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Título de apoyo (p. ej. Ingeniería y fabricación digital)', 'ucaemprende' ) ),
 					'descripcion'    => array( 'type' => 'string', 'control' => 'textarea', 'label' => __( 'Descripción', 'ucaemprende' ) ),
-					'destacado_home' => array( 'type' => 'boolean', 'control' => 'toggle', 'label' => __( 'Mostrar en la home (bloque Impacto)', 'ucaemprende' ) ),
+					'destacado_home' => array( 'type' => 'boolean', 'control' => 'toggle', 'label' => __( 'Mostrar en la home (bloque Impacto)', 'ucaemprende' ), 'help' => __( 'Se muestran 3, por el campo «Orden» (Atributos) y después por fecha, del más reciente al más antiguo.', 'ucaemprende' ) ),
 					'subsector'      => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Subsector (se muestra tras el sector: «HealthTech · Rendimiento»)', 'ucaemprende' ) ),
 					'fundadores'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Fundadores', 'ucaemprende' ) ),
 					'generacion'     => array( 'type' => 'string', 'control' => 'text', 'label' => __( 'Generación (p. ej. Generación 2023)', 'ucaemprende' ) ),
