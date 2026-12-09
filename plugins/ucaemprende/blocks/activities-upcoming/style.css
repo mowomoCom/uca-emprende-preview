@@ -73,7 +73,12 @@
 .mwm-activities-upcoming__status.is-abierta { background: #e7f7ee; color: var(--mwm-success); }
 .mwm-activities-upcoming__status.is-sin-inscripcion { background: var(--mwm-brand-tint); color: var(--mwm-primary); }
 .mwm-activities-upcoming__status.is-completa,
-.mwm-activities-upcoming__status.is-cerrada { background: var(--mwm-bg-muted); color: var(--mwm-text-secondary); }
+.mwm-activities-upcoming__status.is-cerrada,
+.mwm-activities-upcoming__status.is-finalizada { background: var(--mwm-bg-muted); color: var(--mwm-text-secondary); }
+
+/* Actividades ya celebradas (relleno cuando faltan próximas): foto apagada para distinguirlas. */
+.mwm-activities-upcoming__card.is-past .mwm-activities-upcoming__img { filter: grayscale(.6); opacity: .85; }
+.mwm-activities-upcoming__card.is-past:hover .mwm-activities-upcoming__img { filter: none; opacity: 1; }
 
 .mwm-activities-upcoming__title {
 	font-size: 21px;

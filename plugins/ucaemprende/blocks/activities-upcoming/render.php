@@ -3,7 +3,8 @@
  * Próximas actividades de la home: tarjetas (3/2/1 columnas) con foto cuadrada.
  *
  * Orden y filtro en Queries::home_activities(): solo inscripción abierta o entrada libre,
- * las marcadas «Fijar en la home» primero y el resto por fecha.
+ * las marcadas «Fijar en la home» primero y el resto por fecha. Si faltan, se completan con
+ * las últimas celebradas (atributo showPast), marcadas con pastLabel.
  *
  * @package MwmUcaEmprende
  *
@@ -34,7 +35,10 @@ if ( ! function_exists( 'mwm_uca_activities_upcoming_place' ) ) {
 }
 
 $mwm_count = in_array( (string) ( $attributes['count'] ?? '6' ), array( '3', '6', '9' ), true ) ? (int) $attributes['count'] : 6;
-$mwm_items = \MwmUcaEmprende\Queries::home_activities( $mwm_count );
+$mwm_show_past  = ! array_key_exists( 'showPast', $attributes ) || ! empty( $attributes['showPast'] );
+$mwm_past_label = trim( (string) ( $attributes['pastLabel'] ?? '' ) );
+$mwm_past_label = '' !== $mwm_past_label ? $mwm_past_label : __( 'Finalizada', 'ucaemprende' );
+$mwm_items      = \MwmUcaEmprende\Queries::home_activities( $mwm_count, $mwm_show_past );
 
 $mwm_eyebrow      = trim( (string) ( $attributes['eyebrow'] ?? '' ) );
 $mwm_title        = (string) ( $attributes['title'] ?? '' );
@@ -80,9 +84,10 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activities-u
 						$mwm_time .= ' – ' . $mwm_a['time_end'];
 					}
 					$mwm_place  = mwm_uca_activities_upcoming_place( $mwm_a );
+					$mwm_past   = ! empty( $mwm_a['past'] );
 					// Mismo criterio que el listado de actividades: el distintivo marca las «destacadas» (metacampo),
 					// no las fijadas en la home (fijar solo decide el orden).
-					$mwm_pinned = ! empty( $mwm_a["featured"] ) && "" !== $mwm_pinned_label;
+					$mwm_pinned = ! $mwm_past && ! empty( $mwm_a['featured'] ) && '' !== $mwm_pinned_label;
 					$mwm_facts  = array_filter(
 						array(
 							array( 'calendar', __( 'Fecha', 'ucaemprende' ), $mwm_date ),
@@ -94,7 +99,7 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activities-u
 						}
 					);
 					?>
-					<li class="mwm-activities-upcoming__card<?php echo $mwm_pinned ? ' is-pinned' : ''; ?>">
+					<li class="mwm-activities-upcoming__card<?php echo $mwm_pinned ? ' is-pinned' : ''; ?><?php echo $mwm_past ? ' is-past' : ''; ?>">
 						<div class="mwm-activities-upcoming__media">
 							<?php if ( $mwm_a['image_id'] ) : ?>
 								<?php
@@ -124,7 +129,11 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activities-u
 								<?php if ( '' !== $mwm_a['category'] ) : ?>
 									<span class="mwm-badge mwm-activities-upcoming__type"><span class="mwm-sr-only"><?php esc_html_e( 'Tipo de actividad:', 'ucaemprende' ); ?> </span><?php echo esc_html( $mwm_a['category'] ); ?></span>
 								<?php endif; ?>
-								<span class="mwm-badge mwm-activities-upcoming__status is-<?php echo esc_attr( $mwm_a['status'] ); ?>"><span class="mwm-sr-only"><?php esc_html_e( 'Estado de inscripción:', 'ucaemprende' ); ?> </span><?php echo esc_html( $mwm_a['status_label'] ); ?></span>
+								<?php if ( $mwm_past ) : ?>
+									<span class="mwm-badge mwm-activities-upcoming__status is-finalizada"><span class="mwm-sr-only"><?php esc_html_e( 'Estado:', 'ucaemprende' ); ?> </span><?php echo esc_html( $mwm_past_label ); ?></span>
+								<?php else : ?>
+									<span class="mwm-badge mwm-activities-upcoming__status is-<?php echo esc_attr( $mwm_a['status'] ); ?>"><span class="mwm-sr-only"><?php esc_html_e( 'Estado de inscripción:', 'ucaemprende' ); ?> </span><?php echo esc_html( $mwm_a['status_label'] ); ?></span>
+								<?php endif; ?>
 							</div>
 
 							<h3 class="mwm-activities-upcoming__title">

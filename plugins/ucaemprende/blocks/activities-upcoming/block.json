@@ -5,7 +5,7 @@
 	"title": "Próximas actividades",
 	"category": "uca-dinamicos",
 	"icon": "calendar-alt",
-	"description": "Bloque de la home: tarjetas con las próximas actividades con inscripción posible (las fijadas primero, luego por fecha) y enlace a la agenda completa.",
+	"description": "Bloque de la home: tarjetas con las próximas actividades con inscripción posible (las fijadas primero, luego por fecha), completadas con las últimas celebradas si faltan, y enlace a la agenda completa.",
 	"textdomain": "ucaemprende",
 	"attributes": {
 		"eyebrow": { "type": "string", "default": "Actividades UCAEmprende", "control": "text", "label": "Antetítulo" },
@@ -14,6 +14,8 @@
 		"buttonLabel": { "type": "string", "default": "Ver todas las actividades", "control": "text", "label": "Botón final · texto" },
 		"buttonUrl": { "type": "string", "default": "/actividades/", "control": "url", "label": "Botón final · enlace" },
 		"count": { "type": "string", "default": "6", "control": "select", "label": "Número de actividades", "options": [ { "value": "3", "label": "3" }, { "value": "6", "label": "6" }, { "value": "9", "label": "9" } ], "panel": "Listado", "help": "Solo se muestran actividades con inscripción abierta o entrada libre. Las marcadas «Fijar en la home» salen primero." },
+		"showPast": { "type": "boolean", "default": true, "control": "toggle", "label": "Completar con actividades pasadas", "panel": "Listado", "help": "Si no hay suficientes actividades próximas, los huecos se rellenan con las últimas celebradas, marcadas como finalizadas." },
+		"pastLabel": { "type": "string", "default": "Finalizada", "control": "text", "label": "Texto de las actividades pasadas", "panel": "Listado", "showIf": { "showPast": true } },
 		"ctaLabel": { "type": "string", "default": "Ver actividad", "control": "text", "label": "Texto del enlace de cada tarjeta", "panel": "Listado" },
 		"showPinnedBadge": { "type": "boolean", "default": true, "control": "toggle", "label": "Distintivo «Destacada» (actividades marcadas como destacadas)", "panel": "Listado" },
 		"pinnedLabel": { "type": "string", "default": "★ Destacada", "control": "text", "label": "Texto del distintivo", "panel": "Listado", "showIf": { "showPinnedBadge": true } },

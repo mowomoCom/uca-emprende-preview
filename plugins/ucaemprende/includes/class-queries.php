@@ -71,12 +71,54 @@ class Queries {
 	}
 
 	/**
+	 * Actividades ya celebradas (antes de hoy), de la más reciente a la más antigua.
+	 * Cada elemento lleva 'past' => true para que la plantilla las marque como finalizadas.
+	 *
+	 * @param int   $count Número máximo.
+	 * @param array $args  Argumentos extra de WP_Query.
+	 * @return array[] Lista de mwm_uca_activity().
+	 */
+	public static function past_activities( int $count = 6, array $args = array() ): array {
+		$query = new \WP_Query(
+			array_merge(
+				array(
+					'post_type'           => 'actividad',
+					'post_status'         => 'publish',
+					'posts_per_page'      => max( 1, $count ),
+					'ignore_sticky_posts' => true,
+					'no_found_rows'       => true,
+					'meta_query'          => array(
+						'fecha' => array(
+							'key'     => 'fecha',
+							'value'   => current_time( 'Y-m-d' ),
+							'compare' => '<',
+							'type'    => 'DATE',
+						),
+					),
+					'orderby'             => array( 'fecha' => 'DESC', 'date' => 'DESC' ),
+				),
+				$args
+			)
+		);
+
+		update_post_thumbnail_cache( $query );
+		return array_map(
+			static function ( $post ) {
+				return array_merge( mwm_uca_activity( $post ), array( 'past' => true ) );
+			},
+			$query->posts
+		);
+	}
+
+	/**
 	 * Actividades de la home: solo las que admiten participación (inscripción abierta o entrada libre),
 	 * primero las fijadas («Fijar en la home») y después por fecha más próxima.
+	 * Si no llegan a $count y $fill_past está activo, se completa con las últimas ya celebradas.
 	 *
-	 * @param int $count Número de tarjetas.
+	 * @param int  $count     Número de tarjetas.
+	 * @param bool $fill_past Completar con actividades pasadas.
 	 */
-	public static function home_activities( int $count = 6 ): array {
+	public static function home_activities( int $count = 6, bool $fill_past = true ): array {
 		$count     = max( 1, $count );
 		$available = static function ( $a ) {
 			return ! empty( $a['available'] );
@@ -115,7 +157,13 @@ class Queries {
 			$rest = self::upcoming_activities( ( $count - count( $pinned ) ) * 3 + 6, array( 'post__not_in' => $pinned_ids ? $pinned_ids : array( 0 ) ) );
 			$rest = array_values( array_filter( $rest, $available ) );
 		}
-		return array_slice( array_merge( $pinned, $rest ), 0, $count );
+		$list = array_slice( array_merge( $pinned, $rest ), 0, $count );
+
+		// 3. Huecos libres: las últimas actividades celebradas, para que la home no se quede casi vacía.
+		if ( $fill_past && count( $list ) < $count ) {
+			$list = array_merge( $list, self::past_activities( $count - count( $list ) ) );
+		}
+		return $list;
 	}
 
 	/**
