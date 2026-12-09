@@ -76,26 +76,22 @@
 
 		var L = data.labels || {};
 		var icons = data.icons || {};
-		var all = ( data.activities || [] ).filter( function ( a ) {
+		var source = ( data.activities || [] ).filter( function ( a ) {
 			return a.date;
 		} );
-		all.forEach( function ( a ) {
+		source.forEach( function ( a ) {
 			a.ym = a.date.slice( 0, 7 );
 			a._hay = norm( [ a.title, a.desc, a.category, a.location ].join( ' ' ) );
 		} );
-
-		var months = [];
-		all.forEach( function ( a ) {
-			if ( months.indexOf( a.ym ) < 0 ) {
-				months.push( a.ym );
-			}
+		var hasPast = source.some( function ( a ) {
+			return a.past;
 		} );
-		months.sort();
 
+		// Conjunto activo según el selector próximas/anteriores (lo rellena setMode()).
+		var all = [];
+		var months = []; // Meses en orden de lista: ascendente en próximas, descendente en anteriores.
+		var calMonths = []; // Siempre ascendente: navegación ‹ › del calendario y del mini calendario.
 		var daysWithActs = {};
-		all.forEach( function ( a ) {
-			daysWithActs[ a.date ] = true;
-		} );
 
 		var body = root.querySelector( '[data-ae-body]' );
 		var countEl = root.querySelector( '[data-ae-count]' );
@@ -106,6 +102,7 @@
 		var pop = root.querySelector( '[data-ae-pop]' );
 		var catBtns = root.querySelectorAll( '[data-ae-cat]' );
 		var viewBtns = root.querySelectorAll( '[data-ae-view]' );
+		var modeBtns = root.querySelectorAll( '[data-ae-mode]' );
 
 		// Nombre visible de una categoría a partir de su slug (para el chip de filtro aplicado).
 		function catLabel( slug ) {
@@ -120,16 +117,57 @@
 		var params = new URLSearchParams( window.location.search );
 		var state = {
 			view: 'calendario' === data.view ? 'calendario' : 'lista',
+			mode: 'upcoming',
 			q: params.get( 'q' ) || '',
 			cat: '',
 			month: 'all',
 			from: null,
 			to: null,
 			visible: data.step || 2,
-			calMonth: months[ 0 ] || '',
-			popMonth: months[ 0 ] || '',
+			calMonth: '',
+			popMonth: '',
 			open: false,
 		};
+
+		// Mes que abre el calendario: el más próximo en próximas, el más reciente en anteriores.
+		function defaultCalMonth() {
+			if ( ! calMonths.length ) {
+				return '';
+			}
+			return 'past' === state.mode ? calMonths[ calMonths.length - 1 ] : calMonths[ 0 ];
+		}
+
+		/** Cambia entre próximas y anteriores: recalcula el conjunto activo y reinicia fecha y paginación. */
+		function setMode( mode ) {
+			state.mode = 'past' === mode && hasPast ? 'past' : 'upcoming';
+			var past = 'past' === state.mode;
+			all = source.filter( function ( a ) {
+				return !! a.past === past;
+			} );
+			if ( past ) {
+				all.sort( function ( a, b ) {
+					return ( b.date + b.time ).localeCompare( a.date + a.time );
+				} );
+			}
+			months = [];
+			daysWithActs = {};
+			all.forEach( function ( a ) {
+				if ( months.indexOf( a.ym ) < 0 ) {
+					months.push( a.ym );
+				}
+				daysWithActs[ a.date ] = true;
+			} );
+			calMonths = months.slice().sort();
+			state.month = 'all';
+			state.from = null;
+			state.to = null;
+			state.visible = data.step || 2;
+			state.calMonth = defaultCalMonth();
+			state.popMonth = state.calMonth;
+		}
+
+		// ?ver=anteriores abre en las celebradas; sin próximas también (data.mode).
+		setMode( 'anteriores' === params.get( 'ver' ) || 'past' === data.mode ? 'past' : 'upcoming' );
 
 		// ?categoria=slug preselecciona una píldora.
 		var catParam = params.get( 'categoria' );
@@ -159,7 +197,7 @@
 
 		function row( a ) {
 			var place = [ a.location, a.duration ].filter( Boolean ).join( ' · ' );
-			return '<article class="mwm-activities-explorer__row' + ( a.featured ? ' is-featured' : '' ) + '">' +
+			return '<article class="mwm-activities-explorer__row' + ( a.featured ? ' is-featured' : '' ) + ( a.past ? ' is-past' : '' ) + '">' +
 				thumb( a ) +
 				'<div class="mwm-activities-explorer__when">' +
 					'<span class="mwm-activities-explorer__dow">' + esc( a.dow ) + '</span>' +
@@ -259,11 +297,11 @@
 		}
 
 		function renderCalendar() {
-			if ( ! months.length ) {
+			if ( ! calMonths.length ) {
 				return emptyState( true );
 			}
 			var ym = state.calMonth;
-			var idx = months.indexOf( ym );
+			var idx = calMonths.indexOf( ym );
 			var g = monthGrid( ym );
 			var cells = [];
 			var i;
@@ -305,10 +343,10 @@
 
 			return '<div class="mwm-activities-explorer__cal-top">' +
 					'<h2 class="mwm-activities-explorer__cal-title">' + esc( monthLabel( ym ) ) + '</h2>' +
-					( months.length > 1
+					( calMonths.length > 1
 						? '<div class="mwm-activities-explorer__cal-nav">' +
 							'<button type="button" class="mwm-activities-explorer__nav-btn" data-ae-cal-nav="-1" aria-label="Mes anterior"' + ( idx <= 0 ? ' disabled' : '' ) + '>' + icon( 'chevronLeft', 16 ) + '</button>' +
-							'<button type="button" class="mwm-activities-explorer__nav-btn" data-ae-cal-nav="1" aria-label="Mes siguiente"' + ( idx >= months.length - 1 ? ' disabled' : '' ) + '>' + icon( 'chevronRight', 16 ) + '</button>' +
+							'<button type="button" class="mwm-activities-explorer__nav-btn" data-ae-cal-nav="1" aria-label="Mes siguiente"' + ( idx >= calMonths.length - 1 ? ' disabled' : '' ) + '>' + icon( 'chevronRight', 16 ) + '</button>' +
 						'</div>'
 						: '' ) +
 				'</div>' +
@@ -321,7 +359,7 @@
 
 		function renderPop() {
 			var ym = state.popMonth;
-			var idx = months.indexOf( ym );
+			var idx = calMonths.indexOf( ym );
 			var g = monthGrid( ym );
 			var kTo = state.to || state.from;
 			var html = '<div class="mwm-activities-explorer__pop-label">Atajos</div><div class="mwm-activities-explorer__periods">';
@@ -336,7 +374,7 @@
 			html += '<div class="mwm-activities-explorer__mini-head">' +
 				'<button type="button" class="mwm-activities-explorer__nav-btn is-sm" data-ae-pop-nav="-1" data-focus-key="nav-prev" aria-label="Mes anterior"' + ( idx <= 0 ? ' disabled' : '' ) + '>‹</button>' +
 				'<span class="mwm-activities-explorer__mini-title" aria-live="polite">' + esc( monthLabel( ym ) ) + '</span>' +
-				'<button type="button" class="mwm-activities-explorer__nav-btn is-sm" data-ae-pop-nav="1" data-focus-key="nav-next" aria-label="Mes siguiente"' + ( idx >= months.length - 1 ? ' disabled' : '' ) + '>›</button>' +
+				'<button type="button" class="mwm-activities-explorer__nav-btn is-sm" data-ae-pop-nav="1" data-focus-key="nav-next" aria-label="Mes siguiente"' + ( idx >= calMonths.length - 1 ? ' disabled' : '' ) + '>›</button>' +
 			'</div><div class="mwm-activities-explorer__mini">';
 			DOW_MINI.forEach( function ( d ) {
 				html += '<span class="mwm-activities-explorer__mini-dow" aria-hidden="true">' + d + '</span>';
@@ -406,6 +444,10 @@
 			viewBtns.forEach( function ( b ) {
 				b.setAttribute( 'aria-pressed', b.getAttribute( 'data-ae-view' ) === state.view ? 'true' : 'false' );
 			} );
+			modeBtns.forEach( function ( b ) {
+				b.setAttribute( 'aria-pressed', b.getAttribute( 'data-ae-mode' ) === state.mode ? 'true' : 'false' );
+			} );
+			root.classList.toggle( 'is-mode-past', 'past' === state.mode );
 			root.classList.toggle( 'is-view-lista', 'lista' === state.view );
 			root.classList.toggle( 'is-view-calendario', 'calendario' === state.view );
 
@@ -438,6 +480,12 @@
 			} else {
 				p.delete( 'categoria' );
 			}
+			// Solo se marca en la URL cuando no es el modo con el que abre la página.
+			if ( 'past' === state.mode && 'past' !== data.mode ) {
+				p.set( 'ver', 'anteriores' );
+			} else {
+				p.delete( 'ver' );
+			}
 			var qs = p.toString();
 			window.history.replaceState( window.history.state, '', window.location.pathname + ( qs ? '?' + qs : '' ) + window.location.hash );
 		}
@@ -455,10 +503,10 @@
 			state.from = from;
 			state.to = to;
 			var ym = from ? from.slice( 0, 7 ) : ( 'all' !== month ? month : null );
-			if ( ym && months.indexOf( ym ) >= 0 ) {
+			if ( ym && calMonths.indexOf( ym ) >= 0 ) {
 				state.calMonth = ym;
 			} else if ( ! ym ) {
-				state.calMonth = months[ 0 ] || '';
+				state.calMonth = defaultCalMonth();
 			}
 		}
 
@@ -487,7 +535,7 @@
 			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			pop.hidden = ! open;
 			if ( open ) {
-				state.popMonth = state.from ? state.from.slice( 0, 7 ) : ( 'all' !== state.month ? state.month : ( months[ 0 ] || '' ) );
+				state.popMonth = state.from ? state.from.slice( 0, 7 ) : ( 'all' !== state.month ? state.month : defaultCalMonth() );
 				renderPop();
 				var first = pop.querySelector( '[aria-pressed="true"]' ) || pop.querySelector( 'button' );
 				if ( first ) {
@@ -518,9 +566,9 @@
 				pickDay( t.getAttribute( 'data-ae-day' ) );
 				render();
 			} else if ( t.hasAttribute( 'data-ae-pop-nav' ) ) {
-				var i = months.indexOf( state.popMonth ) + parseInt( t.getAttribute( 'data-ae-pop-nav' ), 10 );
-				if ( months[ i ] ) {
-					state.popMonth = months[ i ];
+				var i = calMonths.indexOf( state.popMonth ) + parseInt( t.getAttribute( 'data-ae-pop-nav' ), 10 );
+				if ( calMonths[ i ] ) {
+					state.popMonth = calMonths[ i ];
 					renderPop();
 				}
 			} else if ( t.hasAttribute( 'data-ae-apply' ) ) {
@@ -557,6 +605,19 @@
 			} );
 		} );
 
+		modeBtns.forEach( function ( b ) {
+			b.addEventListener( 'click', function () {
+				if ( b.getAttribute( 'data-ae-mode' ) === state.mode ) {
+					return;
+				}
+				if ( state.open ) {
+					openPop( false );
+				}
+				setMode( b.getAttribute( 'data-ae-mode' ) );
+				render();
+			} );
+		} );
+
 		root.addEventListener( 'click', function ( e ) {
 			var t = e.target.closest( 'button' );
 			if ( ! t || t.disabled || pop.contains( t ) ) {
@@ -586,9 +647,9 @@
 					heads[ before ].focus();
 				}
 			} else if ( t.hasAttribute( 'data-ae-cal-nav' ) ) {
-				var i = months.indexOf( state.calMonth ) + parseInt( t.getAttribute( 'data-ae-cal-nav' ), 10 );
-				if ( months[ i ] ) {
-					state.calMonth = months[ i ];
+				var i = calMonths.indexOf( state.calMonth ) + parseInt( t.getAttribute( 'data-ae-cal-nav' ), 10 );
+				if ( calMonths[ i ] ) {
+					state.calMonth = calMonths[ i ];
 					render();
 					var again = body.querySelector( '[data-ae-cal-nav="' + t.getAttribute( 'data-ae-cal-nav' ) + '"]' );
 					if ( again && ! again.disabled ) {

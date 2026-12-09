@@ -3,8 +3,8 @@
  * Explorador de actividades (ActividadesPageNueva.jsx :169-245 y :304-565).
  *
  * SSR: la lista completa de próximas actividades agrupada por mes (SEO / sin JS).
- * view.js: filtros de fecha y categoría, búsqueda (evento mwm:activity-search y ?q=), vistas lista/calendario
- * y paginación por meses, todo en cliente sobre el JSON que se emite aquí.
+ * view.js: filtros de fecha y categoría, búsqueda (evento mwm:activity-search y ?q=), vistas lista/calendario,
+ * selector próximas/anteriores (?ver=anteriores) y paginación por meses, todo en cliente sobre el JSON que se emite aquí.
  *
  * @package MwmUcaEmprende
  *
@@ -82,6 +82,16 @@ if ( ! function_exists( 'mwm_uca_activities_explorer_row' ) ) {
 // Ventana de 12 meses (tope 150): la agenda embebida no crece sin límite.
 $mwm_acts = \MwmUcaEmprende\Queries::upcoming_activities( 150, array( 'to' => wp_date( 'Y-m-d', strtotime( '+12 months' ) ) ) );
 
+// Actividades ya celebradas (selector «Anteriores»): solo viajan en el JSON, view.js las pinta al elegirlas.
+$mwm_show_past  = ! array_key_exists( 'showPast', $attributes ) || ! empty( $attributes['showPast'] );
+$mwm_past       = $mwm_show_past ? \MwmUcaEmprende\Queries::past_activities( 1000 ) : array();
+$mwm_past_label = trim( (string) ( $attributes['pastLabel'] ?? '' ) );
+$mwm_past_label = '' !== $mwm_past_label ? $mwm_past_label : __( 'Finalizada', 'ucaemprende' );
+$mwm_tab_next   = trim( (string) ( $attributes['upcomingTabLabel'] ?? '' ) );
+$mwm_tab_past   = trim( (string) ( $attributes['pastTabLabel'] ?? '' ) );
+$mwm_tab_next   = '' !== $mwm_tab_next ? $mwm_tab_next : __( 'Próximas', 'ucaemprende' );
+$mwm_tab_past   = '' !== $mwm_tab_past ? $mwm_tab_past : __( 'Anteriores', 'ucaemprende' );
+
 // Agrupación por mes (Y-m).
 $mwm_months = array();
 foreach ( $mwm_acts as $mwm_a ) {
@@ -116,21 +126,40 @@ $mwm_icons      = array_intersect_key( mwm_uca_icon_paths(), array_flip( $mwm_ic
 $mwm_data = array(
 	// JSON público + estado de inscripción (Rest::public_activity() no lo incluye).
 	'activities' => array_values(
-		array_map(
-			function ( $a ) {
-				return array_merge(
-					\MwmUcaEmprende\Rest::public_activity( $a ),
-					array(
-						'status'      => (string) ( $a['status'] ?? '' ),
-						'statusLabel' => (string) ( $a['status_label'] ?? '' ),
-					)
-				);
-			},
-			$mwm_acts
+		array_merge(
+			array_map(
+				function ( $a ) {
+					return array_merge(
+						\MwmUcaEmprende\Rest::public_activity( $a ),
+						array(
+							'status'      => (string) ( $a['status'] ?? '' ),
+							'statusLabel' => (string) ( $a['status_label'] ?? '' ),
+						)
+					);
+				},
+				$mwm_acts
+			),
+			// Celebradas: estado «finalizada» y sin plazas (ya no aplica).
+			array_map(
+				function ( $a ) use ( $mwm_past_label ) {
+					return array_merge(
+						\MwmUcaEmprende\Rest::public_activity( $a ),
+						array(
+							'seats'       => '',
+							'status'      => 'finalizada',
+							'statusLabel' => $mwm_past_label,
+							'past'        => true,
+						)
+					);
+				},
+				$mwm_past
+			)
 		)
 	),
 	'icons'      => $mwm_icons,
 	'view'       => $mwm_view,
+	// Sin próximas pero con celebradas: se abre directamente en «Anteriores».
+	'mode'       => ( ! $mwm_acts && $mwm_past ) ? 'past' : 'upcoming',
 	'step'       => max( 1, (int) ( $attributes['monthsStep'] ?? 2 ) ),
 	'labels'     => array(
 		'allDates'     => (string) ( $attributes['allDatesLabel'] ?? '' ),
@@ -153,6 +182,12 @@ $mwm_wrapper = get_block_wrapper_attributes( array( 'class' => 'mwm-activities-e
 	<div class="mwm-activities-explorer__bar">
 		<div class="mwm-container mwm-activities-explorer__bar-inner">
 			<div class="mwm-activities-explorer__bar-row">
+				<?php if ( $mwm_past ) : ?>
+					<div class="mwm-activities-explorer__views mwm-activities-explorer__tense" role="group" aria-label="<?php esc_attr_e( 'Periodo', 'ucaemprende' ); ?>">
+						<button type="button" class="mwm-activities-explorer__view" data-ae-mode="upcoming" aria-pressed="true"><?php echo esc_html( $mwm_tab_next ); ?></button>
+						<button type="button" class="mwm-activities-explorer__view" data-ae-mode="past" aria-pressed="false"><?php echo esc_html( $mwm_tab_past ); ?></button>
+					</div>
+				<?php endif; ?>
 				<div class="mwm-activities-explorer__date" data-ae-date>
 					<button type="button" class="mwm-activities-explorer__date-toggle" aria-expanded="false" aria-haspopup="dialog" aria-controls="<?php echo esc_attr( $mwm_uid ); ?>-pop" data-ae-date-toggle>
 						<?php echo mwm_uca_icon( 'calendar', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
